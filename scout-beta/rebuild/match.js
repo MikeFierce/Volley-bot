@@ -63,6 +63,13 @@ function coachReport(m,filters={}){
  const summary=r=>({...r,positivePct:pct(r.positive,r.graded),efficiencyPct:r.attempts&&r.tagged===r.attempts?pct(r.points-r.errors,r.attempts):null,coveragePct:pct(r.tagged,r.attempts),winPct:pct(r.won,r.rallies),sideOutPct:pct(r.sideOuts,r.receiving),breakPct:pct(r.breakPoints,r.serving)});
  return {filters:{set,side,player,skill,role,rotation,phase,group},totals:summary(totals),rows:[...rows.values()].map(summary),lineups:[...lineups.values()].map(summary),pairs:[...pairs.values()].map(summary),episodes};
 }
+// Edit-decision list from filtered contacts; no synthetic timestamps and no media mutation.
+function videoPlaylist(episodes,{before=4,after=3,duration=null}={}){
+ if(!Array.isArray(episodes)||!Number.isFinite(before)||before<0||before>60||!Number.isFinite(after)||after<=0||after>60||duration!==null&&(!Number.isFinite(duration)||duration<=0))throw Error('Invalid video interval');
+ const groups=new Map();let missing=0,outside=0;
+ for(const e of episodes){const sec=e.videoTimeSec;if(!Number.isFinite(sec)||sec<0){missing++;continue}if(duration!==null&&sec>=duration){outside++;continue}const key=JSON.stringify([e.set,e.rallyId]);let clip=groups.get(key);if(!clip){clip={set:e.set,rally:e.rally,rallyId:e.rallyId,first:sec,last:sec,contacts:[]};groups.set(key,clip)}clip.first=Math.min(clip.first,sec);clip.last=Math.max(clip.last,sec);clip.contacts.push({playerId:e.playerId,skill:e.skill,quality:e.quality,result:e.result,ambiguous:e.ambiguous,videoTimeSec:sec})}
+ return {missing,outside,clips:[...groups.values()].map(c=>({...c,start:Math.max(0,c.first-before),end:duration===null?c.last+after:Math.min(duration,c.last+after)})).sort((a,b)=>a.set-b.set||a.rally-b.rally)};
+}
 function statistics(m){const state=derive(m);return {match:state,sets:m.sets.map((set,i)=>({number:i+1,statistics:E.statistics(set)}))}}
-return {newMatch,derive,validateSnapshot,finishIncompleteMatch,startSet,updateCurrentSet,appendRally,appendLineupEvent,appendAnnotation,editHistoricalRally,coachReport,statistics};
+return {newMatch,derive,validateSnapshot,finishIncompleteMatch,startSet,updateCurrentSet,appendRally,appendLineupEvent,appendAnnotation,editHistoricalRally,coachReport,videoPlaylist,statistics};
 });
