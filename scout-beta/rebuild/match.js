@@ -20,14 +20,14 @@ function derive(m){
  return {sets,won,finished,disqualified,winner:finished?(won.a>won.b?'a':'b'):null,nextSet:finished?null:sets.length+1};
 }
 function validateSnapshot(m){const state=derive(m);if(!m.sets.length)throw Error('Match has no sets');for(const set of m.sets){E.newMatch(set.initial);const ids=set.events.filter(e=>e.type==='rally').map(e=>e.id);if(ids.some(id=>typeof id!=='string'||!id)||new Set(ids).size!==ids.length)throw Error('Invalid rally identifiers')}for(const side of ['a','b']){const roster=m.rosters?.[side];if(!Array.isArray(roster)||roster.length<6||roster.length>20)throw Error('Invalid match roster');const ids=new Map();for(const p of roster){if(!p||typeof p.id!=='string'||!p.id||ids.has(p.id)||!['field','libero'].includes(p.role))throw Error('Invalid match roster');ids.set(p.id,p.role)}for(const set of m.sets){const actual=set.initial.rosters?.[side];if(!Array.isArray(actual)||actual.length!==ids.size||new Set(actual.map(p=>p.id)).size!==ids.size||actual.some(p=>ids.get(p.id)!==p.role))throw Error('Set roster differs from match roster')}}return state}
-function startSet(m,{lineups,firstServer,positions=null}={}){
+function startSet(m,{lineups,firstServer,positions=null,systems=null}={}){
  const n=clone(m),state=derive(n),i=n.sets.length;
  if(state.finished)throw Error('Match already finished');
  if(i>0&&!state.sets[i-1].finished)throw Error('Previous set unfinished');
  if(i>=n.bestOf)throw Error('Maximum sets reached');
  const server=firstServer||(i===0?'a':n.sets[i-1].initial.firstServer==='a'?'b':'a');
  if(i===n.bestOf-1&&!firstServer)throw Error('Deciding set requires explicit first server');
- const rs=clone(n.rosters);if(positions)for(const side of ['a','b'])for(const p of rs?.[side]||[]){const value=positions[side]?.[p.id];if(value!==undefined){if(p.role==='libero'||!['player','setter','outside','opposite','middle','universal'].includes(value))throw Error('Invalid set position');p.position=value}}n.sets.push(E.newMatch({lineups,rosters:rs,firstServer:server,target:i===n.bestOf-1?15:25,unavailable:state.disqualified}));
+ const rs=clone(n.rosters);if(positions)for(const side of ['a','b'])for(const p of rs?.[side]||[]){const value=positions[side]?.[p.id];if(value!==undefined){if(p.role==='libero'||!['player','setter','outside','opposite','middle','universal'].includes(value))throw Error('Invalid set position');p.position=value}}n.sets.push(E.newMatch({lineups,rosters:rs,firstServer:server,target:i===n.bestOf-1?15:25,unavailable:state.disqualified,systems:systems||n.sets.at(-1)?.initial.systems||{a:'free',b:'free'}}));
  derive(n);return n;
 }
 function updateCurrentSet(m,fn){
