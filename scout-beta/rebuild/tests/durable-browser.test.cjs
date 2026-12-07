@@ -16,6 +16,7 @@ const server=http.createServer((req,res)=>{try{const u=new URL(req.url,'http://1
  // Historical correction and CSV from a synthetic two-set import.
  const E=require('../engine.js'),M=require('../match.js'),rs={a:[],b:[]},ls={a:{},b:{}};
  for(const side of ['a','b'])for(let i=1;i<=6;i++){rs[side].push({id:side+i,number:String(i),name:'Test '+side+i,role:'field'});ls[side][i]=side+i}
+ rs.a.push({id:'a7',number:'7',name:'Reserve',role:'field'},{id:'la1',number:'8',name:'Libero 1',role:'libero'},{id:'la2',number:'9',name:'Libero 2',role:'libero'});
  let mt=M.startSet(M.newMatch({rosters:rs}),{lineups:ls,firstServer:'a',positions:{a:{a1:'setter'}}});const contact={side:'a',playerId:'a1',skill:'Атака',quality:'+'};
  mt=M.appendRally(mt,{id:'first',winner:'a',contacts:[contact]});mt=M.appendLineupEvent(mt,{type:'position',side:'a',playerId:'a1',position:'outside'});mt=M.appendRally(mt,{id:'second',winner:'a',contacts:[contact]});
  const terminal={...contact,result:'point'};mt.sets[0].events.push({type:'rally',id:'legacy',winner:'a',contacts:[terminal,terminal,terminal]});for(let i=3;i<25;i++)mt=M.appendRally(mt,{id:'fill'+i,winner:'a'});mt=M.startSet(mt,{lineups:ls,firstServer:'b'});
@@ -26,5 +27,13 @@ const server=http.createServer((req,res)=>{try{const u=new URL(req.url,'http://1
  assert.equal(active.corrections[0].before.contacts.filter(c=>c.result==='point').length,3);assert.equal(E.statistics(active.sets[0]).ambiguousRallies.length,0);assert.deepEqual(active.sets[1],mt.sets[1]);
  const downloaded=page.waitForEvent('download');await page.locator('#exportCsv').click();const dl=await downloaded,txt=fs.readFileSync(await dl.path(),'utf8');assert.match(txt,/"Связующий";"Атака";"1"/);assert.match(txt,/"Доигровщик";"Атака";"4"/);
  console.log('PASS real Chromium: historical batch correction and role-aware CSV');
+ await page.locator('#tabLive').click();await page.locator('#side').selectOption('a');await page.locator('#operation').selectOption('enter');await page.locator('#out').selectOption('a1');await page.locator('#incoming').selectOption('la1');await page.locator('#apply').click();await saved(page);
+ const activeSet=()=>page.evaluate(async()=>{const db=await ScoutDurable.open(indexedDB);try{return (await ScoutDurable.read(db)).snapshot.match.sets.at(-1)}finally{db.close()}});
+ assert.equal(E.onCourt(E.derive(await activeSet()),'a')['1'],'la1');
+ await page.locator('#winB').evaluate(b=>b.click());await saved(page);await page.locator('#operation').selectOption('switch');await page.locator('#out').selectOption('la1');await page.locator('#incoming').selectOption('la2');await page.locator('#apply').click();await saved(page);assert.equal(E.onCourt(E.derive(await activeSet()),'a')['1'],'la2');
+ await page.locator('#winB').evaluate(b=>b.click());await saved(page);await page.locator('#operation').selectOption('exit');await page.locator('#apply').click();await saved(page);assert.equal(E.derive(await activeSet()).liberos.a,null);
+ await page.locator('#journalSide').selectOption('a');await page.locator('#journalKind').selectOption('disqualification');await page.locator('#journalPlayer').selectOption('a1');await page.locator('#sanctionReplacement').selectOption('a7');await page.locator('#journalAdd').click();await saved(page);const result=E.derive(await activeSet());assert.equal(result.lineups.a['1'],'a7');assert.equal(result.unavailable.a.includes('a1'),true);assert.equal(result.score.b,2);assert.equal(result.substitutions.a.length,1);assert.deepEqual(errors,[]);
+ console.log('PASS real Chromium: receiving libero, direct switch and atomic player sanction');
+
 
  }finally{if(ctx)await ctx.close();fs.rmSync(dir,{recursive:true,force:true});server.close()}})().catch(e=>{console.error(e);process.exitCode=1;server.close()});
