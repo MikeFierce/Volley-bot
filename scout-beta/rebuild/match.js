@@ -40,6 +40,29 @@ function appendRally(m,rally){return updateCurrentSet(m,s=>E.appendRally(s,rally
 function appendLineupEvent(m,event){return updateCurrentSet(m,s=>E.appendLineupEvent(s,event))}
 function appendAnnotation(m,event){return updateCurrentSet(m,s=>E.appendAnnotation(s,event))}
 function editHistoricalRally(m,setIndex,id,patch){if(!Number.isInteger(setIndex)||setIndex<0||setIndex>=m.sets.length)throw Error('Invalid set index');const n=clone(m),set=n.sets[setIndex],original=set.events.find(e=>e.type==='rally'&&e.id===id);if(!original)throw Error('Rally not found');const updated=E.editRally(set,id,patch);n.sets[setIndex]=updated;validateSnapshot(n);const revised=updated.events.find(e=>e.type==='rally'&&e.id===id);if(JSON.stringify(original)!==JSON.stringify(revised)){if(n.corrections!==undefined&&!Array.isArray(n.corrections))throw Error('Invalid correction history');n.corrections=[...(n.corrections||[]),{set:setIndex+1,rallyId:id,at:new Date().toISOString(),before:clone(original),after:clone(revised)}]}return n}
+// Read-only historical coach report; contact and rally denominators are distinct.
+function coachReport(m,filters={}){
+ const {set=0,side='a',player='',skill='',role='',rotation=0,phase='',group='player'}=filters;
+ if(!Number.isInteger(set)||set<0||set>m.sets.length||!['a','b'].includes(side)||!Number.isInteger(rotation)||rotation<0||rotation>6||!['','serve','receive'].includes(phase)||!['player','skill','role','rotation'].includes(group))throw Error('Invalid report filters');
+ const aliases={serve:'Подача',receive:'Приём',set:'Передача',attack:'Атака',block:'Блок',dig:'Защита'},pct=(n,d)=>d?Math.round(n/d*1000)/10:null;
+ const rows=new Map(),lineups=new Map(),pairs=new Map(),episodes=[];
+ const fresh=()=>({attempts:0,graded:0,positive:0,points:0,errors:0,tagged:0,rallies:0,won:0,receiving:0,sideOuts:0,serving:0,breakPoints:0});
+ const totals={...fresh(),ambiguous:0};
+ const ensure=(map,key,metadata)=>{if(!map.has(key))map.set(key,{...metadata,...fresh()});return map.get(key)};
+ const rallyCount=(row,r,serve)=>{row.rallies++;if(r.winner===side)row.won++;if(serve){row.serving++;if(r.winner===side)row.breakPoints++}else{row.receiving++;if(r.winner===side)row.sideOuts++}};
+ const count=(row,c,ambiguous)=>{row.attempts++;if(c.quality!==undefined){row.graded++;if(['++','+'].includes(c.quality))row.positive++}if(!ambiguous&&c.result){row.tagged++;if(c.result==='point')row.points++;if(c.result==='error')row.errors++}};
+ m.sets.forEach((current,i)=>{if(set&&set!==i+1)return;E.derive(current).rallies.forEach((r,ri)=>{if(r.reason==='penalty')return;const serve=r.before.serving===side,rot=r.before.rotation?.[side]||0;if(rotation&&rotation!==rot||phase&&(phase==='serve')!==serve)return;const ids=Object.values(r.before.onCourt[side]).sort();if(player&&!ids.includes(player))return;if(role&&!ids.some(id=>(!player||id===player)&&(r.before.positions[side][id]||'player')===role))return;
+ let ambiguous=false;try{E.validateTerminal(r.contacts)}catch{ambiguous=true}if(ambiguous)totals.ambiguous++;
+ rallyCount(totals,r,serve);rallyCount(ensure(lineups,JSON.stringify(ids),{ids}),r,serve);
+ for(let a=0;a<ids.length;a++)for(let b=a+1;b<ids.length;b++){if(player&&ids[a]!==player&&ids[b]!==player)continue;const pair=[ids[a],ids[b]];rallyCount(ensure(pairs,JSON.stringify(pair),{ids:pair}),r,serve)}
+ const seen=new Set();r.contacts.forEach((c,ci)=>{if(c.side!==side||player&&c.playerId!==player)return;const historicalRole=r.before.positions[side][c.playerId]||'player',element=aliases[c.skill]||c.skill;if(skill&&element!==skill||role&&historicalRole!==role)return;
+ const key=group==='player'?c.playerId:group==='skill'?element:group==='role'?historicalRole:String(rot);const row=ensure(rows,key,{key});count(row,c,ambiguous);count(totals,c,ambiguous);if(!seen.has(key)){rallyCount(row,r,serve);seen.add(key)}
+ episodes.push({set:i+1,rallyId:r.id,rally:ri+1,contact:ci+1,playerId:c.playerId,role:historicalRole,skill:element,quality:c.quality??'',result:ambiguous?'':c.result||'',ambiguous,rotation:rot,phase:serve?'serve':'receive',videoTimeSec:Number.isFinite(c.videoTimeSec)?c.videoTimeSec:null,score:r.before.score.a+':'+r.before.score.b});
+ });
+ })});
+ const summary=r=>({...r,positivePct:pct(r.positive,r.graded),efficiencyPct:r.attempts&&r.tagged===r.attempts?pct(r.points-r.errors,r.attempts):null,coveragePct:pct(r.tagged,r.attempts),winPct:pct(r.won,r.rallies),sideOutPct:pct(r.sideOuts,r.receiving),breakPct:pct(r.breakPoints,r.serving)});
+ return {filters:{set,side,player,skill,role,rotation,phase,group},totals:summary(totals),rows:[...rows.values()].map(summary),lineups:[...lineups.values()].map(summary),pairs:[...pairs.values()].map(summary),episodes};
+}
 function statistics(m){const state=derive(m);return {match:state,sets:m.sets.map((set,i)=>({number:i+1,statistics:E.statistics(set)}))}}
-return {newMatch,derive,validateSnapshot,finishIncompleteMatch,startSet,updateCurrentSet,appendRally,appendLineupEvent,appendAnnotation,editHistoricalRally,statistics};
+return {newMatch,derive,validateSnapshot,finishIncompleteMatch,startSet,updateCurrentSet,appendRally,appendLineupEvent,appendAnnotation,editHistoricalRally,coachReport,statistics};
 });
