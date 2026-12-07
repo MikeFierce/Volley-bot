@@ -42,7 +42,7 @@ jobs:
         run: node scout-beta/rebuild/tests/durable.test.cjs
       - name: Install Chromium test runner
         run: |
-          npm install --no-save --package-lock=false playwright
+          npm install --no-save --package-lock=false playwright axe-core@4.10.3
           npx playwright install --with-deps chromium
       - name: Browser durable storage acceptance
         run: node scout-beta/rebuild/tests/durable-browser.test.cjs
