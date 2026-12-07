@@ -17,12 +17,13 @@ function derive(m){
   sets.push({number:i+1,score:clone(state.score),finished:state.finished,firstServer:set.initial.firstServer,rallies:state.rallies.length,incomplete:state.incomplete});
   if(state.finished){const winner=state.score.a>state.score.b?'a':'b';won[winner]++;if(won[winner]===need)finished=true}
  }
- return {sets,won,finished,disqualified,winner:finished?(won.a>won.b?'a':'b'):null,nextSet:finished?null:sets.length+1};
+ const playedWon=clone(won),shortTeams=['a','b'].filter(side=>(m.rosters?.[side]||[]).filter(p=>p.role==='field'&&!disqualified[side].includes(p.id)).length<6);let awardedSets={a:0,b:0};if(m.incompleteDecision!==undefined){const d=m.incompleteDecision;if(finished||!sets.length||!sets.at(-1).finished||!d||!['a','b'].includes(d.side)||!shortTeams.includes(d.side)||shortTeams.length!==1||d.afterSet!==sets.length||typeof d.note!=='string'||d.note.length>500||!d.id)throw Error('Invalid incomplete match decision');const other=d.side==='a'?'b':'a';awardedSets[other]=need-won[other];won[other]=need;finished=true}return {sets,won,playedWon,awardedSets,shortTeams,finished,disqualified,winner:finished?(won.a>won.b?'a':'b'):null,nextSet:finished?null:sets.length+1};
 }
 function validateSnapshot(m){const state=derive(m);if(!m.sets.length)throw Error('Match has no sets');for(const set of m.sets){E.newMatch(set.initial);const ids=set.events.filter(e=>e.type==='rally').map(e=>e.id);if(ids.some(id=>typeof id!=='string'||!id)||new Set(ids).size!==ids.length)throw Error('Invalid rally identifiers')}for(const side of ['a','b']){const roster=m.rosters?.[side];if(!Array.isArray(roster)||roster.length<6||roster.length>20)throw Error('Invalid match roster');const ids=new Map();for(const p of roster){if(!p||typeof p.id!=='string'||!p.id||ids.has(p.id)||!['field','libero'].includes(p.role))throw Error('Invalid match roster');ids.set(p.id,p.role)}for(const set of m.sets){const actual=set.initial.rosters?.[side];if(!Array.isArray(actual)||actual.length!==ids.size||new Set(actual.map(p=>p.id)).size!==ids.size||actual.some(p=>ids.get(p.id)!==p.role))throw Error('Set roster differs from match roster')}}return state}
+function finishIncompleteMatch(m,{side,note=''}={}){const n=clone(m),state=derive(n);if(state.finished||!state.sets.at(-1)?.finished||state.shortTeams.length!==1||state.shortTeams[0]!==side)throw Error('Incomplete match decision unavailable');n.incompleteDecision={side,note,afterSet:n.sets.length,id:'incomplete-'+Date.now()};derive(n);return n}
 function startSet(m,{lineups,firstServer,positions=null,systems=null}={}){
  const n=clone(m),state=derive(n),i=n.sets.length;
- if(state.finished)throw Error('Match already finished');
+ if(state.finished)throw Error('Match already finished');if(i>0&&state.shortTeams.length)throw Error('Incomplete match decision required');
  if(i>0&&!state.sets[i-1].finished)throw Error('Previous set unfinished');
  if(i>=n.bestOf)throw Error('Maximum sets reached');
  const server=firstServer||(i===0?'a':n.sets[i-1].initial.firstServer==='a'?'b':'a');
@@ -40,5 +41,5 @@ function appendLineupEvent(m,event){return updateCurrentSet(m,s=>E.appendLineupE
 function appendAnnotation(m,event){return updateCurrentSet(m,s=>E.appendAnnotation(s,event))}
 function editHistoricalRally(m,setIndex,id,patch){if(!Number.isInteger(setIndex)||setIndex<0||setIndex>=m.sets.length)throw Error('Invalid set index');const n=clone(m),set=n.sets[setIndex],original=set.events.find(e=>e.type==='rally'&&e.id===id);if(!original)throw Error('Rally not found');const updated=E.editRally(set,id,patch);n.sets[setIndex]=updated;validateSnapshot(n);const revised=updated.events.find(e=>e.type==='rally'&&e.id===id);if(JSON.stringify(original)!==JSON.stringify(revised)){if(n.corrections!==undefined&&!Array.isArray(n.corrections))throw Error('Invalid correction history');n.corrections=[...(n.corrections||[]),{set:setIndex+1,rallyId:id,at:new Date().toISOString(),before:clone(original),after:clone(revised)}]}return n}
 function statistics(m){const state=derive(m);return {match:state,sets:m.sets.map((set,i)=>({number:i+1,statistics:E.statistics(set)}))}}
-return {newMatch,derive,validateSnapshot,startSet,updateCurrentSet,appendRally,appendLineupEvent,appendAnnotation,editHistoricalRally,statistics};
+return {newMatch,derive,validateSnapshot,finishIncompleteMatch,startSet,updateCurrentSet,appendRally,appendLineupEvent,appendAnnotation,editHistoricalRally,statistics};
 });
