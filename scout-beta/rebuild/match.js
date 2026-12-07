@@ -5,18 +5,19 @@ const clone=x=>JSON.parse(JSON.stringify(x));
 function newMatch({rosters=null,bestOf=5}={}){if(![3,5].includes(bestOf))throw Error('Only best-of-three or best-of-five');return {schema:2,bestOf,rosters:clone(rosters),sets:[]}}
 function derive(m){
  if(!m||m.schema!==2||![3,5].includes(m.bestOf)||!Array.isArray(m.sets))throw Error('Invalid match');
- const need=Math.floor(m.bestOf/2)+1,won={a:0,b:0},sets=[];let finished=false;
+ const need=Math.floor(m.bestOf/2)+1,won={a:0,b:0},sets=[];let finished=false;const disqualified={a:[],b:[]};
  for(let i=0;i<m.sets.length;i++){
   if(finished)throw Error('Match already finished');
   const set=m.sets[i],expected=i===m.bestOf-1?15:25;
   if(set.initial.target!==expected)throw Error('Wrong set target');
   if(i>0&&(!sets[i-1].finished))throw Error('Previous set unfinished');
   if(i>0&&i<m.bestOf-1&&set.initial.firstServer===m.sets[i-1].initial.firstServer)throw Error('Starting service must alternate');
-  const state=E.derive(set);
+  for(const side of ['a','b']){const declared=set.initial.unavailable?.[side]||[];if(JSON.stringify([...declared].sort())!==JSON.stringify([...disqualified[side]].sort()))throw Error('Disqualification history conflicts with set lineup')}
+  const state=E.derive(set);for(const side of ['a','b'])disqualified[side].push(...state.disqualified[side]);
   sets.push({number:i+1,score:clone(state.score),finished:state.finished,firstServer:set.initial.firstServer,rallies:state.rallies.length});
   if(state.finished){const winner=state.score.a>state.score.b?'a':'b';won[winner]++;if(won[winner]===need)finished=true}
  }
- return {sets,won,finished,winner:finished?(won.a>won.b?'a':'b'):null,nextSet:finished?null:sets.length+1};
+ return {sets,won,finished,disqualified,winner:finished?(won.a>won.b?'a':'b'):null,nextSet:finished?null:sets.length+1};
 }
 function validateSnapshot(m){const state=derive(m);if(!m.sets.length)throw Error('Match has no sets');for(const set of m.sets){E.newMatch(set.initial);const ids=set.events.filter(e=>e.type==='rally').map(e=>e.id);if(ids.some(id=>typeof id!=='string'||!id)||new Set(ids).size!==ids.length)throw Error('Invalid rally identifiers')}for(const side of ['a','b']){const roster=m.rosters?.[side];if(!Array.isArray(roster)||roster.length<6||roster.length>20)throw Error('Invalid match roster');const ids=new Map();for(const p of roster){if(!p||typeof p.id!=='string'||!p.id||ids.has(p.id)||!['field','libero'].includes(p.role))throw Error('Invalid match roster');ids.set(p.id,p.role)}for(const set of m.sets){const actual=set.initial.rosters?.[side];if(!Array.isArray(actual)||actual.length!==ids.size||new Set(actual.map(p=>p.id)).size!==ids.size||actual.some(p=>ids.get(p.id)!==p.role))throw Error('Set roster differs from match roster')}}return state}
 function startSet(m,{lineups,firstServer,positions=null}={}){
@@ -26,7 +27,7 @@ function startSet(m,{lineups,firstServer,positions=null}={}){
  if(i>=n.bestOf)throw Error('Maximum sets reached');
  const server=firstServer||(i===0?'a':n.sets[i-1].initial.firstServer==='a'?'b':'a');
  if(i===n.bestOf-1&&!firstServer)throw Error('Deciding set requires explicit first server');
- const rs=clone(n.rosters);if(positions)for(const side of ['a','b'])for(const p of rs?.[side]||[]){const value=positions[side]?.[p.id];if(value!==undefined){if(p.role==='libero'||!['player','setter','outside','opposite','middle','universal'].includes(value))throw Error('Invalid set position');p.position=value}}n.sets.push(E.newMatch({lineups,rosters:rs,firstServer:server,target:i===n.bestOf-1?15:25}));
+ const rs=clone(n.rosters);if(positions)for(const side of ['a','b'])for(const p of rs?.[side]||[]){const value=positions[side]?.[p.id];if(value!==undefined){if(p.role==='libero'||!['player','setter','outside','opposite','middle','universal'].includes(value))throw Error('Invalid set position');p.position=value}}n.sets.push(E.newMatch({lineups,rosters:rs,firstServer:server,target:i===n.bestOf-1?15:25,unavailable:state.disqualified}));
  derive(n);return n;
 }
 function updateCurrentSet(m,fn){
