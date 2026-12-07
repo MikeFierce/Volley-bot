@@ -47,3 +47,13 @@ for(let set=0;set<5;set++){
 assert.equal(M.derive(current.match).finished,true);assert.equal(M.derive(current.match).won.a,3);assert.equal(M.derive(current.match).won.b,2);
 const reload=JSON.parse(JSON.stringify(current));assert.equal(JSON.stringify(M.statistics(reload.match)),JSON.stringify(M.statistics(current.match)));assert.ok(!createHistory().canUndo(reload));
 console.log('Full five-set match: libero, replacement, side-out, break, transitions, multiple undo/redo and reload PASS');
+
+const packed=JSON.parse(JSON.stringify(history.pack(current))),reloaded=JSON.parse(JSON.stringify(current)),restored=createHistory();
+const validate=(s,anchor)=>{M.validateSnapshot(s.match);if(s.draft.length)E.validateDraft(s.match.sets.at(-1),s.draft);assert.equal(JSON.stringify(s.match.rosters),JSON.stringify(anchor.match.rosters))};
+restored.restore(packed,reloaded,validate);assert.ok(restored.canUndo(reloaded));current=reloaded;assert.ok(restored.undo(current,apply));const undone=JSON.parse(JSON.stringify(current)),mid=JSON.parse(JSON.stringify(restored.pack(current))),again=createHistory();
+again.restore(mid,undone,validate);current=undone;assert.ok(again.canRedo(current));assert.ok(again.redo(current,apply));assert.equal(JSON.stringify(current),JSON.stringify(reloaded));
+assert.throws(()=>again.restore({...mid,cursor:999},undone,validate),/Invalid history format/);
+assert.throws(()=>again.restore(mid,reloaded,validate),/History does not match/);
+const invalid=JSON.parse(JSON.stringify(mid));invalid.states[0].matchIndex=999;assert.throws(()=>again.restore(invalid,undone,validate),/Invalid history state/);
+const legacy=createHistory();legacy.restore(undefined,reloaded,validate);assert.ok(!legacy.canUndo(reloaded));
+console.log('Durable history: reload, redo cursor, malformed payload and migration PASS');
