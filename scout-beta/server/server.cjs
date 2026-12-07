@@ -60,6 +60,7 @@ function createServer({db,origin,root=path.resolve(__dirname,'../rebuild')}){
    const url=new URL(req.url,origin),p=url.pathname,method=req.method;
    if(p.startsWith('/api/')){
     res.setHeader('Cache-Control','no-store');if(!['GET','HEAD'].includes(method)&&req.headers.origin!==origin)throw error(403,'origin_denied');
+    if(p==='/api/status'&&method==='GET')return json(res,200,{service:'volleyscout',protocol:1});
     if(p==='/api/session'&&method==='POST'){
      rate(req);const b=await jsonBody(req);concurrentLogins++;let u;try{u=await authenticate(db,b?.login,b?.password)}finally{concurrentLogins--}if(!u)throw error(401,'invalid_credentials');
      db.prepare('DELETE FROM sessions WHERE expires<=?').run(Date.now());const prior=readToken(req);if(prior)db.prepare('DELETE FROM sessions WHERE token_hash=?').run(prior);
