@@ -49,6 +49,16 @@ const server=http.createServer((req,res)=>{try{const u=new URL(req.url,'http://1
  await page.locator('#courts .team-a .player').filter({hasText:/Зона 2/}).click();await page.locator('#actions button').filter({hasText:'Блок'}).click();await page.locator('#blockPartner2').selectOption('a3');await page.locator('#blockPartner3').selectOption('a4');await page.locator('#touchResult').selectOption('point');await page.locator('#mobileAdd').click();await saved(page);await page.locator('#mobileWinA').click();await saved(page);const grouped=E.statistics(await activeSet());assert.equal(grouped.teams.a.blockGroups[3].points,1);assert.equal(grouped.teams.a.contacts,1);assert.equal(grouped.players['a:a3'].blockAssists,1);
  await page.locator('#tabAnalysis').click();assert.equal(await page.locator('#mobileQuick').isVisible(),false);const tacticalDownload=page.waitForEvent('download');await page.locator('#exportTacticsCsv').click();const tacCsv=fs.readFileSync(await (await tacticalDownload).path(),'utf8');assert.match(tacCsv,/"Размер блока";"3";"1";"1"/);
  console.log('PASS real Chromium: tactics, triple block, CSV and mobile quick controls');
+ // Controls retain identity and hidden reports are updated on demand.
+ await page.locator('#tabLive').click();await page.locator('#compactMode').click();
+ assert.equal(await page.locator('#liveWorkspace').evaluate(e=>e.classList.contains('compact-entry')),true);
+ const boxA=await page.locator('#courts .team-a').boundingBox(),boxB=await page.locator('#courts .team-b').boundingBox();assert.ok(Math.abs(boxA.y-boxB.y)<5);
+ const reuse=await page.evaluate(()=>{const a=document.querySelector('#actions button'),q=document.querySelector('#qualities button'),z=document.querySelector('#zones button'),c=document.querySelector('#courts .player'),report=document.querySelector('#stats').textContent;document.querySelector('#courts .team-a .player').click();document.querySelector('#actions button:nth-child(4)').click();return {controls:a===document.querySelector('#actions button')&&q===document.querySelector('#qualities button')&&z===document.querySelector('#zones button'),court:c===document.querySelector('#courts .player'),reportUnchanged:report===document.querySelector('#stats').textContent}});
+ assert.deepEqual(reuse,{controls:true,court:true,reportUnchanged:true});
+ await page.locator('#mobileWinA').click();await saved(page);await page.locator('#tabAnalysis').click();assert.match(await page.locator('#stats').innerText(),/2\s*:\s*0/);
+ await page.reload();await saved(page);await page.locator('#tabLive').click();assert.equal(await page.locator('#compactMode').getAttribute('aria-pressed'),'true');
+ console.log('PASS real Chromium: stable controls, deferred report refresh and compact preference');
+
 
 
 
