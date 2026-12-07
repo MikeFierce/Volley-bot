@@ -132,6 +132,15 @@ const server=http.createServer((req,res)=>{try{const u=new URL(req.url,'http://1
  const reportDownload=page.waitForEvent('download');await page.locator('#coachExport').click();const reportCSV=fs.readFileSync(await (await reportDownload).path(),'utf8');assert.match(reportCSV,/"Состав"/);assert.match(reportCSV,/"Пара"/);
  await page.locator('#coachReset').click();assert.match(await page.locator('#coachSummary').innerText(),/2 касаний/);assert.deepEqual((await readMatch()).sets,reportMatch.sets);
  console.log('PASS real Chromium: coach filters, pair exposure, historical role and episode CSV; no ledger mutation');
+ // Local synthetic WebM, filtered playback and export; the match ledger must not change.
+ await page.locator('#coachSkill').selectOption('Атака');const clipDownload=page.waitForEvent('download');await page.locator('#coachClipsExport').click();const clipCSV=fs.readFileSync(await (await clipDownload).path(),'utf8');assert.match(clipCSV,/"coach-attack";"20";"27"/);assert.doesNotMatch(clipCSV,/"coach-serve"/);
+ const media=path.join(dir,'synthetic-review.webm');execFileSync('ffmpeg',['-hide_banner','-loglevel','error','-y','-f','lavfi','-i','color=c=blue:s=64x64:r=10','-t','30','-c:v','libvpx','-b:v','60k',media]);
+ await page.locator('#tabLive').click();await page.locator('#videoSection summary').click();await page.locator('#videoFile').setInputFiles(media);await page.waitForFunction(()=>Number.isFinite(document.querySelector('#videoPlayer').duration)&&document.querySelector('#videoPlayer').duration>=29);
+ await page.locator('#tabAnalysis').click();await page.locator('#coachPlaylist').click();assert.equal(await page.locator('#videoReview').isVisible(),true);assert.match(await page.locator('#clipStatus').innerText(),/1 \/ 1/);
+ await page.locator('#clipBefore').fill('0');await page.locator('#clipBefore').dispatchEvent('change');await page.locator('#clipAfter').fill('1');await page.locator('#clipAfter').dispatchEvent('change');await page.locator('#clipPlay').click();await page.waitForFunction(()=>{const v=document.querySelector('#videoPlayer');return v.paused&&v.currentTime>=24.9&&v.currentTime<26},null,{timeout:10000});
+ await page.locator('#clipClose').click();assert.equal(await page.locator('#videoReview').isVisible(),false);assert.deepEqual((await readMatch()).sets,reportMatch.sets);
+ console.log('PASS real Chromium: filtered video interval CSV, local WebM playback and bounded pause; no ledger mutation');
+
 
 
 
