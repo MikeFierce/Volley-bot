@@ -12,3 +12,13 @@ assert.equal(D.inspect(null,{...old,snapshot:JSON.stringify({...s,match:{sets:[2
 assert.equal(D.inspect(null,{...old,match:'broken'}).conflict,true);
 assert.equal(D.exportCopy(s).pendingDraft.length,0);
 console.log('PASS legacy conflict detection and self-contained bundle');
+
+const empty={archiveRaw:null,teamsRaw:null,setupRaw:null};
+const local={...empty,archiveRaw:JSON.stringify([{id:'same',match:{id:'local'},teamNames:{a:'A',b:'B'}}]),teamsRaw:JSON.stringify([{name:'Same',roster:'local'}]),setupRaw:'{"fields":{"teamA":"Local"}}'};
+const imported={...empty,archiveRaw:JSON.stringify([{id:'same',match:{id:'remote'},teamNames:{a:'A',b:'B'}}]),teamsRaw:JSON.stringify([{name:'Same',roster:'remote'}]),setupRaw:'{"fields":{"teamA":"Remote"}}'};
+const merged=D.mergeWorkspace(local,imported,null,()=>{},()=>{});assert.equal(JSON.parse(merged.archiveRaw).length,2);assert.equal(new Set(JSON.parse(merged.archiveRaw).map(e=>e.id)).size,2);assert.equal(JSON.parse(merged.teamsRaw).length,2);assert.equal(JSON.parse(merged.teamsRaw)[1].name,'Same (импорт 1)');assert.equal(merged.setupRaw,imported.setupRaw);
+const cells=new Map(Object.entries(D.workspaceKeys).map(([k,key])=>[key,local[k]]));let failAt=null;const storage={getItem:k=>cells.get(k)??null,setItem:(k,v)=>{if(k===failAt)throw Error('quota');cells.set(k,v)},removeItem:k=>cells.delete(k)};
+failAt=D.workspaceKeys.teamsRaw;assert.throws(()=>D.applyWorkspaceRestore(storage,{before:local,after:merged}),/quota/);assert.equal(D.readWorkspace(storage).archiveRaw,merged.archiveRaw);assert.equal(D.readWorkspace(storage).teamsRaw,local.teamsRaw);failAt=null;D.applyWorkspaceRestore(storage,{before:local,after:merged});assert.deepEqual(D.readWorkspace(storage),merged);D.applyWorkspaceRestore(storage,{before:local,after:merged});assert.deepEqual(D.readWorkspace(storage),merged);
+cells.set(D.workspaceKeys.teamsRaw,'[]');assert.throws(()=>D.applyWorkspaceRestore(storage,{before:local,after:merged}),/changed/);assert.equal(cells.get(D.workspaceKeys.teamsRaw),'[]');
+assert.throws(()=>D.mergeWorkspace(local,{...imported,archiveRaw:'broken'},null,()=>{},()=>{}));assert.throws(()=>D.mergeWorkspace(local,imported,null,()=>{throw Error('invalid match')},()=>{}),/invalid match/);
+console.log('PASS package merge: collision, validation, interrupted mirror resume and external modification refusal');
