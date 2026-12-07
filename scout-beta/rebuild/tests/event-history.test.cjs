@@ -26,3 +26,24 @@ action({match:M.appendRally(current.match,{id:'r2',winner:'a'}),draft:[]});asser
 history.clear();assert.ok(!history.canUndo(current));assert.ok(!history.canRedo(current));
 const bounded=createHistory(1);bounded.record(initial,touch);bounded.record(touch,scored);assert.ok(bounded.undo(scored,apply));assert.ok(!bounded.canUndo(current));assert.ok(!bounded.canRedo(initial));
 console.log('Event history: scoring, draft, atomic penalty, rejected write, branching, isolation, limit PASS');
+
+// A complete best-of-five: compare all state and analytics to the unmodified ledger.
+const rs=JSON.parse(JSON.stringify(rosters));rs.b.push({id:'lb',role:'libero'});
+current={match:M.startSet(M.newMatch({rosters:rs}),{lineups,firstServer:'a'}),draft:[]};history.clear();
+const append=(fn)=>action({match:fn(current.match),draft:[]});
+function roundTrip(steps){const expected=JSON.stringify(current),derived=JSON.stringify(M.statistics(current.match));for(let i=0;i<steps;i++)assert.ok(history.undo(current,apply));for(let i=0;i<steps;i++)assert.ok(history.redo(current,apply));assert.equal(JSON.stringify(current),expected);assert.equal(JSON.stringify(M.statistics(current.match)),derived)}
+append(m=>M.appendLineupEvent(m,{type:'libero',side:'b',action:'enter',liberoId:'lb',replacedId:'b1',zone:'1'}));
+append(m=>M.appendLineupEvent(m,{type:'substitution',side:'a',outId:'a1',inId:'a7'}));
+append(m=>M.appendRally(m,{id:'opening-a',winner:'a'}));
+append(m=>M.appendRally(m,{id:'side-out-b',winner:'b'}));
+append(m=>M.appendRally(m,{id:'break-b',winner:'b'}));
+roundTrip(5);
+for(let set=0;set<5;set++){
+ const winner=set%2===0?'a':'b',target=set===4?15:25;
+ const st=E.derive(current.match.sets.at(-1));for(let n=st.score[winner];n<target;n++)append(m=>M.appendRally(m,{id:'set'+set+'-'+n,winner}));
+ roundTrip(3);
+ if(set<4){append(m=>M.startSet(m,{lineups,firstServer:set%2===0?'b':'a'}));roundTrip(2)}
+}
+assert.equal(M.derive(current.match).finished,true);assert.equal(M.derive(current.match).won.a,3);assert.equal(M.derive(current.match).won.b,2);
+const reload=JSON.parse(JSON.stringify(current));assert.equal(JSON.stringify(M.statistics(reload.match)),JSON.stringify(M.statistics(current.match)));assert.ok(!createHistory().canUndo(reload));
+console.log('Full five-set match: libero, replacement, side-out, break, transitions, multiple undo/redo and reload PASS');
