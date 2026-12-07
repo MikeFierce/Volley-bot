@@ -45,7 +45,7 @@ test('ungraded skill has null positive percentage',()=>{const m=E.appendRally(ma
 
 test('reject same roster player ID on opposing teams',()=>{const bad=JSON.parse(JSON.stringify(roster));bad.b.push({id:'A7',role:'field'});assert.throws(()=>E.newMatch({lineups:L,rosters:bad}),/cross-team/)});
 test('reject malformed roster entries',()=>{const bad=JSON.parse(JSON.stringify(roster));bad.a.push({id:'A8',role:'unknown'});assert.throws(()=>E.newMatch({lineups:L,rosters:bad}),/Invalid roster/)});
-test('libero cannot enter zone one even when receiving',()=>{assert.throws(()=>E.appendLineupEvent(match(),{type:'libero',side:'b',action:'enter',liberoId:'LB',replacedId:'B1',zone:'1'}),/cannot serve/)});
+test('FIVB 19.3.1: libero may receive in zone one but may not serve',()=>{const m=E.appendLineupEvent(match(),{type:'libero',side:'b',action:'enter',liberoId:'LB',replacedId:'B1',zone:'1'});assert.equal(E.onCourt(E.derive(m),'b')['1'],'LB');assert.throws(()=>E.appendLineupEvent(match(),{type:'libero',side:'a',action:'enter',liberoId:'LA',replacedId:'A1',zone:'1'}),/cannot serve/)});
 test('event identity cannot be rewritten',()=>{const m=E.appendRally(match(),{id:'r',winner:'a'});assert.throws(()=>E.editEvent(m,0,{type:'substitution'}),/identity/);assert.throws(()=>E.editEvent(m,0,{id:'changed'}),/identity/)});
 test('negative event index is rejected',()=>{const m=E.appendRally(match(),{id:'r',winner:'a'});assert.throws(()=>E.editEvent(m,-1,{winner:'b'}),/not found/)});
 

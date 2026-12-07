@@ -1,31 +1,4 @@
-// Regression test using actual persistence functions from the HTML, with a shared storage double.
-const assert=require('node:assert/strict');
-const fs=require('node:fs');
-const path=require('node:path');
-const E=require('../engine.js'),M=require('../match.js');
-const html=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
-const start=html.indexOf('function updateWriterNotice()'),end=html.indexOf('function notify(',start);
-assert.ok(start>=0&&end>start,'storage helpers missing');
-const source=html.slice(start,end);
-const cells=new Map(),storage={getItem:k=>cells.get(k)??null,setItem:(k,v)=>cells.set(k,String(v))};
-const rosters={a:[],b:[]},lineups={a:{},b:{}};
-for(const side of ['a','b'])for(let i=1;i<=6;i++){rosters[side].push({id:side+i,role:'field'});lineups[side][i]=side+i}
-const initial=M.startSet(M.newMatch({rosters}),{lineups,firstServer:'a'});
-const create=Function('E','M','localStorage','initial','state',`let writerState=state,loadError='',snapshotKey='snap',snapshotRaw=localStorage.getItem('snap'),legacyRaw=null,legacyDraftRaw=null,key='legacy',matchKey='match',loadedSnapshot=snapshotRaw===null?null:JSON.parse(snapshotRaw),match=loadedSnapshot?.match||initial,draft=loadedSnapshot?.draft||[],teamNames={a:'A',b:'B'},colorSchemes={a:{field:'#fff',libero:'#fff'},b:{field:'#fff',libero:'#fff'}};const notice={};const $=()=>notice; ${source};return {writeSnapshot,saveDraft,getDraft:()=>draft,getState:()=>writerState,notice}`);
-const writer=create(E,M,storage,initial,'writer');
-writer.writeSnapshot(initial,[]);
-const readonly=create(E,M,storage,initial,'readonly');
-const stale=create(E,M,storage,initial,'writer');
-const scored=M.appendRally(initial,{id:'point',winner:'a'});
-writer.writeSnapshot(scored,[]);
-const committed=storage.getItem('snap');
-assert.throws(()=>readonly.writeSnapshot(initial,[]),/заблокирована/);
-assert.throws(()=>stale.writeSnapshot(initial,[]),/более новая/);
-assert.equal(storage.getItem('snap'),committed);
-const reloaded=create(E,M,storage,initial,'writer');
-const contact={side:'a',playerId:'a1',skill:'Подача',quality:'+'};
-reloaded.saveDraft([contact]);
-assert.equal(JSON.parse(storage.getItem('snap')).match.sets[0].events.length,1);
-assert.deepEqual(JSON.parse(storage.getItem('snap')).draft,[contact]);
-assert.deepEqual(create(E,M,storage,initial,'writer').getDraft(),[contact]);
-console.log('PASS audit storage regression: read-only, stale writer, atomic draft and score, reload');
+const assert=require('node:assert/strict'),D=require('../durable.js');
+// Controlled transaction double: completion must not resolve before the complete event.
+function fakeDB(){let record=null,active=null;return {get record(){return record},get active(){return active},transaction(name,mode,opts){assert.equal(name,'records');assert.equal(mode,'readwrite');assert.equal(opts.durability,'strict');let pending,aborted=false;const tx={durability:'strict',objectStore(){return {get(){const req={result:record};queueMicrotask(()=>{if(!aborted)req.onsuccess()});return req},put(value,key){assert.equal(key,'active');pending=value},add(){}}},abort(){aborted=true;queueMicrotask(()=>tx.onabort?.())},complete(){if(aborted)throw Error('aborted');record=pending;tx.oncomplete()}};active=tx;return tx}}}
+(async()=>{const db=fakeDB(),raw={snapshot:null,match:null,draft:null,names:null,colors:null},s={schema:1,revision:1,match:{events:[]},draft:[{skill:'serve'}]};let ack=false;const p=D.commit(db,null,s,raw).then(()=>ack=true);await Promise.resolve();assert.equal(ack,false);assert.equal(db.record,null);db.active.complete();await p;assert.equal(ack,true);assert.equal(db.record.snapshot.draft.length,1);await assert.rejects(D.commit(db,null,{...s,revision:1},raw),/revision conflict/);assert.equal(db.record.snapshot.revision,1);await assert.rejects(D.commit({transaction(){return {durability:'default',abort(){}}}},null,s,raw),/durability/);console.log('PASS strict transaction acknowledgement, draft, stale revision, unsupported durability')})().catch(e=>{console.error(e);process.exitCode=1});

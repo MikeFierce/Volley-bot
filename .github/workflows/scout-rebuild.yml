@@ -14,6 +14,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -25,7 +27,7 @@ jobs:
           const scripts=[...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)];
           if(!scripts.length)throw Error('No inline scripts');
           scripts.forEach((s,i)=>new vm.Script(s[1],{filename:'inline-'+i+'.js'}));
-          for(const file of ['engine.js','match.js','sw.js'])new vm.Script(fs.readFileSync('scout-beta/rebuild/'+file,'utf8'),{filename:file});
+          for(const file of ['engine.js','match.js','sw.js','durable.js','sw-p0-2.js','sw-p0-3.js','sw-p1-1.js','sw-p1-2.js','sw-p1-3.js','sw-p1-4.js','sw-p1-5.js','sw-p1-6.js','sw-p1-7.js','sw-p1-8.js','sw-p1-9.js','sw-p2-0.js','sw-p2-1.js','sw-p2-2.js','sw-p2-3.js','sw-p2-4.js','exchange.js'])new vm.Script(fs.readFileSync('scout-beta/rebuild/'+file,'utf8'),{filename:file});
           const manifest=JSON.parse(fs.readFileSync('scout-beta/rebuild/manifest.webmanifest','utf8'));
           if(manifest.display!=='standalone')throw Error('PWA standalone not enabled');
           console.log('Production syntax and PWA PASS');
@@ -33,5 +35,29 @@ jobs:
       - name: Run engine smoke tests
         run: node scout-beta/rebuild/tests/smoke.test.cjs
 
+      - name: External DVW and VIS exchange regression
+        run: node scout-beta/rebuild/tests/exchange.test.cjs
+
       - name: Run audit storage regression
         run: node scout-beta/rebuild/tests/audit-storage.test.cjs
+
+      - name: Verify durable migration and bundle parity
+        run: node scout-beta/rebuild/tests/durable.test.cjs
+      - name: Install Chromium test runner
+        run: |
+          npm install --no-save --package-lock=false playwright axe-core@4.10.3
+          npx playwright install --with-deps chromium
+          command -v ffmpeg >/dev/null || sudo apt-get install -y ffmpeg
+      - name: Browser durable storage acceptance
+        run: node scout-beta/rebuild/tests/durable-browser.test.cjs
+      - name: Chromium crash after commit
+        run: node scout-beta/rebuild/tests/durable-crash.test.cjs
+
+      - name: Coherent shell and offline navigation
+        run: node scout-beta/rebuild/tests/coherent-shell.test.cjs
+
+      - name: Paired LIVE performance benchmark
+        run: node scout-beta/rebuild/tests/live-perf.test.cjs
+
+      - name: Isolated Scout server API and browser acceptance
+        run: node --experimental-sqlite scout-beta/rebuild/tests/server.test.cjs
