@@ -58,6 +58,21 @@ const server=http.createServer((req,res)=>{try{const u=new URL(req.url,'http://1
  await page.locator('#mobileWinA').click();await saved(page);await page.locator('#tabAnalysis').click();assert.match(await page.locator('#stats').innerText(),/2\s*:\s*0/);
  await page.reload();await saved(page);await page.locator('#tabLive').click();assert.equal(await page.locator('#compactMode').getAttribute('aria-pressed'),'true');
  console.log('PASS real Chromium: stable controls, deferred report refresh and compact preference');
+ // Independent audit P1-01–04, with the exact six-player blocker and a setter under libero.
+ const importSynthetic=async (mt)=>{await page.locator('#tabAnalysis').click();await page.locator('#file').setInputFiles({name:'audit-p15.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(mt))});await page.waitForFunction(()=>document.querySelector('#message')?.textContent.includes('Матч импортирован'));await saved(page);await page.locator('#tabLive').click()};
+ const sixFields={a:six.a,b:six.b};let stopped=M.startSet(M.newMatch({rosters:sixFields}),{lineups:ls,firstServer:'a'});stopped=M.appendRally(stopped,{id:'played',winner:'a'});await importSynthetic(stopped);
+ await page.locator('#journalSide').selectOption('a');await page.locator('#journalKind').selectOption('disqualification');await page.locator('#journalPlayer').selectOption('a1');await page.locator('#sanctionReplacement').selectOption('incomplete');await page.locator('#journalAdd').click();await saved(page);
+ assert.equal(await page.locator('#nextSetLive').isVisible(),false);assert.equal(await page.locator('#finishIncompleteLive').isVisible(),true);await page.locator('#finishIncompleteLive').click();await saved(page);assert.match(await page.locator('#courtSwitchNotice').innerText(),/присуждено партий 2/);
+ const readMatch=()=>page.evaluate(async()=>{const db=await ScoutDurable.open(indexedDB);try{return (await ScoutDurable.read(db)).snapshot.match}finally{db.close()}});
+ let completed=await readMatch();assert.equal(M.derive(completed).won.b,3);assert.equal(M.derive(completed).playedWon.b,1);assert.equal(completed.sets.length,1);assert.equal(E.derive(completed.sets[0]).rallies.length,1);await page.reload();await saved(page);assert.equal(M.derive(await readMatch()).finished,true);
+ const rr={a:rs.a,b:[...rs.b,{id:'b7',number:'7',name:'Reserve B',role:'field'},{id:'lb1',number:'8',name:'Libero B',role:'libero'}]};
+ let covered=M.startSet(M.newMatch({rosters:rr}),{lineups:ls,firstServer:'a',positions:{b:{b1:'setter'}},systems:{a:'free',b:'5-1'}});covered=M.appendLineupEvent(covered,{type:'libero',side:'b',action:'enter',liberoId:'lb1',replacedId:'b1',zone:'1'});await importSynthetic(covered);
+ assert.equal(await page.locator('#courts .team-b .active-setter').count(),0);assert.match(await page.locator('#courts .team-b > small').innerText(),/Связующий вне площадки/);
+ await page.locator('#journalSide').selectOption('b');await page.locator('#journalKind').selectOption('disqualification');await page.locator('#journalPlayer').selectOption('b1');await page.locator('#sanctionReplacement').selectOption('b7');await page.locator('#journalAdd').click();await saved(page);let state15=E.derive(await activeSet());assert.equal(state15.liberos.b,null);assert.equal(state15.lineups.b['1'],'b7');assert.equal(state15.disqualified.b[0],'b1');assert.equal(await page.locator('#courts .team-b .active-setter').count(),1);
+ await page.locator('#journalSide').selectOption('a');await page.locator('#journalKind').selectOption('injury');await page.locator('#journalPlayer').selectOption('a1');await page.locator('#sanctionReplacement').selectOption('a7');await page.locator('#journalAdd').click();await saved(page);state15=E.derive(await activeSet());assert.equal(state15.lineups.a['1'],'a7');assert.equal(state15.score.a,0);assert.equal(state15.score.b,0);
+ for(const id of ['side','operation','out','incoming','journalSide','journalKind','journalPlayer'])assert.ok(await page.locator('#'+id).getAttribute('aria-label'));await page.setViewportSize({width:768,height:1024});assert.equal(await page.locator('#compactMode').isVisible(),false);
+ console.log('PASS real Chromium: incomplete match, covered player sanction, active setter, injury and accessible controls');
+
 
 
 
