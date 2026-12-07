@@ -98,6 +98,28 @@ const server=http.createServer((req,res)=>{try{const u=new URL(req.url,'http://1
  await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
  for(const width of [390,1440]){await page.setViewportSize({width,height:width===390?844:900});const findings=await page.evaluate(async()=>{const r=await axe.run(document,{runOnly:{type:'rule',values:['select-name','color-contrast','scrollable-region-focusable']}});return r.violations.map(v=>({id:v.id,targets:v.nodes.map(n=>n.target)}))});console.log('SCOUT_AXE '+JSON.stringify({width,findings}));const targeted=['#side','#operation','#out','#incoming','#journalSide','#journalKind','#journalPlayer','.team-a > small','.team-b > small','.team-a > .bench','.team-b > .bench'];assert.equal(findings.flatMap(x=>x.targets).flat().filter(x=>targeted.includes(x)).length,0)}
  console.log('PASS axe: targeted independent audit violations absent at 390 and 1440');
+ // Keyboard mode is opt-in. Test actual physical key sequences, focus isolation and repeat protection.
+ await importSynthetic(M.startSet(M.newMatch({rosters:rs}),{lineups:ls,firstServer:'a'}));
+ await page.setViewportSize({width:1440,height:900});
+ if(await page.locator('#fastMode').getAttribute('aria-pressed')==='true')await page.locator('#fastMode').click();
+ assert.equal(await page.locator('#keyboardMode').getAttribute('aria-pressed'),'false');await page.locator('#keyboardMode').click();
+ const keys=async (...seq)=>{for(const k of seq)await page.keyboard.press(k)};
+ await keys('KeyA','Digit1','KeyQ','KeyX','Enter');await saved(page);assert.match(await page.locator('#draft').innerText(),/розыгрыше: 1/);
+ await keys('KeyS','Digit6','KeyW','KeyX','Enter');await saved(page);assert.match(await page.locator('#draft').innerText(),/розыгрыше: 2/);
+ await keys('Backspace');await saved(page);assert.match(await page.locator('#draft').innerText(),/розыгрыше: 1/);
+ await keys('KeyJ');assert.match(await page.locator('#score').innerText(),/0\s*:\s*0/);
+ await keys('KeyS','Shift+KeyJ');assert.match(await page.locator('#score').innerText(),/0\s*:\s*0/);
+ await keys('Shift+KeyJ');await saved(page);assert.match(await page.locator('#score').innerText(),/1\s*:\s*0/);
+ await page.evaluate(()=>document.querySelector('#liveWorkspace').dispatchEvent(new KeyboardEvent('keydown',{code:'KeyJ',key:'J',shiftKey:true,repeat:true,bubbles:true})));assert.match(await page.locator('#score').innerText(),/1\s*:\s*0/);
+ // Typing in the journal and opening a dialog must not mutate score.
+ await page.locator('#journalNote').focus();await keys('Shift+KeyJ','Backspace');assert.match(await page.locator('#score').innerText(),/1\s*:\s*0/);
+ await page.evaluate(()=>{const d=document.createElement('dialog');d.id='synthetic-keyboard-modal';d.innerHTML='<button>Close</button>';document.body.append(d);d.showModal()});await keys('Shift+KeyJ');assert.match(await page.locator('#score').innerText(),/1\s*:\s*0/);await page.evaluate(()=>document.querySelector('#synthetic-keyboard-modal').remove());
+ await page.locator('#fastMode').click();await page.locator('#liveWorkspace').focus();await keys('KeyA','Digit1','KeyQ','KeyX');await saved(page);assert.match(await page.locator('#draft').innerText(),/розыгрыше: 1/);await keys('Enter');assert.match(await page.locator('#draft').innerText(),/розыгрыше: 1/);await keys('Shift+KeyJ');await saved(page);
+ assert.match(await page.locator('#score').innerText(),/2\s*:\s*0/);const kbState=E.derive(await activeSet());assert.equal(kbState.rallies.length,2);assert.equal(kbState.rallies.reduce((n,r)=>n+r.contacts.length,0),2);
+ await page.reload();await saved(page);await page.locator('#tabLive').click();assert.equal(await page.locator('#keyboardMode').getAttribute('aria-pressed'),'true');
+ const readOnly=await ctx.newPage();await readOnly.goto(url+'/new/index.html');await readOnly.waitForFunction(()=>document.querySelector('#writerNotice')?.textContent.includes('Режим просмотра'));await readOnly.locator('#tabLive').click();await readOnly.locator('#liveWorkspace').focus();await readOnly.keyboard.press('Shift+KeyJ');assert.match(await readOnly.locator('#score').innerText(),/2\s*:\s*0/);await readOnly.close();
+ console.log('PASS real Chromium: keyboard manual and fast input, explicit scoring, repeat/focus/modal/read-only protection');
+
 
 
 
