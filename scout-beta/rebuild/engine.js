@@ -95,16 +95,16 @@ function statistics(m){
   teams[rally.winner].ralliesWon++;
   let ambiguous=false;try{validateTerminal(rally.contacts)}catch{ambiguous=true}for(const c of rally.contacts){
    const k=c.side+':'+c.playerId;
-   if(!players[k])players[k]={side:c.side,playerId:c.playerId,total:0,skills:{},qualities:{},bySkill:{},passTypes:{},combinations:{},byPosition:{}};
+   if(!players[k])players[k]={side:c.side,playerId:c.playerId,total:0,skills:{},qualities:{},bySkill:{},passTypes:{},combinations:{},byPosition:{},byPositionSkill:{}};
    const p=players[k],t=teams[c.side];const position=rally.before.positions[c.side][c.playerId]||'player';p.byPosition[position]=(p.byPosition[position]||0)+1;if(c.passType)p.passTypes[c.passType]=(p.passTypes[c.passType]||0)+1;if(c.combination)p.combinations[c.combination]=(p.combinations[c.combination]||0)+1;p.total++;p.skills[c.skill]=(p.skills[c.skill]||0)+1;
-   const by=p.bySkill[c.skill]||(p.bySkill[c.skill]={total:0,graded:0,qualities:{},outcomes:{},outcomesTagged:0});addGrade(by,c.quality,ambiguous?null:c.result);
+   const by=p.bySkill[c.skill]||(p.bySkill[c.skill]={total:0,graded:0,qualities:{},outcomes:{},outcomesTagged:0});addGrade(by,c.quality,ambiguous?null:c.result);const roleSkills=p.byPositionSkill[position]||(p.byPositionSkill[position]={});const roleBy=roleSkills[c.skill]||(roleSkills[c.skill]={total:0,graded:0,qualities:{},outcomes:{},outcomesTagged:0});addGrade(roleBy,c.quality,ambiguous?null:c.result);
    const teamBy=t.bySkill[c.skill]||(t.bySkill[c.skill]={total:0,graded:0,qualities:{},outcomes:{},outcomesTagged:0});addGrade(teamBy,c.quality,ambiguous?null:c.result);
    if(c.quality!==undefined){p.qualities[c.quality]=(p.qualities[c.quality]||0)+1;t.qualities[c.quality]=(t.qualities[c.quality]||0)+1;}
    t.contacts++;
   }
  }
  const summarize=by=>{by.positive=(by.qualities['++']||0)+(by.qualities['+']||0);by.negative=(by.qualities['-']||0)+(by.qualities['=']||0);by.positivePct=by.graded?Math.round(by.positive/by.graded*1000)/10:null;by.errorPct=by.graded?Math.round((by.qualities['=']||0)/by.graded*1000)/10:null;by.points=by.outcomes.point||0;by.errors=by.outcomes.error||0;by.efficiencyPct=by.outcomesTagged===by.total&&by.total?Math.round((by.points-by.errors)/by.total*1000)/10:null};
- for(const p of Object.values(players))for(const by of Object.values(p.bySkill))summarize(by);
+ for(const p of Object.values(players)){for(const by of Object.values(p.bySkill))summarize(by);for(const roleSkills of Object.values(p.byPositionSkill))for(const by of Object.values(roleSkills))summarize(by)}
  for(const t of Object.values(teams)){for(const by of Object.values(t.bySkill))summarize(by);t.sideOutPct=t.receivingRallies?Math.round(t.sideOuts/t.receivingRallies*1000)/10:null;t.breakPointPct=t.servingRallies?Math.round(t.breakPoints/t.servingRallies*1000)/10:null}
  return {score:copy(state.score),teams,players,rallies:state.rallies.length,ambiguousRallies:state.rallies.filter(r=>{try{validateTerminal(r.contacts);return false}catch{return true}}).map(r=>r.id)};
 }
