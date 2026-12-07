@@ -13,4 +13,18 @@ const server=http.createServer((req,res)=>{try{const u=new URL(req.url,'http://1
  await oldPage.locator('#winB').evaluate(b=>b.click());await page.waitForFunction(()=>!document.querySelector('#recoveryPanel').hidden);await oldPage.close();await page.reload();await page.waitForFunction(()=>!document.querySelector('#recoveryPanel').hidden);assert.match(await page.locator('#score').innerText(),/2\s*:\s*0/);
  page.on('dialog',d=>d.accept());await page.waitForFunction(()=>!document.querySelector('#keepCurrentMatch').disabled);await page.locator('#keepCurrentMatch').click();await saved(page);await page.locator('#winA').evaluate(b=>b.click());await saved(page);assert.match(await page.locator('#score').innerText(),/3\s*:\s*0/);assert.deepEqual(errors,[]);
  await ctx.close();ctx=null;ctx=await open();page=await ctx.newPage();await page.goto(url+'/new/index.html');await saved(page);assert.match(await page.locator('#score').innerText(),/3\s*:\s*0/);console.log('PASS real Chromium: legacy divergence persists, explicit recovery, one writer, confirmed restart');
+ // Historical correction and CSV from a synthetic two-set import.
+ const E=require('../engine.js'),M=require('../match.js'),rs={a:[],b:[]},ls={a:{},b:{}};
+ for(const side of ['a','b'])for(let i=1;i<=6;i++){rs[side].push({id:side+i,number:String(i),name:'Test '+side+i,role:'field'});ls[side][i]=side+i}
+ let mt=M.startSet(M.newMatch({rosters:rs}),{lineups:ls,firstServer:'a',positions:{a:{a1:'setter'}}});const contact={side:'a',playerId:'a1',skill:'Атака',quality:'+'};
+ mt=M.appendRally(mt,{id:'first',winner:'a',contacts:[contact]});mt=M.appendLineupEvent(mt,{type:'position',side:'a',playerId:'a1',position:'outside'});mt=M.appendRally(mt,{id:'second',winner:'a',contacts:[contact]});
+ const terminal={...contact,result:'point'};mt.sets[0].events.push({type:'rally',id:'legacy',winner:'a',contacts:[terminal,terminal,terminal]});for(let i=3;i<25;i++)mt=M.appendRally(mt,{id:'fill'+i,winner:'a'});mt=M.startSet(mt,{lineups:ls,firstServer:'b'});
+ page.on('dialog',d=>d.accept());await page.locator('#file').setInputFiles({name:'synthetic.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(mt))});await page.waitForFunction(()=>document.querySelector('#message')?.textContent.includes('Матч импортирован'));await saved(page);
+ await page.locator('#tabAnalysis').click();await page.locator('#historySet').selectOption('0');await page.locator('#history button').filter({hasText:/^#3 •/}).click();assert.equal(await page.locator('#batchOutcomePanel').evaluate(e=>e.open),true);
+ await page.locator('#batchOutcomeRows select').nth(0).selectOption('inplay');await page.locator('#batchOutcomeRows select').nth(1).selectOption('inplay');await page.locator('#saveBatchOutcomes').click();await saved(page);assert.equal(await page.locator('#editRallyDialog').evaluate(e=>e.open),false);
+ const active=await page.evaluate(async()=>{const db=await ScoutDurable.open(indexedDB);try{return (await ScoutDurable.read(db)).snapshot.match}finally{db.close()}});
+ assert.equal(active.corrections[0].before.contacts.filter(c=>c.result==='point').length,3);assert.equal(E.statistics(active.sets[0]).ambiguousRallies.length,0);assert.deepEqual(active.sets[1],mt.sets[1]);
+ const downloaded=page.waitForEvent('download');await page.locator('#exportCsv').click();const dl=await downloaded,txt=fs.readFileSync(await dl.path(),'utf8');assert.match(txt,/"Связующий";"Атака";"1"/);assert.match(txt,/"Доигровщик";"Атака";"4"/);
+ console.log('PASS real Chromium: historical batch correction and role-aware CSV');
+
  }finally{if(ctx)await ctx.close();fs.rmSync(dir,{recursive:true,force:true});server.close()}})().catch(e=>{console.error(e);process.exitCode=1;server.close()});
