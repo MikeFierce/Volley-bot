@@ -11,7 +11,7 @@ This service is separate from the Telegram bot and the static Scout PWA. No exis
 ## Workflow
 Open the Library → Cloud copies → check server → sign in. Save a confirmed match as a new cloud copy. A linked copy can be updated by its owner only if the expected server revision still matches. Open a copy on another device explicitly; the currently open local match is archived first. If two devices change the same cloud revision, the second is rejected without replacing its local data. Choose a separate copy or explicitly open the remote version after reviewing. Offline scoring remains independent.
  
-Cloud payload includes match, draft, team names and colors, but not account credentials, device-only undo history, archives, video or team library. Undo history is persisted locally and in full emergency packages. Cloud transfers are explicit; no automatic background synchronization or live collaboration is claimed.
+Cloud payload includes match, draft, team names and colors, but not account credentials, device-only undo history, archives, video or team library. Undo history is persisted locally and in full emergency packages. Optional auto-upload sends the latest confirmed local state when a linked match is dirty and the user is authenticated. It retries after reconnect, never automatically pulls remote changes, and persists a conflict pause if another device updated the same revision. Simultaneous collaborative editing is not supported. The page must be open for auto-upload; no service-worker background upload is claimed.
  
 ## Checks
 `node --test scout-beta/server/server.test.cjs`
