@@ -119,6 +119,20 @@ const server=http.createServer((req,res)=>{try{const u=new URL(req.url,'http://1
  await page.reload();await saved(page);await page.locator('#tabLive').click();assert.equal(await page.locator('#keyboardMode').getAttribute('aria-pressed'),'true');
  const readOnly=await ctx.newPage();await readOnly.goto(url+'/new/index.html');await readOnly.waitForFunction(()=>document.querySelector('#writerNotice')?.textContent.includes('Режим просмотра'));await readOnly.locator('#tabLive').click();await readOnly.locator('#liveWorkspace').focus();await readOnly.keyboard.press('Shift+KeyJ');assert.match(await readOnly.locator('#score').innerText(),/2\s*:\s*0/);await readOnly.close();
  console.log('PASS real Chromium: keyboard manual and fast input, explicit scoring, repeat/focus/modal/read-only protection');
+ // Coach report: two rotations, historical role change, filtered contact export and lineup exposure.
+ let reportMatch=M.startSet(M.newMatch({rosters:rs}),{lineups:ls,firstServer:'a',positions:{a:{a1:'setter'}}});
+ reportMatch=M.appendRally(reportMatch,{id:'coach-serve',winner:'a',contacts:[{side:'a',playerId:'a1',skill:'Подача',quality:'+',result:'inplay',videoTimeSec:12}]});
+ reportMatch=M.appendLineupEvent(reportMatch,{type:'position',side:'a',playerId:'a1',position:'outside'});
+ reportMatch=M.appendRally(reportMatch,{id:'coach-attack',winner:'a',contacts:[{side:'a',playerId:'a1',skill:'Атака',quality:'++',result:'point',videoTimeSec:24}]});
+ await importSynthetic(reportMatch);await page.locator('#tabAnalysis').click();await page.locator('#coachReport summary').click();await page.waitForFunction(()=>document.querySelector('#coachSummary').textContent.includes('2 касаний'));
+ await page.locator('#coachSkill').selectOption('Атака');assert.match(await page.locator('#coachSummary').innerText(),/1 касаний · 2 сыгранных/);assert.match(await page.locator('#coachContactTable').innerText(),/100%/);assert.equal(await page.locator('#coachPairTable tbody tr').count(),15);assert.equal(await page.locator('#coachEpisodeTable tbody tr').count(),1);
+ await page.locator('#coachRole').selectOption('setter');assert.match(await page.locator('#coachSummary').innerText(),/0 касаний · 1 сыгранных/);
+ await page.locator('#coachRole').selectOption('outside');assert.match(await page.locator('#coachSummary').innerText(),/1 касаний · 1 сыгранных/);
+ const episodeDownload=page.waitForEvent('download');await page.locator('#coachEpisodesExport').click();const episodeCSV=fs.readFileSync(await (await episodeDownload).path(),'utf8');assert.match(episodeCSV,/"coach-attack"/);assert.match(episodeCSV,/"24"/);assert.doesNotMatch(episodeCSV,/"coach-serve"/);
+ const reportDownload=page.waitForEvent('download');await page.locator('#coachExport').click();const reportCSV=fs.readFileSync(await (await reportDownload).path(),'utf8');assert.match(reportCSV,/"Состав"/);assert.match(reportCSV,/"Пара"/);
+ await page.locator('#coachReset').click();assert.match(await page.locator('#coachSummary').innerText(),/2 касаний/);assert.deepEqual((await readMatch()).sets,reportMatch.sets);
+ console.log('PASS real Chromium: coach filters, pair exposure, historical role and episode CSV; no ledger mutation');
+
 
 
 
