@@ -14,7 +14,7 @@ function derive(m){
   if(i>0&&i<m.bestOf-1&&set.initial.firstServer===m.sets[i-1].initial.firstServer)throw Error('Starting service must alternate');
   for(const side of ['a','b']){const declared=set.initial.unavailable?.[side]||[];if(JSON.stringify([...declared].sort())!==JSON.stringify([...disqualified[side]].sort()))throw Error('Disqualification history conflicts with set lineup')}
   const state=E.derive(set);for(const side of ['a','b'])disqualified[side].push(...state.disqualified[side]);
-  sets.push({number:i+1,score:clone(state.score),finished:state.finished,firstServer:set.initial.firstServer,rallies:state.rallies.length});
+  sets.push({number:i+1,score:clone(state.score),finished:state.finished,firstServer:set.initial.firstServer,rallies:state.rallies.length,incomplete:state.incomplete});
   if(state.finished){const winner=state.score.a>state.score.b?'a':'b';won[winner]++;if(won[winner]===need)finished=true}
  }
  return {sets,won,finished,disqualified,winner:finished?(won.a>won.b?'a':'b'):null,nextSet:finished?null:sets.length+1};
