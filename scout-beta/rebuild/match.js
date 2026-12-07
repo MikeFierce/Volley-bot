@@ -37,6 +37,7 @@ function updateCurrentSet(m,fn){
 function appendRally(m,rally){return updateCurrentSet(m,s=>E.appendRally(s,rally))}
 function appendLineupEvent(m,event){return updateCurrentSet(m,s=>E.appendLineupEvent(s,event))}
 function appendAnnotation(m,event){return updateCurrentSet(m,s=>E.appendAnnotation(s,event))}
+function editHistoricalRally(m,setIndex,id,patch){if(!Number.isInteger(setIndex)||setIndex<0||setIndex>=m.sets.length)throw Error('Invalid set index');const n=clone(m),set=n.sets[setIndex],original=set.events.find(e=>e.type==='rally'&&e.id===id);if(!original)throw Error('Rally not found');const updated=E.editRally(set,id,patch);n.sets[setIndex]=updated;validateSnapshot(n);const revised=updated.events.find(e=>e.type==='rally'&&e.id===id);if(JSON.stringify(original)!==JSON.stringify(revised)){if(n.corrections!==undefined&&!Array.isArray(n.corrections))throw Error('Invalid correction history');n.corrections=[...(n.corrections||[]),{set:setIndex+1,rallyId:id,at:new Date().toISOString(),before:clone(original),after:clone(revised)}]}return n}
 function statistics(m){const state=derive(m);return {match:state,sets:m.sets.map((set,i)=>({number:i+1,statistics:E.statistics(set)}))}}
-return {newMatch,derive,validateSnapshot,startSet,updateCurrentSet,appendRally,appendLineupEvent,appendAnnotation,statistics};
+return {newMatch,derive,validateSnapshot,startSet,updateCurrentSet,appendRally,appendLineupEvent,appendAnnotation,editHistoricalRally,statistics};
 });
