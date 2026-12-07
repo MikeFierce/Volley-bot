@@ -4,8 +4,8 @@
 const zones=['1','6','5','4','3','2'],back=new Set(['1','6','5']),copy=x=>JSON.parse(JSON.stringify(x));
 function validateLineup(l){if(!l||zones.some(z=>!l[z]))throw Error('Missing lineup zone');if(new Set(zones.map(z=>l[z])).size!==6)throw Error('Duplicate player')}
 function rotate(l){const out={};for(let i=0;i<zones.length;i++)out[zones[(i+1)%6]]=l[zones[i]];return out}
-function newMatch({lineups,rosters=null,firstServer='a',target=25,rulesVersion=2}={}){if(!['a','b'].includes(firstServer))throw Error('Invalid first server');if(!lineups)throw Error('Lineups required');if(!Number.isInteger(target)||target<2)throw Error('Invalid target');validateLineup(lineups.a);validateLineup(lineups.b);
-if(rosters){if(!rosters.a||!rosters.b)throw Error('Invalid roster');const allIds=new Set();for(const side of ['a','b']){const rs=rosters[side];if(!Array.isArray(rs)||rs.some(p=>!p||typeof p.id!=='string'||!p.id||!['field','libero'].includes(p.role))||new Set(rs.map(p=>p.id)).size!==rs.length)throw Error('Invalid roster');for(const p of rs){if(allIds.has(p.id))throw Error('Duplicate cross-team player ID');allIds.add(p.id)}for(const id of Object.values(lineups[side])){const p=rs.find(p=>p.id===id);if(!p||p.role==='libero')throw Error('Invalid starting six')}}}return {schema:1,initial:{lineups:copy(lineups),rosters:copy(rosters),firstServer,target,rulesVersion},events:[]}}
+function newMatch({lineups,rosters=null,firstServer='a',target=25,rulesVersion=2,unavailable={a:[],b:[]}}={}){if(!['a','b'].includes(firstServer))throw Error('Invalid first server');if(!lineups)throw Error('Lineups required');if(!Number.isInteger(target)||target<2)throw Error('Invalid target');validateLineup(lineups.a);validateLineup(lineups.b);
+if(rosters){if(!rosters.a||!rosters.b)throw Error('Invalid roster');const allIds=new Set();for(const side of ['a','b']){const rs=rosters[side];if(!Array.isArray(rs)||rs.some(p=>!p||typeof p.id!=='string'||!p.id||!['field','libero'].includes(p.role))||new Set(rs.map(p=>p.id)).size!==rs.length)throw Error('Invalid roster');for(const p of rs){if(allIds.has(p.id))throw Error('Duplicate cross-team player ID');allIds.add(p.id)}for(const id of Object.values(lineups[side])){const p=rs.find(p=>p.id===id);if(!p||p.role==='libero')throw Error('Invalid starting six')}}}return {schema:1,initial:{lineups:copy(lineups),rosters:copy(rosters),firstServer,target,rulesVersion,unavailable:copy(unavailable)},events:[]}}
 function rosterOf(m,side){return m.initial.rosters?.[side]||null}
 function legalPlayer(m,side,id){const roster=rosterOf(m,side);return !roster||roster.some(p=>p.id===id)}
 function liberoIds(m,side){return (rosterOf(m,side)||[]).filter(p=>p.role==='libero').map(p=>p.id)}
@@ -16,7 +16,7 @@ function applyLibero(m,s,e){
  if(action==='enter'&&active)throw Error('Libero already on court');
  if((m.initial.rulesVersion===2?s.liberoActionAt[side]===s.completedRallies:s.liberoActionAt[side]===s.rallies.length))throw Error('Completed rally required between Libero replacements');
  if(action==='enter'){
-  if(!ids.includes(e.liberoId))throw Error('Unregistered libero');
+  if(!ids.includes(e.liberoId)||s.unavailable[side].includes(e.liberoId))throw Error('Unregistered or sanctioned libero');
   if(e.zone==='1'&&s.serving===side)throw Error('Libero cannot serve');if(!back.has(e.zone))throw Error('Libero must enter back row');
   if(s.lineups[side][e.zone]!==e.replacedId)throw Error('Replacement player not in zone');
   s.liberos[side]={id:e.liberoId,replacedId:e.replacedId,zone:e.zone};
@@ -26,14 +26,14 @@ function applyLibero(m,s,e){
   s.liberos[side]=null;
  }else if(action==='switch'){
   if(!active||active.id!==e.outId)throw Error('Outgoing libero not on court');
-  if(!ids.includes(e.inId)||e.inId===e.outId)throw Error('Invalid incoming libero');
+  if(!ids.includes(e.inId)||e.inId===e.outId||s.unavailable[side].includes(e.inId))throw Error('Invalid incoming libero');
   s.liberos[side]={...active,id:e.inId};
  }else throw Error('Unknown libero action');
  s.liberoActionAt[side]=m.initial.rulesVersion===2?s.completedRallies:s.rallies.length;
 }
 function applySub(m,s,e){
  const {side,outId,inId}=e;if(!['a','b'].includes(side))throw Error('Invalid side');
- if(!legalPlayer(m,side,inId)||liberoIds(m,side).includes(inId))throw Error('Invalid substitute');
+ if(!legalPlayer(m,side,inId)||liberoIds(m,side).includes(inId)||s.unavailable[side].includes(inId))throw Error('Invalid substitute');
  const z=zones.find(z=>s.lineups[side][z]===outId);if(!z)throw Error('Outgoing player not on court');
  if(Object.values(s.lineups[side]).includes(inId))throw Error('Substitute already on court');
  if(s.substitutions[side].length>=6)throw Error('Six substitutions per set exceeded');
@@ -52,6 +52,13 @@ function applySub(m,s,e){
  if(s.liberos[side]?.zone===z)throw Error('Release libero before substitution');
  s.lineups[side][z]=inId;s.substitutions[side].push({outId,inId,zone:z});
 }
+// Enforced sanctions are explicit new annotations; legacy notes remain historical notes.
+function applySanction(m,s,e){const {side,playerId,kind,replacementId}=e;if(!playerId||!legalPlayer(m,side,playerId)||s.unavailable[side].includes(playerId))throw Error('Select an eligible sanctioned player');const active=s.liberos[side],underlying=Object.values(s.lineups[side]).includes(playerId);
+if(active?.replacedId===playerId)throw Error('Sanction of player currently replaced by libero requires exceptional procedure');
+if(active?.id===playerId){if(replacementId)throw Error('Libero sanction returns replaced player');s.liberos[side]=null;s.liberoActionAt[side]=null;s.automaticLiberoExits.push({side,id:playerId,replacedId:active.replacedId,from:active.zone,to:active.zone,reason:kind,annotationId:e.id})}
+else if(underlying){if(!replacementId)throw Error('Immediate legal replacement required');try{applySub(m,s,{side,outId:playerId,inId:replacementId})}catch(err){throw Error('Legal replacement unavailable: '+err.message)}}
+else if(replacementId)throw Error('Bench sanction does not require substitution');
+s.unavailable[side].push(playerId);if(kind==='disqualification')s.disqualified[side].push(playerId)}
 function validateTerminal(contacts){if(!Array.isArray(contacts))throw Error('Contacts must be array');const terminal=contacts.map((c,i)=>c?.result==='point'||c?.result==='error'?i:-1).filter(i=>i>=0);if(terminal.length>1)throw Error('Multiple terminal outcomes');if(terminal.length&&terminal[0]!==contacts.length-1)throw Error('Contact after terminal outcome');return true}
 function validateContacts(m,s,contacts){
  const allowed=new Set(['serve','receive','set','attack','block','dig','Подача','Приём','Передача','Атака','Блок','Защита']);
@@ -69,10 +76,10 @@ function validateContacts(m,s,contacts){
  }
 }
 const positions=['player','setter','outside','opposite','middle','universal'];function initialPositions(m){const r={a:{},b:{}};for(const side of ['a','b'])for(const p of rosterOf(m,side)||[])r[side][p.id]=p.role==='libero'?'libero':positions.includes(p.position)?p.position:'player';return r}function changePosition(m,s,side,id,position){if(!['a','b'].includes(side)||!positions.includes(position)||!legalPlayer(m,side,id)||liberoIds(m,side).includes(id)||!Object.values(s.lineups[side]).includes(id))throw Error('Invalid field position change');s.positions[side][id]=position}
-function derive(m){const {lineups,firstServer,target}=m.initial;const s={score:{a:0,b:0},serving:firstServer,lineups:copy(lineups),rallies:[],finished:false,liberos:{a:null,b:null},substitutions:{a:[],b:[]},substitutionPairs:{a:{},b:{}},returnedStarters:{a:[],b:[]},liberoActionAt:{a:null,b:null},timeouts:{a:0,b:0},completedRallies:0,automaticLiberoExits:[],positions:initialPositions(m)};for(const e of m.events){if(e.type==='libero'){if(s.finished)throw Error('Set already finished');applyLibero(m,s,e);continue}
+function derive(m){const {lineups,firstServer,target}=m.initial;const unavailable=copy(m.initial.unavailable||{a:[],b:[]});for(const side of ['a','b']){if(!Array.isArray(unavailable[side])||new Set(unavailable[side]).size!==unavailable[side].length||unavailable[side].some(id=>!legalPlayer(m,side,id)))throw Error('Invalid unavailable players');if(Object.values(lineups[side]).some(id=>unavailable[side].includes(id)))throw Error('Sanctioned player in starting lineup')}const s={score:{a:0,b:0},serving:firstServer,lineups:copy(lineups),rallies:[],finished:false,liberos:{a:null,b:null},substitutions:{a:[],b:[]},substitutionPairs:{a:{},b:{}},returnedStarters:{a:[],b:[]},liberoActionAt:{a:null,b:null},timeouts:{a:0,b:0},completedRallies:0,unavailable,disqualified:{a:[],b:[]},automaticLiberoExits:[],positions:initialPositions(m)};for(const e of m.events){if(e.type==='libero'){if(s.finished)throw Error('Set already finished');applyLibero(m,s,e);continue}
 if(e.type==='substitution'){if(s.finished)throw Error('Set already finished');applySub(m,s,e);if(e.position!==undefined)changePosition(m,s,e.side,e.inId,e.position);continue}
 if(e.type==='position'){if(s.finished)throw Error('Set already finished');changePosition(m,s,e.side,e.playerId,e.position);continue}
-if(e.type==='annotation'){if(s.finished)throw Error('Set already finished');if(!['yellow','red','expulsion','disqualification','fault','timeout','note'].includes(e.kind)||!['a','b'].includes(e.side)||typeof e.note!=='string'||e.note.length>500)throw Error('Invalid journal event');if(e.kind==='timeout'&&++s.timeouts[e.side]>2)throw Error('Only two timeouts per team per set');continue}
+if(e.type==='annotation'){if(s.finished)throw Error('Set already finished');if(!['yellow','red','expulsion','disqualification','fault','timeout','note'].includes(e.kind)||!['a','b'].includes(e.side)||typeof e.note!=='string'||e.note.length>500)throw Error('Invalid journal event');if(e.kind==='timeout'&&++s.timeouts[e.side]>2)throw Error('Only two timeouts per team per set');if(e.enforced===true){if(!['expulsion','disqualification'].includes(e.kind))throw Error('Invalid enforced sanction');applySanction(m,s,e)}continue}
 if(e.type!=='rally')throw Error('Unsupported event');if(s.finished)throw Error('Set already finished');if(!['a','b'].includes(e.winner))throw Error('Invalid winner');if(!Array.isArray(e.contacts))throw Error('Contacts must be array');
 if(s.liberos[s.serving]?.zone==='1')throw Error('Libero cannot serve');if(e.reason!==undefined&&!['penalty'].includes(e.reason))throw Error('Invalid scoring reason');if(e.reason==='penalty'){if(e.contacts.length)throw Error('Penalty cannot include contacts');const previous=m.events[m.events.indexOf(e)-1];if(!previous||previous.type!=='annotation'||previous.kind!=='red'||previous.side===e.winner)throw Error('Penalty must follow red card of opponent')}validateContacts(m,s,e.contacts);for(const c of e.contacts){if(c.result==='point'&&c.side!==e.winner)throw Error('Point outcome conflicts with winner');if(c.result==='error'&&c.side===e.winner)throw Error('Error outcome conflicts with winner')}
 const before={score:copy(s.score),serving:s.serving,server:s.lineups[s.serving]['1'],lineups:copy(s.lineups),onCourt:{a:onCourt(s,'a'),b:onCourt(s,'b')},positions:copy(s.positions)};s.score[e.winner]++;if(e.winner!==s.serving){
@@ -86,7 +93,7 @@ function statistics(m){
  const addGrade=(v,q,result)=>{v.total++;if(q!==undefined){v.graded++;v.qualities[q]=(v.qualities[q]||0)+1}if(result){v.outcomes[result]=(v.outcomes[result]||0)+1;v.outcomesTagged++}};
  for(const e of m.events){
   if(e.type==='annotation')teams[e.side].annotations[e.kind]=(teams[e.side].annotations[e.kind]||0)+1;
-  if(e.type==='substitution')teams[e.side].substitutions++;
+  if(e.type==='substitution'||(e.type==='annotation'&&e.enforced&&e.replacementId))teams[e.side].substitutions++;
   if(e.type==='libero')teams[e.side].liberoActions++;
  }
  for(const rally of state.rallies){
@@ -129,7 +136,7 @@ function appendRally(m,{id,winner,contacts=[],reason=null}){validateTerminal(con
 function editRally(m,id,patch){const n=copy(m),i=n.events.findIndex(e=>e.type==='rally'&&e.id===id);if(i<0)throw Error('Rally not found');if(patch.winner!==undefined){if(n.events[i].reason==='penalty'&&patch.winner!==n.events[i].winner)throw Error('Penalty winner cannot be edited');n.events[i].winner=patch.winner}if(patch.contacts!==undefined){validateTerminal(patch.contacts);n.events[i].contacts=copy(patch.contacts)}else validateTerminal(n.events[i].contacts);derive(n);return n}
 function removeRally(m,id){const n=copy(m),i=n.events.findIndex(e=>e.type==='rally'&&e.id===id);if(i<0)throw Error('Rally not found');if(n.events[i].reason==='penalty'&&n.events[i-1]?.type==='annotation'&&n.events[i-1].kind==='red')n.events.splice(i-1,2);else n.events.splice(i,1);derive(n);return n}
 function appendLineupEvent(m,event){if(!['libero','substitution','position'].includes(event.type))throw Error('Unsupported lineup event');const n=copy(m);n.events.push(copy(event));derive(n);return n}
-function appendAnnotation(m,{kind,side,playerId=null,note=''}){const n=copy(m);n.events.push({type:'annotation',id:'a'+Date.now()+'-'+Math.random().toString(36).slice(2,7),kind,side,playerId,note});derive(n);return n}
+function appendAnnotation(m,{kind,side,playerId=null,note='',enforced=false,replacementId=null}){const n=copy(m);n.events.push({type:'annotation',id:'a'+Date.now()+'-'+Math.random().toString(36).slice(2,7),kind,side,playerId,note,...(enforced?{enforced:true,replacementId}:{})});derive(n);return n}
 function editEvent(m,eventIndex,patch){const n=copy(m);if(!Number.isInteger(eventIndex)||eventIndex<0||!n.events[eventIndex])throw Error('Event not found');if(!patch||typeof patch!=='object'||Array.isArray(patch)||'type' in patch||'id' in patch)throw Error('Event identity cannot be edited');n.events[eventIndex]={...n.events[eventIndex],...copy(patch)};if(n.events[eventIndex].type==='rally')validateTerminal(n.events[eventIndex].contacts);derive(n);return n}
 function editContact(m,rallyId,index,patch){const e=m.events.find(e=>e.type==='rally'&&e.id===rallyId);if(!e)throw Error('Rally not found');if(!Number.isInteger(index)||index<0||index>=e.contacts.length)throw Error('Contact not found');const contacts=copy(e.contacts);contacts[index]={...contacts[index],...copy(patch)};return editRally(m,rallyId,{contacts})}
 function addContact(m,id,contact){const e=m.events.find(e=>e.id===id);if(!e)throw Error('Rally not found');return editRally(m,id,{contacts:[...e.contacts,copy(contact)]})}
