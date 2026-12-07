@@ -18,6 +18,7 @@ function derive(m){
  }
  return {sets,won,finished,winner:finished?(won.a>won.b?'a':'b'):null,nextSet:finished?null:sets.length+1};
 }
+function validateSnapshot(m){const state=derive(m);if(!m.sets.length)throw Error('Match has no sets');for(const set of m.sets){E.newMatch(set.initial);const ids=set.events.filter(e=>e.type==='rally').map(e=>e.id);if(ids.some(id=>typeof id!=='string'||!id)||new Set(ids).size!==ids.length)throw Error('Invalid rally identifiers')}for(const side of ['a','b']){const roster=m.rosters?.[side];if(!Array.isArray(roster)||roster.length<6||roster.length>20)throw Error('Invalid match roster');const ids=new Map();for(const p of roster){if(!p||typeof p.id!=='string'||!p.id||ids.has(p.id)||!['field','libero'].includes(p.role))throw Error('Invalid match roster');ids.set(p.id,p.role)}for(const set of m.sets){const actual=set.initial.rosters?.[side];if(!Array.isArray(actual)||actual.length!==ids.size||new Set(actual.map(p=>p.id)).size!==ids.size||actual.some(p=>ids.get(p.id)!==p.role))throw Error('Set roster differs from match roster')}}return state}
 function startSet(m,{lineups,firstServer,positions=null}={}){
  const n=clone(m),state=derive(n),i=n.sets.length;
  if(state.finished)throw Error('Match already finished');
@@ -37,5 +38,5 @@ function appendRally(m,rally){return updateCurrentSet(m,s=>E.appendRally(s,rally
 function appendLineupEvent(m,event){return updateCurrentSet(m,s=>E.appendLineupEvent(s,event))}
 function appendAnnotation(m,event){return updateCurrentSet(m,s=>E.appendAnnotation(s,event))}
 function statistics(m){const state=derive(m);return {match:state,sets:m.sets.map((set,i)=>({number:i+1,statistics:E.statistics(set)}))}}
-return {newMatch,derive,startSet,updateCurrentSet,appendRally,appendLineupEvent,appendAnnotation,statistics};
+return {newMatch,derive,validateSnapshot,startSet,updateCurrentSet,appendRally,appendLineupEvent,appendAnnotation,statistics};
 });

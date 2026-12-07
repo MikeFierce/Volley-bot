@@ -32,3 +32,6 @@ jobs:
           NODE
       - name: Run engine smoke tests
         run: node scout-beta/rebuild/tests/smoke.test.cjs
+
+      - name: Run audit storage regression
+        run: node scout-beta/rebuild/tests/audit-storage.test.cjs
