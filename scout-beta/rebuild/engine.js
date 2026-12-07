@@ -52,6 +52,7 @@ function applySub(m,s,e){
  if(s.liberos[side]?.zone===z)throw Error('Release libero before substitution');
  s.lineups[side][z]=inId;s.substitutions[side].push({outId,inId,zone:z});
 }
+function validateTerminal(contacts){if(!Array.isArray(contacts))throw Error('Contacts must be array');const terminal=contacts.map((c,i)=>c?.result==='point'||c?.result==='error'?i:-1).filter(i=>i>=0);if(terminal.length>1)throw Error('Multiple terminal outcomes');if(terminal.length&&terminal[0]!==contacts.length-1)throw Error('Contact after terminal outcome');return true}
 function validateContacts(m,s,contacts){
  const allowed=new Set(['serve','receive','set','attack','block','dig','Подача','Приём','Передача','Атака','Блок','Защита']);
  for(const c of contacts){
@@ -92,12 +93,12 @@ function statistics(m){
   if(rally.reason==='penalty'){teams[rally.winner].penaltyPoints=(teams[rally.winner].penaltyPoints||0)+1;continue}
   const server=rally.before.serving,receiver=server==='a'?'b':'a';teams[server].servingRallies++;teams[receiver].receivingRallies++;if(rally.winner===server)teams[server].breakPoints++;else teams[receiver].sideOuts++;
   teams[rally.winner].ralliesWon++;
-  for(const c of rally.contacts){
+  let ambiguous=false;try{validateTerminal(rally.contacts)}catch{ambiguous=true}for(const c of rally.contacts){
    const k=c.side+':'+c.playerId;
    if(!players[k])players[k]={side:c.side,playerId:c.playerId,total:0,skills:{},qualities:{},bySkill:{},passTypes:{},combinations:{},byPosition:{}};
    const p=players[k],t=teams[c.side];const position=rally.before.positions[c.side][c.playerId]||'player';p.byPosition[position]=(p.byPosition[position]||0)+1;if(c.passType)p.passTypes[c.passType]=(p.passTypes[c.passType]||0)+1;if(c.combination)p.combinations[c.combination]=(p.combinations[c.combination]||0)+1;p.total++;p.skills[c.skill]=(p.skills[c.skill]||0)+1;
-   const by=p.bySkill[c.skill]||(p.bySkill[c.skill]={total:0,graded:0,qualities:{},outcomes:{},outcomesTagged:0});addGrade(by,c.quality,c.result);
-   const teamBy=t.bySkill[c.skill]||(t.bySkill[c.skill]={total:0,graded:0,qualities:{},outcomes:{},outcomesTagged:0});addGrade(teamBy,c.quality,c.result);
+   const by=p.bySkill[c.skill]||(p.bySkill[c.skill]={total:0,graded:0,qualities:{},outcomes:{},outcomesTagged:0});addGrade(by,c.quality,ambiguous?null:c.result);
+   const teamBy=t.bySkill[c.skill]||(t.bySkill[c.skill]={total:0,graded:0,qualities:{},outcomes:{},outcomesTagged:0});addGrade(teamBy,c.quality,ambiguous?null:c.result);
    if(c.quality!==undefined){p.qualities[c.quality]=(p.qualities[c.quality]||0)+1;t.qualities[c.quality]=(t.qualities[c.quality]||0)+1;}
    t.contacts++;
   }
@@ -105,33 +106,33 @@ function statistics(m){
  const summarize=by=>{by.positive=(by.qualities['++']||0)+(by.qualities['+']||0);by.negative=(by.qualities['-']||0)+(by.qualities['=']||0);by.positivePct=by.graded?Math.round(by.positive/by.graded*1000)/10:null;by.errorPct=by.graded?Math.round((by.qualities['=']||0)/by.graded*1000)/10:null;by.points=by.outcomes.point||0;by.errors=by.outcomes.error||0;by.efficiencyPct=by.outcomesTagged===by.total&&by.total?Math.round((by.points-by.errors)/by.total*1000)/10:null};
  for(const p of Object.values(players))for(const by of Object.values(p.bySkill))summarize(by);
  for(const t of Object.values(teams)){for(const by of Object.values(t.bySkill))summarize(by);t.sideOutPct=t.receivingRallies?Math.round(t.sideOuts/t.receivingRallies*1000)/10:null;t.breakPointPct=t.servingRallies?Math.round(t.breakPoints/t.servingRallies*1000)/10:null}
- return {score:copy(state.score),teams,players,rallies:state.rallies.length};
+ return {score:copy(state.score),teams,players,rallies:state.rallies.length,ambiguousRallies:state.rallies.filter(r=>{try{validateTerminal(r.contacts);return false}catch{return true}}).map(r=>r.id)};
 }
 function tactics(m){
  const state=derive(m),connections=[],setters={};
  const isSet=c=>c.skill==='Передача'||c.skill==='set',isReceive=c=>c.skill==='Приём'||c.skill==='receive',isAttack=c=>c.skill==='Атака'||c.skill==='attack';
- for(const rally of state.rallies){const cs=rally.contacts;
+ for(const rally of state.rallies){let ambiguous=false;try{validateTerminal(rally.contacts)}catch{ambiguous=true}const cs=rally.contacts;
   for(let i=0;i<cs.length;i++){const c=cs[i];if(!isSet(c))continue;
    const key=c.side+':'+c.playerId,entry=setters[key]||(setters[key]={side:c.side,playerId:c.playerId,sets:0,linked:0,byAttacker:{}});
    entry.sets++;
    let reception=null;for(let j=i-1;j>=0;j--){if(cs[j].side!==c.side||['Защита','dig'].includes(cs[j].skill))break;if(isReceive(cs[j])){reception=cs[j];break}}
    let attacker=null;for(let j=i+1;j<cs.length;j++){if(cs[j].side!==c.side||isSet(cs[j]))break;if(isAttack(cs[j])){attacker=cs[j];break}}
    const position=Object.entries(rally.before.lineups[c.side]).find(([,id])=>id===c.playerId)?.[0]||null;
-   const link={rallyId:rally.id,side:c.side,setterId:c.playerId,attackerId:attacker?.playerId||null,rotation:position,receptionQuality:reception?.quality??null,passType:c.passType||null,combination:c.combination||null,attackResult:attacker?.result||null,videoTimeSec:c.videoTimeSec??null};
+   const link={rallyId:rally.id,side:c.side,setterId:c.playerId,attackerId:attacker?.playerId||null,rotation:position,receptionQuality:reception?.quality??null,passType:c.passType||null,combination:c.combination||null,attackResult:ambiguous?null:attacker?.result||null,videoTimeSec:c.videoTimeSec??null};
    connections.push(link);
-   if(attacker){entry.linked++;const t=entry.byAttacker[attacker.playerId]||(entry.byAttacker[attacker.playerId]={count:0,points:0,errors:0,classified:0});t.count++;if(attacker.result){t.classified++;if(attacker.result==='point')t.points++;if(attacker.result==='error')t.errors++}}
+   if(attacker){entry.linked++;const t=entry.byAttacker[attacker.playerId]||(entry.byAttacker[attacker.playerId]={count:0,points:0,errors:0,classified:0});t.count++;if(!ambiguous&&attacker.result){t.classified++;if(attacker.result==='point')t.points++;if(attacker.result==='error')t.errors++}}
   }
  }
  return {connections,setters};
 }
-function appendRally(m,{id,winner,contacts=[],reason=null}){if(!id)throw Error('Rally ID required');if(m.events.some(e=>e.id===id))throw Error('Duplicate rally ID');const n=copy(m);n.events.push({type:'rally',id,winner,contacts:copy(contacts),...(reason?{reason}:{})});derive(n);return n}
-function editRally(m,id,patch){const n=copy(m),i=n.events.findIndex(e=>e.type==='rally'&&e.id===id);if(i<0)throw Error('Rally not found');if(patch.winner!==undefined){if(n.events[i].reason==='penalty'&&patch.winner!==n.events[i].winner)throw Error('Penalty winner cannot be edited');n.events[i].winner=patch.winner}if(patch.contacts!==undefined)n.events[i].contacts=copy(patch.contacts);derive(n);return n}
+function appendRally(m,{id,winner,contacts=[],reason=null}){validateTerminal(contacts);if(!id)throw Error('Rally ID required');if(m.events.some(e=>e.id===id))throw Error('Duplicate rally ID');const n=copy(m);n.events.push({type:'rally',id,winner,contacts:copy(contacts),...(reason?{reason}:{})});derive(n);return n}
+function editRally(m,id,patch){const n=copy(m),i=n.events.findIndex(e=>e.type==='rally'&&e.id===id);if(i<0)throw Error('Rally not found');if(patch.winner!==undefined){if(n.events[i].reason==='penalty'&&patch.winner!==n.events[i].winner)throw Error('Penalty winner cannot be edited');n.events[i].winner=patch.winner}if(patch.contacts!==undefined){validateTerminal(patch.contacts);n.events[i].contacts=copy(patch.contacts)}else validateTerminal(n.events[i].contacts);derive(n);return n}
 function removeRally(m,id){const n=copy(m),i=n.events.findIndex(e=>e.type==='rally'&&e.id===id);if(i<0)throw Error('Rally not found');if(n.events[i].reason==='penalty'&&n.events[i-1]?.type==='annotation'&&n.events[i-1].kind==='red')n.events.splice(i-1,2);else n.events.splice(i,1);derive(n);return n}
 function appendLineupEvent(m,event){if(!['libero','substitution','position'].includes(event.type))throw Error('Unsupported lineup event');const n=copy(m);n.events.push(copy(event));derive(n);return n}
 function appendAnnotation(m,{kind,side,playerId=null,note=''}){const n=copy(m);n.events.push({type:'annotation',id:'a'+Date.now()+'-'+Math.random().toString(36).slice(2,7),kind,side,playerId,note});derive(n);return n}
 function editEvent(m,eventIndex,patch){const n=copy(m);if(!Number.isInteger(eventIndex)||eventIndex<0||!n.events[eventIndex])throw Error('Event not found');if(!patch||typeof patch!=='object'||Array.isArray(patch)||'type' in patch||'id' in patch)throw Error('Event identity cannot be edited');n.events[eventIndex]={...n.events[eventIndex],...copy(patch)};derive(n);return n}
 function editContact(m,rallyId,index,patch){const e=m.events.find(e=>e.type==='rally'&&e.id===rallyId);if(!e)throw Error('Rally not found');if(!Number.isInteger(index)||index<0||index>=e.contacts.length)throw Error('Contact not found');const contacts=copy(e.contacts);contacts[index]={...contacts[index],...copy(patch)};return editRally(m,rallyId,{contacts})}
 function addContact(m,id,contact){const e=m.events.find(e=>e.id===id);if(!e)throw Error('Rally not found');return editRally(m,id,{contacts:[...e.contacts,copy(contact)]})}
-function validateDraft(m,contacts){const state=derive(m);if(state.finished)throw Error('Set already finished');if(!Array.isArray(contacts))throw Error('Contacts must be array');validateContacts(m,state,contacts);return true}
-return {newMatch,derive,statistics,tactics,validateDraft,appendRally,editRally,removeRally,addContact,editContact,appendLineupEvent,appendAnnotation,editEvent,onCourt,rotate};
+function validateDraft(m,contacts){const state=derive(m);if(state.finished)throw Error('Set already finished');if(!Array.isArray(contacts))throw Error('Contacts must be array');validateContacts(m,state,contacts);validateTerminal(contacts);return true}
+return {newMatch,derive,statistics,tactics,validateTerminal,validateDraft,appendRally,editRally,removeRally,addContact,editContact,appendLineupEvent,appendAnnotation,editEvent,onCourt,rotate};
 });
