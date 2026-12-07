@@ -79,6 +79,11 @@ const server=http.createServer((req,res)=>{try{const u=new URL(req.url,'http://1
  await page.locator('#journalSide').selectOption('a');await page.locator('#journalKind').selectOption('injury');await page.locator('#journalPlayer').selectOption('a1');await page.locator('#sanctionReplacement').selectOption('a7');await page.locator('#journalAdd').click();await saved(page);state15=E.derive(await activeSet());assert.equal(state15.lineups.a['1'],'a7');assert.equal(state15.score.a,0);assert.equal(state15.score.b,0);
  for(const id of ['side','operation','out','incoming','journalSide','journalKind','journalPlayer'])assert.ok(await page.locator('#'+id).getAttribute('aria-label'));await page.setViewportSize({width:768,height:1024});assert.equal(await page.locator('#compactMode').isVisible(),false);
  console.log('PASS real Chromium: incomplete match, covered player sanction, active setter, injury and accessible controls');
+ // Repeat the specific accessibility checks in the independent P1.4 evidence.
+ await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
+ for(const width of [390,1440]){await page.setViewportSize({width,height:width===390?844:900});const findings=await page.evaluate(async()=>{const r=await axe.run(document,{runOnly:{type:'rule',values:['select-name','color-contrast','scrollable-region-focusable']}});return r.violations.map(v=>({id:v.id,targets:v.nodes.map(n=>n.target)}))});console.log('SCOUT_AXE '+JSON.stringify({width,findings}));const targeted=['#side','#operation','#out','#incoming','#journalSide','#journalKind','#journalPlayer','.team-a > small','.team-b > small','.team-a > .bench','.team-b > .bench'];assert.equal(findings.flatMap(x=>x.targets).flat().filter(x=>targeted.includes(x)).length,0)}
+ console.log('PASS axe: targeted independent audit violations absent at 390 and 1440');
+
 
 
 
