@@ -1,0 +1,31 @@
+// Regression test using actual persistence functions from the HTML, with a shared storage double.
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const E=require('../engine.js'),M=require('../match.js');
+const html=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
+const start=html.indexOf('function updateWriterNotice()'),end=html.indexOf('function notify(',start);
+assert.ok(start>=0&&end>start,'storage helpers missing');
+const source=html.slice(start,end);
+const cells=new Map(),storage={getItem:k=>cells.get(k)??null,setItem:(k,v)=>cells.set(k,String(v))};
+const rosters={a:[],b:[]},lineups={a:{},b:{}};
+for(const side of ['a','b'])for(let i=1;i<=6;i++){rosters[side].push({id:side+i,role:'field'});lineups[side][i]=side+i}
+const initial=M.startSet(M.newMatch({rosters}),{lineups,firstServer:'a'});
+const create=Function('E','M','localStorage','initial','state',`let writerState=state,loadError='',snapshotKey='snap',snapshotRaw=localStorage.getItem('snap'),legacyRaw=null,legacyDraftRaw=null,key='legacy',matchKey='match',loadedSnapshot=snapshotRaw===null?null:JSON.parse(snapshotRaw),match=loadedSnapshot?.match||initial,draft=loadedSnapshot?.draft||[],teamNames={a:'A',b:'B'},colorSchemes={a:{field:'#fff',libero:'#fff'},b:{field:'#fff',libero:'#fff'}};const notice={};const $=()=>notice; ${source};return {writeSnapshot,saveDraft,getDraft:()=>draft,getState:()=>writerState,notice}`);
+const writer=create(E,M,storage,initial,'writer');
+writer.writeSnapshot(initial,[]);
+const readonly=create(E,M,storage,initial,'readonly');
+const stale=create(E,M,storage,initial,'writer');
+const scored=M.appendRally(initial,{id:'point',winner:'a'});
+writer.writeSnapshot(scored,[]);
+const committed=storage.getItem('snap');
+assert.throws(()=>readonly.writeSnapshot(initial,[]),/заблокирована/);
+assert.throws(()=>stale.writeSnapshot(initial,[]),/более новая/);
+assert.equal(storage.getItem('snap'),committed);
+const reloaded=create(E,M,storage,initial,'writer');
+const contact={side:'a',playerId:'a1',skill:'Подача',quality:'+'};
+reloaded.saveDraft([contact]);
+assert.equal(JSON.parse(storage.getItem('snap')).match.sets[0].events.length,1);
+assert.deepEqual(JSON.parse(storage.getItem('snap')).draft,[contact]);
+assert.deepEqual(create(E,M,storage,initial,'writer').getDraft(),[contact]);
+console.log('PASS audit storage regression: read-only, stale writer, atomic draft and score, reload');
