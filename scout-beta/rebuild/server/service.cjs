@@ -22,6 +22,7 @@ if(p.startsWith('/api/scout/')){
  if(!['GET','POST','PUT'].includes(method))return json(res,405,{error:'Method not allowed'});
  if(method!=='GET'&&(req.headers.origin!==origin||req.headers['x-scout-request']!=='1'))return json(res,403,{error:'Origin rejected'});
  if(p==='/api/scout/login'&&method==='POST'){const {login,password}=await body(req,4096);if(!loginName(login)||typeof password!=='string'||password.length>128)return json(res,401,{error:'Invalid credentials'});if(limited(req,login))return json(res,429,{error:'Try later'});const a=db.prepare('SELECT * FROM accounts WHERE login=?').get(login);const computed=passwordHash(password,a?.salt||'00000000000000000000000000000000');if(!a||!crypto.timingSafeEqual(Buffer.from(computed,'hex'),Buffer.from(a.password,'hex')))return json(res,401,{error:'Invalid credentials'});const raw=token();db.prepare('DELETE FROM sessions WHERE expires<=?').run(Date.now());db.prepare('INSERT INTO sessions VALUES(?,?,?)').run(hash(raw),a.id,Date.now()+TTL);return json(res,200,{login:a.login},{'Set-Cookie':cookie(raw,TTL/1000)})}
+ if(p==='/api/scout/health'&&method==='GET')return json(res,200,{service:'volleyscout',protocol:1});
  const s=session(req);if(!s)return json(res,401,{error:'Sign in required'});
  if(p==='/api/scout/logout'&&method==='POST'){db.prepare('DELETE FROM sessions WHERE digest=?').run(s.digest);return json(res,200,{ok:true},{'Set-Cookie':cookie('',0)})}
  if(p==='/api/scout/me'&&method==='GET')return json(res,200,{login:s.login,latest:latest(s.account)});
