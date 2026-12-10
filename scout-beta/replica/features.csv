@@ -1,14 +1,14 @@
 feature,area,priority,original,clone,notes
 Roster and rotation,setup,must,yes,yes,Existing P2.3
 Touch-based court entry,live,must,yes,yes,Existing P2.3
-Compact keyboard code entry,live,must,yes,no,Independent grammar planned; no DVW claim
-Atomic code batch validation and preview,live,must,unknown,no,Own safety feature
-Rally journal with individual grades and outcomes,live,must,yes,partial,P2.3 text summary
+Compact keyboard code entry,live,must,yes,yes,Independent grammar and preview; browser CI pending
+Atomic code batch validation and preview,live,must,unknown,yes,Existing strict transaction; browser CI pending
+Rally journal with individual grades and outcomes,live,must,yes,yes,Structured draft and preview in PRO panel
 Historical corrections,live,must,yes,yes,Existing P2.3
 Rotation and player reports,analysis,must,yes,partial,Advanced filters pending
-Event search and filtered report export,analysis,should,yes,partial,Verify existing exports
+Event search and filtered report export,analysis,should,yes,yes,Combined filters and actual ledger CSV; browser CI pending
 Ball trajectories,analysis,should,yes,yes,Existing coordinates
-Video action filtering and playlists,video,should,yes,partial,Linked timestamps exist
+Video action filtering and playlists,video,should,yes,partial,Filtered actions and seek; no playlists yet
 Multi-match comparison,analysis,should,yes,no,Separate milestone
 DVW import/export,interop,should,yes,no,Requires legal public specification and fixtures
 Custom spreadsheet reports,analysis,could,yes,no,Separate milestone
