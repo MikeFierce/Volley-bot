@@ -6,7 +6,7 @@ const root=path.resolve(__dirname,'..'),server=http.createServer((req,res)=>{try
  for(const width of [390,1440]){
  const ctx=await browser.newContext({viewport:{width,height:900},serviceWorkers:'block'}),p=await ctx.newPage(),errors=[];p.on('pageerror',e=>errors.push(String(e)));
  try{
- const saved=()=>p.waitForFunction(()=>document.querySelector('#saveState')?.textContent.startsWith('Сохранено')&&document.querySelector('#writerNotice').hidden);
+ const saved=async()=>{try{await p.waitForFunction(()=>document.querySelector('#saveState')?.textContent.startsWith('Сохранено')&&document.querySelector('#writerNotice').hidden)}catch(e){throw Error(e.message+'; '+await p.locator('#writerNotice').innerText()+'; page errors '+errors.join('; '))}};
  const snap=()=>p.evaluate(async()=>{const db=await ScoutDurable.open(indexedDB);try{return (await ScoutDurable.read(db)).snapshot}finally{db.close()}});
  await p.goto(url);await saved();await p.locator('#tabLive').click();await p.locator('#proMode').click();
  const codes=p.locator('#proCodes'),preview=p.locator('#proPreview'),apply=p.locator('#proApply'),status=p.locator('#proStatus');
@@ -18,7 +18,7 @@ const root=path.resolve(__dirname,'..'),server=http.createServer((req,res)=>{try
  const scored=await snap(),first=E.derive(scored.match.sets[0]);assert.equal(first.score.b,1);assert.equal(first.rallies[0].contacts.length,4);assert.equal(scored.revision,start.revision+1);assert.equal(scored.draft.length,0);
  await p.locator('#quickUndoEvent').click();await saved();assert.equal(E.derive((await snap()).match.sets[0]).score.b,0);
  await p.locator('#quickRedoEvent').click();await saved();assert.equal(E.derive((await snap()).match.sets[0]).score.b,1);
- await p.reload();await saved();assert.equal(await p.locator('#proMode').getAttribute('aria-pressed'),'true');assert.equal(E.derive((await snap()).match.sets[0]).score.b,1);
+ await p.locator('#proFocus').click();await p.reload();await saved();assert.equal(await p.locator('#proMode').getAttribute('aria-pressed'),'true');assert.equal(await p.locator('#proFocus').getAttribute('aria-pressed'),'true');assert.equal(await p.locator('#touchSection').isVisible(),false);await p.locator('#proFocus').click();assert.equal(await p.locator('#touchSection').isVisible(),true);assert.equal(E.derive((await snap()).match.sets[0]).score.b,1);
  // Existing engine resolves current rotation, and the same draft is shared between touch/code modes.
  const state=E.derive((await snap()).match.sets[0]),serverId=E.onCourt(state,'b')['1'],number=serverId.match(/\d+$/)[0];
  await codes.fill('b'+number+'s+');await preview.click();await apply.click();await saved();assert.equal((await snap()).draft.length,1);assert.equal(await p.locator('#proJournal li').count(),1);
