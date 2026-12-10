@@ -10,6 +10,8 @@ const root=path.resolve(__dirname,'..'),server=http.createServer((req,res)=>{try
  const snap=()=>p.evaluate(async()=>{const db=await ScoutDurable.open(indexedDB);try{return (await ScoutDurable.read(db)).snapshot}finally{db.close()}});
  await p.goto(url);await saved();await p.locator('#tabLive').click();await p.locator('#proMode').click();
  const codes=p.locator('#proCodes'),preview=p.locator('#proPreview'),apply=p.locator('#proApply'),status=p.locator('#proStatus');
+ assert.equal(await p.locator('#proPlayers button').count(),12);await p.locator('#proPlayers button').filter({hasText:/^a1$/}).click();assert.equal(await codes.inputValue(),'a1');await p.locator('#proClear').click();
+ await p.locator('#proFocus').click();assert.equal(await p.locator('#touchSection').isVisible(),false);await p.locator('#proFocusCode').click();assert.equal(await codes.evaluate(x=>x===document.activeElement),true);await p.locator('#proFocus').click();assert.equal(await p.locator('#touchSection').isVisible(),true);
  const start=await snap();await codes.fill('a1s+ a1s+ >a');await preview.click();assert.match(await status.innerText(),/unique/);assert.equal(await apply.isDisabled(),true);assert.equal((await snap()).revision,start.revision);
  await codes.fill('a6b# >a');await preview.click();assert.match(await status.innerText(),/front-row/);assert.equal(await apply.isDisabled(),true);
  await codes.fill('a1s+ b6r# b3p+ b4a#@5:p >b');await codes.press('Control+Shift+Enter');assert.equal(await p.locator('#proPreviewList li').count(),4);assert.equal(await apply.isDisabled(),false);await codes.press('Control+Enter');await saved();
