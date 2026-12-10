@@ -1,0 +1,20 @@
+'use strict';
+const assert=require('node:assert/strict'),C=require('../coding.js'),E=require('../engine.js'),M=require('../match.js');
+const rosters={a:[],b:[]},lineups={a:{},b:{}};
+for(const side of ['a','b'])for(let i=1;i<=7;i++){const id=side.toUpperCase()+'-'+i;rosters[side].push({id,number:String(i),role:'field'});if(i<=6)lineups[side][i]=id}
+let mt=M.startSet(M.newMatch({rosters}),{lineups,firstServer:'a'});const set=mt.sets[0],s=E.derive(set),courts={a:E.onCourt(s,'a'),b:E.onCourt(s,'b')};
+const parse=t=>C.parse(t,rosters,courts);
+const p=parse(' A01S+ b6r# b3p+ b4a#@5:p >b ');
+assert.equal(p.contacts.length,4);assert.equal(p.contacts[3].result,'point');assert.equal(p.contacts[3].zone,'5');assert.equal(p.winner,'b');
+assert.equal(E.derive(E.appendRally(set,{id:'pro',winner:p.winner,contacts:p.contacts})).score.b,1);
+for(const [input,re] of [['',/Введите/],['a7s+',/не на площадке/],['a8s+',/однозначно/],['a1s+ >a b6r#',/в конце/],['a1s+ >a >b',/в конце/],['a1r+:p',/исход/],['a1s+@0',/формат/],['a1x+',/формат/],['a1s++',/формат/]])assert.throws(()=>parse(input),re);
+const serve=parse('a1s+').contacts;assert.throws(()=>E.validateDraft(set,[...serve,...serve]),/unique/);
+assert.throws(()=>E.validateDraft(set,parse('a6b#').contacts),/front-row/);
+assert.throws(()=>E.appendRally(set,{id:'bad',winner:'a',contacts:p.contacts}),/conflicts/);
+assert.equal(parse('>a').contacts.length,0);assert.equal(parse('>a').winner,'a');
+assert.equal(parse('a1s=').contacts[0].result,undefined);
+assert.throws(()=>C.parse('a1s+', {a:[{id:'one',number:'1'},{id:'two',number:'01'}]}, {a:{1:'one'}}),/однозначно/);
+assert.equal(C.parse('a1s+', {a:[{id:'A1'}]}, {a:{1:'A1'}}).contacts[0].playerId,'A1');
+assert.throws(()=>parse('a1s+ '.repeat(65)),/64/);
+assert.equal(JSON.stringify(mt),JSON.stringify(M.startSet(M.newMatch({rosters}),{lineups,firstServer:'a'})));
+console.log('PASS PRO parser, exact jersey, batch outcome, illegal contacts, limits, and unchanged input state');
