@@ -1,7 +1,7 @@
 name: Scout rebuild regression
 on:
   push:
-    branches: [main, fix/scout-p1-8-event-history]
+    branches: [main, fix/scout-p1-8-event-history, feature/scout-p3-professional]
     paths:
       - 'scout-beta/rebuild/**'
       - 'scout-beta/server/**'
@@ -29,7 +29,7 @@ jobs:
           const scripts=[...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)];
           if(!scripts.length)throw Error('No inline scripts');
           scripts.forEach((s,i)=>new vm.Script(s[1],{filename:'inline-'+i+'.js'}));
-          for(const file of ['engine.js','match.js','sw.js','durable.js','sw-p0-2.js','sw-p0-3.js','sw-p1-1.js','sw-p1-2.js','sw-p1-3.js','sw-p1-4.js','sw-p1-5.js','sw-p1-6.js','sw-p1-7.js','sw-p1-8.js','sw-p1-9.js','sw-p2-0.js','sw-p2-1.js','sw-p2-2.js','sw-p2-3.js'])new vm.Script(fs.readFileSync('scout-beta/rebuild/'+file,'utf8'),{filename:file});
+          for(const file of ['engine.js','match.js','sw.js','durable.js','sw-p0-2.js','sw-p0-3.js','sw-p1-1.js','sw-p1-2.js','sw-p1-3.js','sw-p1-4.js','sw-p1-5.js','sw-p1-6.js','sw-p1-7.js','sw-p1-8.js','sw-p1-9.js','sw-p2-0.js','sw-p2-1.js','sw-p2-2.js','sw-p2-3.js','sw-p3-0.js','coding.js'])new vm.Script(fs.readFileSync('scout-beta/rebuild/'+file,'utf8'),{filename:file});
           const manifest=JSON.parse(fs.readFileSync('scout-beta/rebuild/manifest.webmanifest','utf8'));
           if(manifest.display!=='standalone')throw Error('PWA standalone not enabled');
           console.log('Production syntax and PWA PASS');
@@ -42,6 +42,9 @@ jobs:
 
       - name: Independent audit gameplay regression
         run: node scout-beta/rebuild/tests/audit-p23.test.cjs
+
+      - name: Professional coding regression
+        run: node scout-beta/rebuild/tests/coding.test.cjs
 
       - name: Run event history regression
         run: node scout-beta/rebuild/tests/event-history.test.cjs
@@ -59,6 +62,8 @@ jobs:
         run: node scout-beta/rebuild/tests/responsive.test.cjs
       - name: Browser independent audit acceptance
         run: node scout-beta/rebuild/tests/audit-p23-browser.test.cjs
+      - name: Professional keyboard browser acceptance
+        run: node scout-beta/rebuild/tests/coding-browser.test.cjs
       - name: Browser cloud acceptance
         run: node scout-beta/server/cloud-browser.test.cjs
       - name: Browser durable storage acceptance
