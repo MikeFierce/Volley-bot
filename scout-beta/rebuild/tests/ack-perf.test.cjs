@@ -19,5 +19,5 @@ const median=a=>{const x=[...a].sort((a,b)=>a-b);return (x[Math.floor((x.length-
  }));if(i>=4)result[type].push(elapsed)}
  assert.match(await p.locator('#score').innerText(),/20\s*:\s*0/);const s=await p.evaluate(async()=>{const db=await ScoutDurable.open(indexedDB);try{return (await ScoutDurable.read(db)).snapshot}finally{db.close()}});assert.equal(s.match.sets[0].events.length,20);assert.equal(s.match.sets[0].events.reduce((n,e)=>n+e.contacts.length,0),80);
  }finally{await ctx.close()}}
- console.log('SCOUT_ACK_PERF '+JSON.stringify({baseline:'P2.2 44f667d',candidate:'P2.3',samplesPerBuild:result.baseline.length,baselineMedianMs:median(result.baseline),candidateMedianMs:median(result.candidate),heights,baselineSamples:result.baseline,candidateSamples:result.candidate}));
+ console.log('SCOUT_ACK_PERF '+JSON.stringify({baseline:'P2.2 44f667d',candidate:fs.readFileSync(path.join(root,'index.html'),'utf8').match(/name="volleyscout-build" content="([^"]+)"/)?.[1]||'unknown',samplesPerBuild:result.baseline.length,baselineMedianMs:median(result.baseline),candidateMedianMs:median(result.candidate),heights,baselineSamples:result.baseline,candidateSamples:result.candidate}));
 }finally{if(browser)await browser.close();server.close()}})().catch(e=>{console.error(e);process.exitCode=1;server.close()});
