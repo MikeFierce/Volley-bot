@@ -57,6 +57,8 @@ jobs:
           npx playwright install --with-deps chromium webkit
       - name: Responsive Chromium and WebKit acceptance
         run: node scout-beta/rebuild/tests/responsive.test.cjs
+      - name: Browser independent audit acceptance
+        run: node scout-beta/rebuild/tests/audit-p23-browser.test.cjs
       - name: Browser cloud acceptance
         run: node scout-beta/server/cloud-browser.test.cjs
       - name: Browser durable storage acceptance
@@ -67,5 +69,7 @@ jobs:
       - name: Coherent shell and offline navigation
         run: node scout-beta/rebuild/tests/coherent-shell.test.cjs
 
+      - name: Paired durable confirmation benchmark
+        run: node scout-beta/rebuild/tests/ack-perf.test.cjs
       - name: Paired LIVE performance benchmark
         run: node scout-beta/rebuild/tests/live-perf.test.cjs
