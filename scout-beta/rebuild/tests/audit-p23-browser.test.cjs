@@ -1,0 +1,22 @@
+'use strict';
+const assert=require('node:assert/strict'),http=require('node:http'),fs=require('node:fs'),path=require('node:path'),{chromium}=require('playwright'),M=require('../match.js'),E=require('../engine.js');
+const root=path.resolve(__dirname,'..'),server=http.createServer((req,res)=>{try{const file=new URL(req.url,'http://127.0.0.1').pathname.slice(1)||'index.html';if(!/^[a-z0-9.\-]+$/.test(file))throw Error('not found');const buf=fs.readFileSync(path.join(root,file));res.setHeader('content-type',file.endsWith('.html')?'text/html; charset=utf-8':file.endsWith('.js')?'application/javascript':file.endsWith('.svg')?'image/svg+xml':'application/json');res.end(buf)}catch{res.statusCode=404;res.end()}});
+(async()=>{let browser;try{
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));const url='http://127.0.0.1:'+server.address().port+'/index.html';browser=await chromium.launch();const ctx=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'block'}),p=await ctx.newPage(),errors=[];p.on('pageerror',e=>errors.push(String(e)));p.on('dialog',d=>d.accept());await p.goto(url);
+ const saved=()=>p.waitForFunction(()=>document.querySelector('#saveState')?.textContent.startsWith('Сохранено')&&document.querySelector('#writerNotice').hidden);
+ const snap=()=>p.evaluate(async()=>{const db=await ScoutDurable.open(indexedDB);try{return (await ScoutDurable.read(db)).snapshot}finally{db.close()}});
+ await saved();await p.locator('#tabLive').click();
+ await p.locator('#courts .team-a .player').filter({hasText:/Зона 6/}).click();assert.equal(await p.locator('#actions button').filter({hasText:'Блок'}).isDisabled(),true);
+ await p.locator('#courts .player.serving').first().click();await p.locator('#actions button').first().click();await p.locator('#add').click();await saved();assert.equal(await p.locator('#actions button').first().isDisabled(),true);assert.equal((await snap()).draft.length,1);
+ await p.locator('#undoTouch').evaluate(b=>b.click());await saved();
+ const rosters={a:[],b:[]},lineups={a:{},b:{}};for(const side of ['a','b'])for(let i=1;i<=8;i++){const id=side+i;rosters[side].push({id,role:'field'});if(i<=6)lineups[side][i]=id}rosters.a.push({id:'la',role:'libero'},{id:'la2',role:'libero'});
+ let mt=M.startSet(M.newMatch({rosters}),{lineups,firstServer:'a'});
+ await p.locator('#tabAnalysis').click();await p.locator('#file').setInputFiles({name:'audit.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(mt))});await p.waitForFunction(()=>document.querySelector('#message')?.textContent.includes('Матч импортирован'));await saved();await p.locator('#tabLive').click();
+ await p.locator('#journalSide').selectOption('a');await p.locator('#journalKind').selectOption('injury');await p.locator('#journalPlayer').selectOption('la');await p.locator('#journalAdd').click();await saved();
+ await p.locator('#side').selectOption('a');await p.locator('#operation').selectOption('redesignate');assert.equal(await p.locator('#incoming option').count(),0);
+ await p.locator('#journalPlayer').selectOption('la2');await p.locator('#journalAdd').click();await saved();await p.locator('#incoming').selectOption('a7');await p.locator('#apply').click();await saved();
+ let set=(await snap()).match.sets[0];assert.equal(E.derive(set).positions.a.a7,'libero');
+ await p.locator('#operation').selectOption('enter');await p.locator('#out').selectOption('a6');await p.locator('#incoming').selectOption('a7');await p.locator('#apply').click();await saved();assert.equal(E.onCourt(E.derive((await snap()).match.sets[0]),'a')['6'],'a7');
+ await p.reload();await saved();assert.equal(E.derive((await snap()).match.sets[0]).positions.a.a7,'libero');assert.deepEqual(errors,[]);
+ console.log('PASS browser: invalid block/serve disabled, legal Libero redesignation, persistence');
+}finally{if(browser)await browser.close();server.close()}})().catch(e=>{console.error(e);process.exitCode=1;server.close()});
