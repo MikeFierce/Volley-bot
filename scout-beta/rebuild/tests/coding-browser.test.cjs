@@ -23,7 +23,13 @@ const root=path.resolve(__dirname,'..'),server=http.createServer((req,res)=>{try
  await codes.fill('>a');await preview.click();assert.equal(await apply.isDisabled(),false);
  await p.locator('#undoTouch').evaluate(x=>x.click());await saved();assert.equal(await apply.isDisabled(),true);assert.equal((await snap()).draft.length,0);
  await codes.fill('>a');await preview.click();await apply.click();await saved();assert.equal(E.derive((await snap()).match.sets[0]).score.a,1);
- await p.locator('#proMode').click();assert.equal(await p.locator('#proPanel').isVisible(),false);assert.equal(await p.locator('#add').isVisible(),true);assert.deepEqual(errors,[]);
+ await p.locator('#proMode').click();assert.equal(await p.locator('#proPanel').isVisible(),false);assert.equal(await p.locator('#add').isVisible(),true);
+ await p.locator('#tabAnalysis').click();assert.match(await p.locator('#eventCount').innerText(),/Найдено: 4 из 4/);
+ await p.locator('#eventSide').selectOption('b');await p.locator('#eventSkill').selectOption('Атака');await p.locator('#eventResult').selectOption('point');assert.match(await p.locator('#eventCount').innerText(),/Найдено: 1 из 4/);
+ const row=p.locator('#eventRows tr');assert.match(await row.innerText(),/Атака/);await row.getByRole('button',{name:'Правка'}).click();assert.equal(await p.locator('#editContactIndex').inputValue(),'3');await p.locator('#editRallyDialog').evaluate(d=>d.close());
+ await p.locator('#eventVideo').check();assert.match(await p.locator('#eventCount').innerText(),/Найдено: 0 из 4/);assert.equal(await p.locator('#eventCsv').isDisabled(),true);
+ await p.locator('#eventReset').click();assert.match(await p.locator('#eventCount').innerText(),/Найдено: 4 из 4/);
+ const [download]=await Promise.all([p.waitForEvent('download'),p.locator('#eventCsv').click()]);assert.equal(download.suggestedFilename(),'volleyscout-events.csv');const csv=fs.readFileSync(await download.path(),'utf8');assert.ok(csv.includes('Партия'));assert.ok(csv.includes('Атака'));assert.deepEqual(errors,[]);
  console.log('PASS PRO '+width+'px: validated batch, atomic revision, invalid input, undo/redo, reload, stale preview, shared draft and touch mode');
  }finally{await ctx.close()}}
 }finally{if(browser)await browser.close();server.close()}})().catch(e=>{console.error(e);process.exitCode=1;server.close()});
