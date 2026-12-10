@@ -1,0 +1,6 @@
+# Architecture and first slice
+Keep existing self-contained PWA, immutable rally ledger (engine.js/match.js), strict IndexedDB revision transactions, history and isolated Node/SQLite API. No new database or API. P3 changes must never write the audit branch or deploy.
+
+S02/F02: pure parser (new coding.js, bundled inline) -> resolve jersey against actual on-court player -> existing E.validateDraftAtState / E.appendRally -> preview -> explicit apply -> existing saveDraft/save -> strict transaction. Batch is all-or-nothing; invalid token cannot change score or draft. Optional winner command at end; no inference from grade alone. No automatic scoring from terminal outcome. One batch = one undo action. Stale preview invalidated on change of match/draft. Use English ASCII independent codes, not a proprietary syntax or file format. Touch entry unchanged. Original Russian labels and yellow/navy design, readable table, accessible live status.
+
+S03/F03 and S04/F04 next: filtered event dataset, video seek and report export using existing ledger only; no synthetic inferred player metrics. S05/F05 unchanged. Test pure parser, mixed entry, invalid player, duplicate serve, illegal block, score outcome conflict, undo/reload, layout and existing full regression. Independent acceptance remains required.
