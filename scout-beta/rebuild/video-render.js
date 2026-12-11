@@ -1,11 +1,27 @@
-/* Local-only, bounded WebM rendering. No match state is read or changed. */
+/* Local-only, bounded video rendering. No match state is read or changed. */
 (function(root){
 'use strict';
-const MIME=['video/webm;codecs=vp8','video/webm;codecs=vp9','video/webm'];
-function mime(){return typeof MediaRecorder!=='undefined'&&MIME.find(s=>MediaRecorder.isTypeSupported(s))}
-function supported(){return Boolean(mime()&&typeof HTMLCanvasElement!=='undefined'&&HTMLCanvasElement.prototype.captureStream)}
-async function render(file,episodes,{signal,onProgress=()=>{}}={}){
- if(!supported())throw Error('Этот браузер не поддерживает локальный экспорт WebM.');
+const MIME={
+ webm:{silent:['video/webm;codecs=vp8','video/webm;codecs=vp9','video/webm'],audio:['video/webm;codecs=vp8,opus','video/webm;codecs=vp9,opus','video/webm']},
+ mp4:{silent:['video/mp4;codecs=avc1.42001f','video/mp4'],audio:['video/mp4;codecs=avc1.42001f,mp4a.40.2','video/mp4']}
+};
+function codec(format,includeAudio){return typeof MediaRecorder!=='undefined'&&MIME[format][includeAudio?'audio':'silent'].find(s=>MediaRecorder.isTypeSupported(s))}
+function formats({includeAudio=false}={}){
+ if(typeof HTMLCanvasElement==='undefined'||!HTMLCanvasElement.prototype.captureStream)return [];
+ if(includeAudio&&!(HTMLVideoElement.prototype.captureStream||HTMLVideoElement.prototype.mozCaptureStream))return [];
+ return Object.keys(MIME).filter(f=>codec(f,includeAudio));
+}
+function supported(options){return formats(options).length>0}
+function captureAudio(element){
+ const stream=(element.captureStream||element.mozCaptureStream).call(element);
+ const tracks=stream.getAudioTracks();
+ for(const video of stream.getVideoTracks())video.stop();
+ return {stream,tracks};
+}
+async function render(file,episodes,{signal,onProgress=()=>{},includeAudio=false,format='auto'}={}){
+ const candidates=formats({includeAudio}),extension=format==='auto'?candidates[0]:format;
+ if(!candidates.includes(extension))throw Error('Браузер не поддерживает выбранный формат экспорта'+(includeAudio?' со звуком.':'.'));
+ const mime=codec(extension,includeAudio);
  if(!(file instanceof Blob)||!file.size)throw Error('Выберите исходную запись.');
  if(!Array.isArray(episodes)||!episodes.length||episodes.length>30)throw Error('Выберите от 1 до 30 эпизодов.');
  const clips=episodes.map(c=>{
@@ -18,12 +34,12 @@ async function render(file,episodes,{signal,onProgress=()=>{}}={}){
  const abort=()=>new DOMException('Экспорт отменён.','AbortError');
  if(signal?.aborted)throw abort();
  const v=document.createElement('video'),canvas=document.createElement('canvas'),url=URL.createObjectURL(file);
- let stream,recorder,failure=null,fault=()=>{};
+ let stream,sourceAudio,checkAudio,recorder,failure=null,fault=()=>{};
  function wait(target,evt,begin,ms=12000){
   return new Promise((resolve,reject)=>{
    function cleanup(){clearTimeout(timer);target.removeEventListener(evt,done);target.removeEventListener('error',err);signal?.removeEventListener('abort',cancel)}
    const done=()=>{cleanup();resolve()},err=()=>{cleanup();reject(Error('Не удалось обработать видеозапись.'))},cancel=()=>{cleanup();reject(abort())};
-   const timer=setTimeout(()=>{cleanup();reject(Error('Видеозапись не ответила вовремя.'))},ms);
+   const timer=setTimeout(()=>{cleanup();reject(Error('Видеозапись не ответила вовремя: '+evt+'.'))},ms);
    target.addEventListener(evt,done,{once:true});target.addEventListener('error',err,{once:true});signal?.addEventListener('abort',cancel,{once:true});
    if(signal?.aborted)return cancel();
    try{begin()}catch(e){cleanup();reject(e)}
@@ -40,15 +56,21 @@ async function render(file,episodes,{signal,onProgress=()=>{}}={}){
   const ctx=canvas.getContext('2d',{alpha:false}),draw=()=>ctx.drawImage(v,0,0,canvas.width,canvas.height),seek=async time=>{if(Math.abs(v.currentTime-time)>0.001||v.seeking)await wait(v,'seeked',()=>{v.currentTime=time});draw()};
   await seek(clips[0].start);
   stream=canvas.captureStream(30);
-  recorder=new MediaRecorder(stream,{mimeType:mime(),videoBitsPerSecond:2500000});
+  if(includeAudio){
+   const captured=captureAudio(v);sourceAudio=captured.stream;
+   const track=captured.tracks[0];
+   if(!track||track.readyState!=='live')throw Error('В исходном файле не найдена доступная звуковая дорожка.');
+   stream.addTrack(track);
+  }
+  recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:2500000,...(includeAudio?{audioBitsPerSecond:128000}:{})});
   let bytes=0,elapsed=0;
   const chunks=[];
   recorder.ondataavailable=({data})=>{if(!data.size||failure)return;bytes+=data.size;if(bytes>64*1024*1024){failure=Error('Файл превысил лимит 64 МБ.');fault(failure)}else chunks.push(data)};
-  recorder.onerror=e=>{failure=e.error||Error('Не удалось записать WebM.');fault(failure)};
+  recorder.onerror=e=>{failure=e.error||Error('Не удалось записать видео в выбранном формате.');fault(failure)};
   for(const [index,c] of clips.entries()){
    if(signal?.aborted)throw abort();
    if(index)await seek(c.start);
-   if(index)recorder.resume();else await wait(recorder,"start",()=>recorder.start(500)); draw();
+   if(index)recorder.resume();else if(includeAudio)recorder.start(500);else await wait(recorder,'start',()=>recorder.start(500)); draw();
    await v.play();
    if(signal?.aborted)throw abort();
    await new Promise((resolve,reject)=>{
@@ -66,22 +88,31 @@ async function render(file,episodes,{signal,onProgress=()=>{}}={}){
    elapsed+=c.end-c.start;
   }
   await wait(recorder,'stop',()=>recorder.stop());
+  sourceAudio?.getTracks().forEach(t=>t.stop());
   if(failure)throw failure;
   if(!bytes)throw Error('Браузер не создал видеофайл.');
-  const blob=new Blob(chunks,{type:'video/webm'}),output=URL.createObjectURL(blob);
+  if(!recorder.mimeType.toLowerCase().startsWith('video/'+extension))throw Error('Браузер записал видео не в выбранном формате.');
+  const blob=new Blob(chunks,{type:'video/'+extension});
+  const header=new Uint8Array(await blob.slice(0,8).arrayBuffer());
+  if(extension==='mp4'?(String.fromCharCode(...header.slice(4,8))!=='ftyp'):!(header[0]===0x1a&&header[1]===0x45&&header[2]===0xdf&&header[3]===0xa3))throw Error('Выходной файл не соответствует выбранному формату.');
+  const output=URL.createObjectURL(blob),verify=document.createElement('video');verify.muted=true;verify.playsInline=true;
   try{
-   await wait(v,'loadeddata',()=>{v.src=output});
-   if(v.duration===Infinity){v.playbackRate=4;await wait(v,'ended',()=>{v.play().catch(()=>{})},(total+8)*1000)}
-   const measured=Number.isFinite(v.duration)?v.duration:v.currentTime;
+   await wait(verify,'loadeddata',()=>{verify.src=output});
+   if(includeAudio){
+    const checked=captureAudio(verify);checkAudio=checked.stream;
+    if(!checked.tracks.length)throw Error('В выходном файле не обнаружена звуковая дорожка. Файл не сохранён.');
+   }
+   if(verify.duration===Infinity){verify.playbackRate=4;await wait(verify,'ended',()=>{verify.play().catch(()=>{})},(total+8)*1000)}
+   const measured=Number.isFinite(verify.duration)?verify.duration:verify.currentTime;
    if(!Number.isFinite(measured)||Math.abs(measured-total)>Math.max(.18,total*.03))throw Error('Экспорт не прошёл проверку длительности: '+measured+' с вместо '+total.toFixed(2)+' с. Повторите в активной вкладке.');
-  }finally{URL.revokeObjectURL(output)}
+  }finally{verify.pause();verify.removeAttribute('src');verify.load();URL.revokeObjectURL(output)}
   onProgress(1);
-  return {blob,extension:'webm',audio:false};
+  return {blob,extension,audio:includeAudio};
  }finally{
   v.pause();if(recorder&&recorder.state!=='inactive')recorder.stop();
-  stream?.getTracks().forEach(t=>t.stop());
+  for(const s of [stream,sourceAudio,checkAudio])s?.getTracks().forEach(t=>t.stop());
   v.removeAttribute('src');v.load();URL.revokeObjectURL(url);
  }
 }
-root.ScoutVideoRender={supported,render};
+root.ScoutVideoRender={supported,formats,render};
 })(globalThis);

@@ -97,6 +97,8 @@ test('legacy marks and playlist never silently follow replaced local media',{tim
  await loc('videoPlayer').evaluate(v=>v.currentTime=6);
  await loc('videoOffsetAnchor').click();
  assert.equal(await loc('videoOffset').inputValue(),'1');
+ await loc('videoOffsetSave').click();
+ await page.waitForFunction(()=>document.querySelector('#videoOffsetStatus').textContent.includes('сохранена для этой записи'));
  await loc('playlistPlay').click();
  await page.waitForFunction(()=>!document.querySelector('#videoPlayer').paused && document.querySelector('#videoPlayer').currentTime>=2.99);
  await loc('videoOffsetReset').click();
@@ -124,6 +126,13 @@ test('legacy marks and playlist never silently follow replaced local media',{tim
  await page.waitForFunction(()=>document.querySelector('#playlistStart').value==='4.25');
  assert.equal(await loc('playlistEnd').inputValue(),'7.25');
  assert.equal(await src(),null);
+ await loc('videoAlignment').evaluate(e=>e.open=true);
+ await selectFile('old.wav','audio/wav',wav);
+ await page.waitForFunction(()=>document.querySelector('#videoPlayer').duration===10);
+ assert.equal(await loc('videoOffset').inputValue(),'0');
+ await loc('videoOffsetRestore').click();
+ await page.waitForFunction(()=>document.querySelector('#videoOffset').value==='1');
+ await loc('videoOffsetReset').click();
  const setCollection=(record)=>loc('videoCollectionsFile').setInputFiles({name:'collection.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(record))});
  await setCollection({...JSON.parse(savedJson),scope:'different'});
  await page.waitForFunction(()=>document.querySelector('#videoCollectionsStatus').textContent.includes('другому матчу'));
@@ -143,6 +152,7 @@ test('legacy marks and playlist never silently follow replaced local media',{tim
  const bounds=async(start,end)=>{await loc('playlistStart').fill(start);await loc('playlistEnd').fill(end);await loc('playlistApply').click()};
  await bounds('0.25','0.75');await loc('playlistNext').click();await bounds('1.95','2.45');
  await loc('playlistUp').click();await loc('playlistMedia').evaluate(e=>e.open=true);
+ await loc('playlistFormat').selectOption('webm');
  const clipDownload=page.waitForEvent('download');await loc('playlistClip').click();const clip=await clipDownload;
  assert.equal(clip.suggestedFilename(),'volley-scout-clip.webm');
  assert.equal(fs.readFileSync(await clip.path()).subarray(0,4).toString('hex'),'1a45dfa3');
