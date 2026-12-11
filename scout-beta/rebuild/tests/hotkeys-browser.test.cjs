@@ -1,0 +1,51 @@
+'use strict';
+const assert=require('node:assert/strict'),http=require('node:http'),fs=require('node:fs'),path=require('node:path'),{chromium}=require('playwright');
+const root=path.resolve(__dirname,'..');
+const server=http.createServer((req,res)=>{try{
+ const file=new URL(req.url,'http://127.0.0.1').pathname.slice(1)||'index.html';
+ if(!/^[a-z0-9.\-]+$/.test(file))throw Error();
+ res.setHeader('content-type',file.endsWith('.html')?'text/html; charset=utf-8':file.endsWith('.js')?'application/javascript':file.endsWith('.svg')?'image/svg+xml':'application/json');
+ res.end(fs.readFileSync(path.join(root,file)));
+}catch{res.statusCode=404;res.end();}});
+(async()=>{let b;try{
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));const url='http://127.0.0.1:'+server.address().port+'/index.html';
+ b=await chromium.launch(process.env.PW_CHROME_PATH?{executablePath:process.env.PW_CHROME_PATH}:{});const p=await b.newPage({viewport:{width:1440,height:900}});p.setDefaultTimeout(5000);
+ const errors=[];p.on('pageerror',e=>errors.push(String(e)));
+ const save=()=>p.waitForFunction(()=>document.querySelector('#saveState')?.textContent.startsWith('Сохранено')&&document.querySelector('#writerNotice').hidden);
+ const code=p.locator('#proCodes'),settings=p.locator('#proShortcutsOpen'),apply=p.locator('#proApply');
+ async function choose(focus,preview,commit){
+  await settings.click();
+  await p.locator('#proKeyFocus').selectOption(focus);
+  await p.locator('#proKeyPreview').selectOption(preview);
+  await p.locator('#proKeyCommit').selectOption(commit);
+  await p.locator('#proShortcutsSave').click();
+ }
+ await p.goto(url);await save();await p.locator('#tabLive').click();await p.locator('#proMode').click();
+ assert.ok(await settings.isVisible(),'PRO shortcut configuration must be visible');
+ await choose('F8','ModShift1','ModShift2');
+ assert.equal(await p.locator('#proShortcutsDialog').isVisible(),false);
+ await p.locator('#proMode').focus();
+ await p.keyboard.press('F2');assert.equal(await code.evaluate(n=>n===document.activeElement),false);
+ await p.keyboard.press('F8');assert.equal(await code.evaluate(n=>n===document.activeElement),true);
+ await code.fill('>a');
+ await code.press('Control+Shift+Enter');assert.equal(await apply.isDisabled(),true);
+ await code.press('Control+Shift+Digit1');assert.equal(await apply.isDisabled(),false);
+ await code.press('Control+Enter');assert.match(await p.locator('#score').innerText(),/0\s*:\s*0/);
+ await code.press('Control+Shift+Digit2');await save();assert.match(await p.locator('#score').innerText(),/1\s*:\s*0/);
+ await p.reload();await save();
+ await p.locator('#proMode').focus();await p.keyboard.press('F8');assert.equal(await code.evaluate(n=>n===document.activeElement),true);
+ await choose('F8','ModShift1','ModShift1');
+ assert.equal(await p.locator('#proShortcutsDialog').isVisible(),true);assert.match(await p.locator('#proShortcutStatus').innerText(),/совпад/i);
+ await p.locator('#proShortcutsCancel').click();
+ await code.fill('>b');
+ await p.locator('#proMode').focus();await p.keyboard.press('Control+Shift+Digit1');
+ assert.equal(await apply.isDisabled(),true,'preview shortcut must not intercept outside the code editor');
+ await code.evaluate(n=>n.dispatchEvent(new KeyboardEvent('keydown',{code:'Digit1',key:'!',ctrlKey:true,shiftKey:true,isComposing:true,bubbles:true})));
+ assert.equal(await apply.isDisabled(),true);
+ await settings.click();await p.locator('#proShortcutsReset').click();await p.locator('#proShortcutsSave').click();
+ await p.locator('#proMode').focus();await p.keyboard.press('F2');assert.equal(await code.evaluate(n=>n===document.activeElement),true);
+ await code.press('Control+Shift+Enter');assert.equal(await apply.isDisabled(),false);
+ await code.press('Control+Enter');await save();assert.match(await p.locator('#score').innerText(),/1\s*:\s*1/);
+ assert.deepEqual(errors,[]);
+ console.log('PASS configurable PRO keys: default, custom, collisions, scoped, IME, persisted, reset, ledger intact');
+}finally{if(b)await b.close();server.close()}})().catch(e=>{console.error(e);process.exitCode=1;server.close()});

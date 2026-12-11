@@ -1,0 +1,9 @@
+/* Coherent, self-contained application shell. Never mix live HTML and core JS. */
+const BUILD='2026-12-12-p4.0',CACHE='scout-rebuild-shell-'+BUILD,INDEX=new URL('./index.html',self.registration.scope).href,ASSETS=['./manifest.webmanifest','./icon.svg'];
+const marker='<meta name="volleyscout-build" content="'+BUILD+'">';
+async function checked(response){return response.ok&&(await response.clone().text()).includes(marker)}
+self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE),html=await fetch(INDEX,{cache:'reload'});if(!await checked(html))throw Error('Release shell mismatch');await cache.put(INDEX,html);await cache.addAll(ASSETS);await self.skipWaiting()})()));
+self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));
+self.addEventListener('fetch',event=>{const r=event.request,u=new URL(r.url),scope=new URL(self.registration.scope);if(r.method!=='GET'||u.origin!==scope.origin||!u.pathname.startsWith(scope.pathname))return;
+if(r.mode==='navigate'&&(u.pathname===new URL(INDEX).pathname||u.pathname===scope.pathname)){event.respondWith((async()=>{const cache=await caches.open(CACHE);try{const response=await fetch(r,{cache:'no-store'});if(response.ok){const html=await response.clone().text();if(html.includes(marker))return response;const next=html.match(/<meta name="volleyscout-build" content="([^"]+)">/);if(next&&next[1]>BUILD&&html.includes('data-module="engine"')&&html.includes('data-module="match"')&&html.includes('data-module="durable"'))return response}}catch{}return await cache.match(INDEX)||Response.error()})());return}
+if(ASSETS.some(path=>new URL(path,self.registration.scope).pathname===u.pathname))event.respondWith(caches.open(CACHE).then(async c=>await c.match(r,{ignoreSearch:true})||fetch(r)))});
