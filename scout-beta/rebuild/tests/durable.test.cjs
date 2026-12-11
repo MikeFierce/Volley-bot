@@ -22,3 +22,30 @@ failAt=D.workspaceKeys.teamsRaw;assert.throws(()=>D.applyWorkspaceRestore(storag
 cells.set(D.workspaceKeys.teamsRaw,'[]');assert.throws(()=>D.applyWorkspaceRestore(storage,{before:local,after:merged}),/changed/);assert.equal(cells.get(D.workspaceKeys.teamsRaw),'[]');
 assert.throws(()=>D.mergeWorkspace(local,{...imported,archiveRaw:'broken'},null,()=>{},()=>{}));assert.throws(()=>D.mergeWorkspace(local,imported,null,()=>{throw Error('invalid match')},()=>{}),/invalid match/);
 console.log('PASS package merge: collision, validation, interrupted mirror resume and external modification refusal');
+
+
+const incomingMedia={...empty,videoCollectionsRaw:'[{"synthetic":1}]',videoAlignmentRaw:'[{"synthetic":2}]'};
+const valid=(_k,raw)=>{if(!Array.isArray(JSON.parse(raw)))throw Error('wrong shape')};
+const materials=D.mergeWorkspace(empty,incomingMedia,null,()=>{},()=>{},valid);
+assert.equal(materials.videoCollectionsRaw,incomingMedia.videoCollectionsRaw);
+assert.throws(()=>D.mergeWorkspace({...empty,videoCollectionsRaw:'[]'},incomingMedia,null,()=>{},()=>{},valid),/videoCollectionsRaw/);
+assert.throws(()=>D.mergeWorkspace(empty,{...empty,videoCollectionsRaw:'null'},null,()=>{},()=>{},valid),/wrong shape/);
+assert.equal(D.mergeWorkspace(materials,empty,null,()=>{},()=>{}).videoCollectionsRaw,materials.videoCollectionsRaw);
+assert.throws(()=>D.mergeWorkspace(local,{...imported,seasonRaw:'[]'},null,()=>{},()=>{},valid));
+const live=new Map(),api={getItem:k=>live.get(k)??null,setItem:(k,v)=>{if(k===failAt)throw Error('quota');live.set(k,v)},removeItem:k=>live.delete(k)};
+failAt=D.materialKeys.videoAlignmentRaw;assert.throws(()=>D.applyWorkspaceRestore(api,{before:empty,after:materials}),/quota/);
+assert.equal(D.readWorkspace(api).videoCollectionsRaw,materials.videoCollectionsRaw);
+assert.equal(live.has(D.materialKeys.videoAlignmentRaw),false);
+failAt=null;D.applyWorkspaceRestore(api,{before:empty,after:materials});
+assert.deepEqual(D.readWorkspace(api),materials);
+const legacyOnly=D.mergeWorkspace(empty,empty,null,()=>{},()=>{});
+D.applyWorkspaceRestore(api,{before:legacyOnly,after:legacyOnly});
+assert.equal(D.readWorkspace(api).videoAlignmentRaw,materials.videoAlignmentRaw);
+console.log('PASS analyst materials: old format, conflict, malformed section, pinned archive, interrupted mirror resume');
+
+const guarded=D.makeWorkspaceRestore(empty,materials);
+assert.equal(guarded.version,2);
+assert.equal(Object.hasOwn(guarded.before,'archiveRaw'),false,'legacy validators must detect and stop');
+assert.equal(D.makeWorkspaceRestore(empty,legacyOnly).version,undefined);
+D.applyWorkspaceRestore(api,guarded);
+assert.deepEqual(D.readWorkspace(api),materials);

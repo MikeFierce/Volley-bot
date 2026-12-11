@@ -106,6 +106,10 @@ jobs:
         run: node scout-beta/rebuild/tests/reports-browser.test.cjs
       - name: Browser cloud acceptance
         run: node scout-beta/server/cloud-browser.test.cjs
+      - name: Analyst material recovery and backwards compatibility
+        run: node scout-beta/rebuild/tests/recovery-materials-browser.test.cjs
+      - name: Compact workspace navigation at 320 and 390 CSS pixels
+        run: node scout-beta/rebuild/tests/workspace-nav-browser.test.cjs
       - name: Browser durable storage acceptance
         run: node scout-beta/rebuild/tests/durable-browser.test.cjs
       - name: Chromium crash after commit
