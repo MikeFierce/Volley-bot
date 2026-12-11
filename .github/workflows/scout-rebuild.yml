@@ -78,7 +78,9 @@ jobs:
         run: node scout-beta/rebuild/tests/pro-sequence-browser.test.cjs
       - name: Tab-scoped recovery of uncommitted PRO input
         run: node scout-beta/rebuild/pro-draft.regression.cjs
-      - name: Explicit video relink safeguard
+      - name: Real WebM clip and montage decoding
+        run: node --test scout-beta/rebuild/tests/video-render.browser.cjs
+      - name: Video workflow and relink safeguard
         run: node --test scout-beta/rebuild/tests/video-provenance.browser.cjs
       - name: Season archive browser acceptance
         run: node scout-beta/rebuild/tests/season-browser.test.cjs
