@@ -29,7 +29,7 @@ jobs:
           const scripts=[...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)];
           if(!scripts.length)throw Error('No inline scripts');
           scripts.forEach((s,i)=>new vm.Script(s[1],{filename:'inline-'+i+'.js'}));
-          for(const file of ['engine.js','match.js','sw.js','durable.js','sw-p0-2.js','sw-p0-3.js','sw-p1-1.js','sw-p1-2.js','sw-p1-3.js','sw-p1-4.js','sw-p1-5.js','sw-p1-6.js','sw-p1-7.js','sw-p1-8.js','sw-p1-9.js','sw-p2-0.js','sw-p2-1.js','sw-p2-2.js','sw-p2-3.js','sw-p3-0.js','sw-p3-1.js','sw-p4-0.js','coding.js','event-search.js','reports.js'])new vm.Script(fs.readFileSync('scout-beta/rebuild/'+file,'utf8'),{filename:file});
+          for(const file of ['engine.js','match.js','sw.js','durable.js','sw-p0-2.js','sw-p0-3.js','sw-p1-1.js','sw-p1-2.js','sw-p1-3.js','sw-p1-4.js','sw-p1-5.js','sw-p1-6.js','sw-p1-7.js','sw-p1-8.js','sw-p1-9.js','sw-p2-0.js','sw-p2-1.js','sw-p2-2.js','sw-p2-3.js','sw-p3-0.js','sw-p3-1.js','sw-p4-0.js','coding.js','event-search.js','reports.js','season.js'])new vm.Script(fs.readFileSync('scout-beta/rebuild/'+file,'utf8'),{filename:file});
           const manifest=JSON.parse(fs.readFileSync('scout-beta/rebuild/manifest.webmanifest','utf8'));
           if(manifest.display!=='standalone')throw Error('PWA standalone not enabled');
           console.log('Production syntax and PWA PASS');
@@ -52,6 +52,8 @@ jobs:
       - name: Professional reporting regression
         run: node scout-beta/rebuild/tests/reports.test.cjs
 
+      - name: Seasonal aggregate engine and coverage
+        run: node --test scout-beta/rebuild/season.test.js
       - name: Run event history regression
         run: node scout-beta/rebuild/tests/event-history.test.cjs
 
@@ -78,6 +80,8 @@ jobs:
         run: node scout-beta/rebuild/pro-draft.regression.cjs
       - name: Explicit video relink safeguard
         run: node --test scout-beta/rebuild/tests/video-provenance.browser.cjs
+      - name: Season archive browser acceptance
+        run: node scout-beta/rebuild/tests/season-browser.test.cjs
       - name: Saved analyst report presets
         run: node scout-beta/rebuild/tests/report-presets-browser.test.cjs
       - name: Professional reports and media browser acceptance
