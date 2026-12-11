@@ -1,0 +1,61 @@
+'use strict';
+const assert=require('node:assert/strict'),http=require('node:http'),fs=require('node:fs'),path=require('node:path'),{chromium}=require('playwright');
+const source=path.resolve(__dirname,'..');
+const server=http.createServer((req,res)=>{try{
+ const file=new URL(req.url,'http://127.0.0.1').pathname.slice(1)||'index.html';
+ if(!/^[a-z0-9.\-]+$/.test(file))throw Error();res.setHeader('content-type',file.endsWith('.html')?'text/html; charset=utf-8':'application/javascript');res.end(fs.readFileSync(path.join(source,file)));
+}catch{res.statusCode=404;res.end();}});
+(async()=>{let b;try{
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));const url='http://127.0.0.1:'+server.address().port+'/index.html';
+ b=await chromium.launch(process.env.PW_CHROME_PATH?{executablePath:process.env.PW_CHROME_PATH}:{});const p=await b.newPage({viewport:{width:768,height:900},serviceWorkers:'block'});p.setDefaultTimeout(7500);
+ const wait=()=>p.waitForFunction(()=>document.querySelector('#saveState')?.textContent.startsWith('Сохранено')&&document.querySelector('#writerNotice').hidden);
+ const errors=[];p.on('pageerror',e=>errors.push(String(e)));p.on('dialog',d=>d.accept());
+ const click=id=>p.locator('#'+id).click(),input=(id,v)=>p.locator('#'+id).fill(v);
+ const archiveKey='scout-rebuild-live-v1-match-archive-v1',readArchive=()=>p.evaluate(k=>JSON.parse(localStorage.getItem(k)),archiveKey);
+ const roster='1, Same, игрок\n2, P2, игрок\n3, P3, игрок\n4, P4, игрок\n5, P5, игрок\n6, P6, игрок';
+ await p.goto(url);await wait();
+ await click('openTeamLibrary');await input('libraryName','QA reusable');await input('libraryRoster',roster);await click('librarySave');
+ for(const [side,label] of [['a','QA opponent I'],['b','QA opponent II']]){
+  await click('tabSetup');if(!await p.locator('#setupContents').isVisible())await click('toggleSetup');
+  const chosen=side.toUpperCase(),other=side==='a'?'B':'A';
+  await p.locator('#savedTeam'+chosen).selectOption({label:'QA reusable'});await click('loadTeam'+chosen);
+  await input('team'+other,label);await input('roster'+other,roster);
+  await p.locator('#firstServer').selectOption(side);await click('createMatch');await wait();
+  await click('quickAce');await wait();await click('tabLibrary');await click('archiveSave');
+ }
+ const saved=await readArchive(),two=saved.filter(e=>e.match.sets.some(s=>s.events.some(ev=>ev.type==='rally')));
+ assert.equal(two.length,2);
+ const a=two.find(e=>e.teamNames.b==='QA opponent I'),z=two.find(e=>e.teamNames.a==='QA opponent II');
+ assert.ok(a.match.seasonRosterSources.a.id);assert.equal(z.match.seasonRosterSources.b.id,a.match.seasonRosterSources.a.id);
+ assert.equal(a.match.seasonRosterSources.b,undefined);assert.equal(z.match.seasonRosterSources.a,undefined);
+ const analysis=async()=>{await click('tabAnalysis');if(!await p.locator('#seasonRegistryTeam').isVisible())await p.locator('#seasonSection > details > summary').click()};
+ await analysis();await input('seasonNewTeamName','QA season club');await click('seasonAddTeam');
+ const teamId=await p.locator('#seasonRegistryTeam').inputValue();assert.match(teamId,/^[0-9a-f-]{36}$/);
+ await input('seasonNewPlayerName','Season person');await click('seasonAddPlayer');
+ const row=id=>p.locator('#seasonMatchList .season-match[data-match-id="'+id+'"]');
+ const first=row(a.id);await first.locator('select').first().selectOption('a');await first.locator('details summary').click();await first.getByRole('button',{name:'Подтвердить команду'}).click();
+ const firstPlayer=first.locator('select[data-registry-roster-id="A-1"]');
+ await firstPlayer.selectOption({index:1});await first.locator('button[data-bind-roster-id="A-1"]').click();
+ const second=row(z.id);await second.locator('select').first().selectOption('b');await second.locator('details summary').click();
+ assert.match(await second.locator('details').textContent(),/Season person/);
+ assert.equal(await second.getByRole('button',{name:'Подтвердить команду'}).count(),0);
+ await click('seasonRun');assert.match(await p.locator('#seasonStatus').innerText(),/2 матча/);
+ assert.ok((await p.locator('#seasonRows tr').allTextContents()).some(t=>t.includes('Season person')&&t.includes('2')));
+ await input('seasonSelectionName','QA selected');await click('seasonSelectionSave');
+ await p.waitForFunction(()=>document.querySelector('#seasonStatus').textContent.includes('Подборка сохранена'));
+ await p.reload();await wait();await analysis();
+ await p.locator('#seasonSelectionList').selectOption('QA selected');await click('seasonSelectionOpen');
+ await p.waitForFunction(()=>document.querySelector('#seasonStatus').textContent.includes('Подборка открыта'));
+ assert.equal(await p.locator('#seasonRegistryTeam').inputValue(),teamId);await click('seasonRun');
+ assert.match(await p.locator('#seasonStatus').innerText(),/2 матча/);
+ // Change the archived revision under the same ID in this synthetic profile only.
+ await p.evaluate(({k,id})=>{const x=JSON.parse(localStorage.getItem(k));x.find(e=>e.id===id).createdAt+=' changed';localStorage.setItem(k,JSON.stringify(x))},{k:archiveKey,id:z.id});
+ await p.reload();await wait();await analysis();await p.locator('#seasonSelectionList').selectOption('QA selected');await click('seasonSelectionOpen');
+ await p.waitForFunction(()=>document.querySelector('#seasonStatus').textContent.includes('заменён или изменён'));
+ assert.ok(await p.locator('#seasonCsv').isDisabled());
+ await click('tabLibrary');await p.locator('#archiveSelect').selectOption(z.id);await click('archiveDelete');await analysis();
+ await p.locator('#seasonSelectionList').selectOption('QA selected');await click('seasonSelectionOpen');
+ await p.waitForFunction(()=>document.querySelector('#seasonStatus').textContent.includes('удалён из архива'));
+ assert.deepEqual(errors,[]);
+ console.log('PASS Chrome: exact library template across opposite sides, no jersey fallback, local reload, named selection, changed/deleted archive refusal');
+}finally{if(b)await b.close();server.close()}})().catch(e=>{console.error(e);process.exitCode=1;server.close()});

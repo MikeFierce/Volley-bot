@@ -29,7 +29,7 @@ jobs:
           const scripts=[...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)];
           if(!scripts.length)throw Error('No inline scripts');
           scripts.forEach((s,i)=>new vm.Script(s[1],{filename:'inline-'+i+'.js'}));
-          for(const file of ['engine.js','match.js','sw.js','durable.js','sw-p0-2.js','sw-p0-3.js','sw-p1-1.js','sw-p1-2.js','sw-p1-3.js','sw-p1-4.js','sw-p1-5.js','sw-p1-6.js','sw-p1-7.js','sw-p1-8.js','sw-p1-9.js','sw-p2-0.js','sw-p2-1.js','sw-p2-2.js','sw-p2-3.js','sw-p3-0.js','sw-p3-1.js','sw-p4-0.js','coding.js','event-search.js','reports.js','season.js','dvw-preview.js','phase-analysis.js','transitions.js','video-render.js'])new vm.Script(fs.readFileSync('scout-beta/rebuild/'+file,'utf8'),{filename:file});
+          for(const file of ['engine.js','match.js','sw.js','durable.js','sw-p0-2.js','sw-p0-3.js','sw-p1-1.js','sw-p1-2.js','sw-p1-3.js','sw-p1-4.js','sw-p1-5.js','sw-p1-6.js','sw-p1-7.js','sw-p1-8.js','sw-p1-9.js','sw-p2-0.js','sw-p2-1.js','sw-p2-2.js','sw-p2-3.js','sw-p3-0.js','sw-p3-1.js','sw-p4-0.js','coding.js','event-search.js','reports.js','season.js','season-registry.js','dvw-preview.js','phase-analysis.js','transitions.js','video-render.js'])new vm.Script(fs.readFileSync('scout-beta/rebuild/'+file,'utf8'),{filename:file});
           const manifest=JSON.parse(fs.readFileSync('scout-beta/rebuild/manifest.webmanifest','utf8'));
           if(manifest.display!=='standalone')throw Error('PWA standalone not enabled');
           console.log('Production syntax and PWA PASS');
@@ -61,6 +61,9 @@ jobs:
       - name: Conservative reception-to-attack transitions
         run: node scout-beta/rebuild/tests/transitions.test.cjs
 
+      - name: Season identity registry validation
+        run: node --test scout-beta/rebuild/season-registry.test.js
+
       - name: Seasonal aggregate engine and coverage
         run: node --test scout-beta/rebuild/season.test.js
       - name: Run event history regression
@@ -91,6 +94,8 @@ jobs:
         run: node --test scout-beta/rebuild/tests/video-render.browser.cjs
       - name: Video workflow and relink safeguard
         run: node --test scout-beta/rebuild/tests/video-provenance.browser.cjs
+      - name: Persistent season identity and revision-pinned presets
+        run: node scout-beta/rebuild/tests/season-registry-browser.test.cjs
       - name: Season archive browser acceptance
         run: node scout-beta/rebuild/tests/season-browser.test.cjs
       - name: Saved analyst report presets
