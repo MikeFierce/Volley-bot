@@ -18,11 +18,8 @@ function captureAudio(element){
  for(const video of stream.getVideoTracks())video.stop();
  return {stream,tracks};
 }
-async function render(file,episodes,{signal,onProgress=()=>{},includeAudio=false,format='auto'}={}){
- const candidates=formats({includeAudio}),extension=format==='auto'?candidates[0]:format;
- if(!candidates.includes(extension))throw Error('Браузер не поддерживает выбранный формат экспорта'+(includeAudio?' со звуком.':'.'));
- const mime=codec(extension,includeAudio);
- if(!(file instanceof Blob)||!file.size)throw Error('Выберите исходную запись.');
+const maxSeconds=180,maxBytes=64*1024*1024,targetLongBytes=45*1024*1024,audioRate=128000;
+function plan(episodes,{includeAudio=false}={}){
  if(!Array.isArray(episodes)||!episodes.length||episodes.length>30)throw Error('Выберите от 1 до 30 эпизодов.');
  const clips=episodes.map(c=>{
   const {start,end}=c||{};
@@ -30,7 +27,17 @@ async function render(file,episodes,{signal,onProgress=()=>{},includeAudio=false
   return {start,end};
  });
  const total=clips.reduce((n,c)=>n+c.end-c.start,0);
- if(total>120)throw Error('За один экспорт можно обработать до 120 с видео.');
+ if(total>maxSeconds+1e-8)throw Error('Лимит экспорта — 180 с. Сократите подборку или скачайте монтажный CSV.');
+ const audioBitsPerSecond=includeAudio?audioRate:0;
+ const videoBitsPerSecond=total<=120?2500000:Math.min(2500000,Math.floor(targetLongBytes*8/total-audioBitsPerSecond));
+ return {clips,total,videoBitsPerSecond,audioBitsPerSecond,targetBytes:Math.ceil(total*(videoBitsPerSecond+audioBitsPerSecond)/8)};
+}
+async function render(file,episodes,{signal,onProgress=()=>{},includeAudio=false,format='auto'}={}){
+ const candidates=formats({includeAudio}),extension=format==='auto'?candidates[0]:format;
+ if(!candidates.includes(extension))throw Error('Браузер не поддерживает выбранный формат экспорта'+(includeAudio?' со звуком.':'.'));
+ const mime=codec(extension,includeAudio);
+ if(!(file instanceof Blob)||!file.size)throw Error('Выберите исходную запись.');
+ const {clips,total,videoBitsPerSecond,audioBitsPerSecond}=plan(episodes,{includeAudio});
  const abort=()=>new DOMException('Экспорт отменён.','AbortError');
  if(signal?.aborted)throw abort();
  const v=document.createElement('video'),canvas=document.createElement('canvas'),url=URL.createObjectURL(file);
@@ -62,10 +69,10 @@ async function render(file,episodes,{signal,onProgress=()=>{},includeAudio=false
    if(!track||track.readyState!=='live')throw Error('В исходном файле не найдена доступная звуковая дорожка.');
    stream.addTrack(track);
   }
-  recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:2500000,...(includeAudio?{audioBitsPerSecond:128000}:{})});
+  recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond,...(includeAudio?{audioBitsPerSecond}:{})});
   let bytes=0,elapsed=0;
   const chunks=[];
-  recorder.ondataavailable=({data})=>{if(!data.size||failure)return;bytes+=data.size;if(bytes>64*1024*1024){failure=Error('Файл превысил лимит 64 МБ.');fault(failure)}else chunks.push(data)};
+  recorder.ondataavailable=({data})=>{if(!data.size||failure)return;bytes+=data.size;if(bytes>maxBytes){failure=Error('Файл превысил лимит 64 МБ.');fault(failure)}else chunks.push(data)};
   recorder.onerror=e=>{failure=e.error||Error('Не удалось записать видео в выбранном формате.');fault(failure)};
   for(const [index,c] of clips.entries()){
    if(signal?.aborted)throw abort();
@@ -114,5 +121,5 @@ async function render(file,episodes,{signal,onProgress=()=>{},includeAudio=false
   v.removeAttribute('src');v.load();URL.revokeObjectURL(url);
  }
 }
-root.ScoutVideoRender={supported,formats,render};
+root.ScoutVideoRender={supported,formats,plan,render};
 })(globalThis);

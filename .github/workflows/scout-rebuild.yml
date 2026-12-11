@@ -92,6 +92,8 @@ jobs:
         run: node scout-beta/rebuild/pro-draft.regression.cjs
       - name: Real WebM clip and montage decoding
         run: node --test scout-beta/rebuild/tests/video-render.browser.cjs
+      - name: Long video export and decoding past two minutes
+        run: node --test scout-beta/rebuild/tests/video-long.browser.cjs
       - name: Video workflow and relink safeguard
         run: node --test scout-beta/rebuild/tests/video-provenance.browser.cjs
       - name: Persistent season identity and revision-pinned presets
