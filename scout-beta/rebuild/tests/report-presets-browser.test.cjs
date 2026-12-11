@@ -1,0 +1,35 @@
+'use strict';
+const assert=require('node:assert/strict'),http=require('node:http'),fs=require('node:fs'),path=require('node:path'),{chromium}=require('playwright');
+const source=path.resolve(__dirname,'..');
+const server=http.createServer((req,res)=>{try{
+ const file=new URL(req.url,'http://127.0.0.1').pathname.slice(1)||'index.html';
+ if(!/^[a-z0-9.\-]+$/.test(file))throw Error();
+ res.setHeader('content-type',file.endsWith('.html')?'text/html; charset=utf-8':file.endsWith('.js')?'application/javascript':file.endsWith('.svg')?'image/svg+xml':'application/json');res.end(fs.readFileSync(path.join(source,file)));
+}catch{res.statusCode=404;res.end();}});
+(async()=>{let b;try{
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));const url='http://127.0.0.1:'+server.address().port+'/index.html';
+ b=await chromium.launch(process.env.PW_CHROME_PATH?{executablePath:process.env.PW_CHROME_PATH}:{});const p=await b.newPage({viewport:{width:390,height:844},serviceWorkers:'block'});p.setDefaultTimeout(5000);
+ const errors=[];p.on('pageerror',e=>errors.push(String(e)));
+ const save=()=>p.waitForFunction(()=>document.querySelector('#saveState')?.textContent.startsWith('Сохранено')&&document.querySelector('#writerNotice').hidden);
+ await p.goto(url);await save();await p.locator('#tabLive').click();await p.locator('#proMode').click();
+ const codes=p.locator('#proCodes');await codes.fill('a1s+ b6r# b3p+ b4a#@5:p >b');await codes.press('Control+Shift+Enter');await codes.press('Control+Enter');await save();
+ await p.locator('#tabAnalysis').click();
+ const name=p.locator('#reportPresetName'),list=p.locator('#reportPresetSelect'),slot=p.locator('#reportPresetSave'),apply=p.locator('#reportPresetApply');
+ assert.ok(await p.locator('#reportPresets summary').isVisible(),'report preset panel must be available on mobile');
+ await p.locator('#reportPresets summary').click();
+ await p.locator('#eventSkill').selectOption({label:'Атака'});await p.locator('#eventResult').selectOption('point');await p.locator('#reportGroup').selectOption('rotation');
+ await name.fill('Победные атаки');await slot.click();
+ assert.ok(await list.inputValue());assert.match(await p.locator('#reportPresetStatus').innerText(),/сохран/i);
+ await p.locator('#eventReset').click();await p.locator('#reportGroup').selectOption('team');await apply.click();
+ assert.match(await p.locator('#eventCount').innerText(),/Найдено: 1 из 4/);
+ assert.equal(await p.locator('#reportGroup').inputValue(),'rotation');
+ const revBefore=await p.locator('#saveState').innerText();
+ await p.reload();await save();await p.locator('#tabAnalysis').click();await p.locator('#reportPresets summary').click();await list.selectOption({label:'Победные атаки'});await apply.click();
+ assert.match(await p.locator('#eventCount').innerText(),/Найдено: 1 из 4/);
+ assert.equal(await p.locator('#saveState').innerText(),revBefore);
+ await p.locator('#eventSet').selectOption('1');await name.fill('Нельзя перенести номер партии');await slot.click();assert.match(await p.locator('#reportPresetStatus').innerText(),/игрок|парти/i);
+ assert.equal(await list.locator('option').count(),2);
+ await p.locator('#reportPresetDelete').click();assert.equal(await list.locator('option').count(),1);
+ assert.deepEqual(errors,[]);
+ console.log('PASS report presets: same filtered result, grouped CSV state, safe portability, reload, delete, no match mutation');
+}finally{if(b)await b.close();server.close()}})().catch(e=>{console.error(e);process.exitCode=1;server.close()});

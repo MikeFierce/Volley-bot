@@ -72,6 +72,8 @@ jobs:
         run: node scout-beta/rebuild/tests/coding-browser.test.cjs
       - name: Configurable PRO shortcut browser acceptance
         run: node scout-beta/rebuild/tests/hotkeys-browser.test.cjs
+      - name: Saved analyst report presets
+        run: node scout-beta/rebuild/tests/report-presets-browser.test.cjs
       - name: Professional reports and media browser acceptance
         run: node scout-beta/rebuild/tests/reports-browser.test.cjs
       - name: Browser cloud acceptance
