@@ -8,7 +8,7 @@ function wav(){const rate=8000,seconds=10,n=rate*seconds*2,b=Buffer.alloc(44+n);
  for(const width of [390,1440]){const ctx=await browser.newContext({viewport:{width,height:900},serviceWorkers:'block'}),p=await ctx.newPage(),errors=[];p.on('pageerror',e=>errors.push(String(e)));p.on('dialog',d=>d.accept());try{
  await p.goto(url);const saved=()=>p.waitForFunction(()=>document.querySelector('#saveState')?.textContent.startsWith('Сохранено')&&document.querySelector('#writerNotice').hidden);await saved();
  await p.locator('#tabAnalysis').click();await p.locator('#file').setInputFiles({name:'report.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(synthetic()))});await p.waitForFunction(()=>document.querySelector('#message')?.textContent.includes('Матч импортирован'));await saved();
- await p.locator('#eventSkill').selectOption('Атака');assert.match(await p.locator('#reportCount').innerText(),/1 строк · 1 касаний/);assert.match(await p.locator('#reportRows').innerText(),/100/);
+ await p.locator('#eventSkill').selectOption('Атака');assert.match(await p.locator('#reportCount').innerText(),/1 строк из 1 · 1 касаний из 1/);assert.match(await p.locator('#reportRows').innerText(),/100/);
  await p.locator('#reportGroup').selectOption('rotation');assert.match(await p.locator('#reportRows').innerText(),/R1/);
  const [report]=await Promise.all([p.waitForEvent('download'),p.locator('#reportCsv').click()]);assert.equal(report.suggestedFilename(),'volleyscout-report.csv');assert.ok(fs.readFileSync(await report.path(),'utf8').includes('Эффективность'));
  await p.locator('#tabLibrary').click();await p.locator('#archiveSave').click();await p.locator('#tabAnalysis').click();
