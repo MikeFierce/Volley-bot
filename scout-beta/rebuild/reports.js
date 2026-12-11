@@ -1,13 +1,13 @@
 /* Professional reporting uses only recorded ledger values. No outcome inference. */
 (function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.ScoutReports=api})(typeof globalThis!=='undefined'?globalThis:this,function(){
 'use strict';
-const grades=['++','+','/','-','=','!'],groups=['player','rotation','team'],percent=(n,d)=>d?Math.round(n/d*1000)/10:null;
+const grades=['++','+','/','-','=','!'],groups=['player','rotation','team','playerRotation'],percent=(n,d)=>d?Math.round(n/d*1000)/10:null;
 const fresh=()=>({total:0,graded:0,positive:0,grades:Object.fromEntries(grades.map(x=>[x,0])),tagged:0,points:0,errors:0,ambiguous:0});
 function add(x,r){x.total++;if(grades.includes(r.quality)){x.graded++;x.grades[r.quality]++;if(['++','+'].includes(r.quality))x.positive++}if(['point','error','inplay'].includes(r.result)){x.tagged++;if(r.result==='point')x.points++;if(r.result==='error')x.errors++}if(r.result==='ambiguous')x.ambiguous++}
 function finish(x){return {...x,positivePct:percent(x.positive,x.graded),coveragePct:percent(x.tagged,x.total),efficiencyPct:x.total&&x.tagged===x.total?percent(x.points-x.errors,x.total):null}}
 function grouped(rows,group='player'){
  if(!groups.includes(group))throw Error('Unknown report group');const map=new Map();
- for(const r of rows){const dimension=group==='player'?r.playerId:group==='rotation'?String(r.rotation??'—'):'',key=JSON.stringify([r.side,dimension,r.skill]);if(!map.has(key))map.set(key,{side:r.side,dimension,skill:r.skill,...fresh()});add(map.get(key),r)}
+ for(const r of rows){const dimension=group==='player'?r.playerId:group==='rotation'?String(r.rotation??'-'):group==='playerRotation'?JSON.stringify([r.playerId,r.rotation??'-']):'',key=JSON.stringify([r.side,dimension,r.skill]);if(!map.has(key))map.set(key,{side:r.side,dimension,skill:r.skill,...fresh()});add(map.get(key),r)}
  return Array.from(map.values(),finish).sort((a,b)=>a.side.localeCompare(b.side)||a.dimension.localeCompare(b.dimension,undefined,{numeric:true})||a.skill.localeCompare(b.skill,'ru'));
 }
 function teamMatch(match,side,engine,eventSearch){
