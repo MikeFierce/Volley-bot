@@ -74,6 +74,8 @@ jobs:
         run: node scout-beta/rebuild/tests/hotkeys-browser.test.cjs
       - name: PRO sequence warning and explicit override
         run: node scout-beta/rebuild/tests/pro-sequence-browser.test.cjs
+      - name: Tab-scoped recovery of uncommitted PRO input
+        run: node scout-beta/rebuild/pro-draft.regression.cjs
       - name: Explicit video relink safeguard
         run: node --test scout-beta/rebuild/tests/video-provenance.browser.cjs
       - name: Saved analyst report presets
