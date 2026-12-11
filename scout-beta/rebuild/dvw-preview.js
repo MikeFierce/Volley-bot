@@ -1,0 +1,63 @@
+/* Bounded local DVW inspection, not a match importer. Format observations:
+ * https://github.com/openvolley/datavolley/blob/master/R/read_dv.R
+ * https://datavolley.openvolley.org/reference/dv_read.html
+ * Content is deliberately opaque; no codebook, outcome, or match reconstruction.
+ */
+(function(root,factory){
+ 'use strict';
+ if(typeof module==='object'&&module.exports)module.exports=factory();
+ else root.ScoutDvwPreview=factory();
+})(globalThis,function(){
+ 'use strict';
+ const LIMITS=Object.freeze({maxBytes:4*1024*1024,maxRows:20000,maxLineChars:8192,maxSections:128,previewRows:200});
+ const magic='3DATAVOLLEYSCOUT',known=new Set([magic,'3MATCH','3TEAMS','3SCOUT']);
+ const encodings=new Set(['utf-8','windows-1251','windows-1252']);
+ function fail(code,line=null){throw Object.assign(new Error(code),{code,line})}
+ function preview(input,{encoding='utf-8'}={}){
+  const bytes=input instanceof Uint8Array?input:input instanceof ArrayBuffer?new Uint8Array(input):null;
+  if(!bytes)fail('INVALID_INPUT');
+  if(bytes.length>LIMITS.maxBytes)fail('FILE_TOO_LARGE');
+  if(!encodings.has(encoding))fail('UNSUPPORTED_ENCODING');
+  const hasUtf8Bom=bytes[0]===0xef&&bytes[1]===0xbb&&bytes[2]===0xbf;
+  const utf16=(bytes[0]===0xff&&bytes[1]===0xfe)||(bytes[0]===0xfe&&bytes[1]===0xff);
+  const utf32=bytes[0]===0&&bytes[1]===0&&bytes[2]===0xfe&&bytes[3]===0xff;
+  if(utf16||utf32)fail('UNSUPPORTED_BOM');
+  if(hasUtf8Bom&&encoding!=='utf-8')fail('ENCODING_CONFLICT');
+  let text;
+  try{text=new TextDecoder(encoding,{fatal:true,ignoreBOM:true}).decode(hasUtf8Bom?bytes.subarray(3):bytes)}
+  catch{fail('INVALID_ENCODING')}
+  const lines=text.split(/\r?\n/);
+  if(lines.at(-1)==='')lines.pop();
+  if(lines.length>LIMITS.maxRows)fail('TOO_MANY_LINES');
+  if(lines[0]!=='['+magic+']')fail('INVALID_HEADER',1);
+  const sections=[],seen=new Set(),diagnostics=[],metadata={match:[],teams:[]},events=[];
+  const outputs={'3MATCH':metadata.match,'3TEAMS':metadata.teams,'3SCOUT':events};
+  let active;
+  for(let i=0;i<lines.length;i++){
+   const row=lines[i],line=i+1;
+   if(row.length>LIMITS.maxLineChars)fail('LINE_TOO_LONG',line);
+   // Tabs are allowed in display-only data, but binary/C1 control characters are not.
+   if(/[\u0000-\u0008\u000b-\u001f\u007f-\u009f\ufeff]/.test(row))fail('INVALID_CONTROL',line);
+   if(row.startsWith('[')){
+    const section=/^\[([A-Z0-9][A-Z0-9_-]{0,62})\]$/.exec(row)?.[1];
+    if(!section)fail('INVALID_SECTION',line);
+    if(seen.has(section))fail('DUPLICATE_SECTION',line);
+    if(sections.length>=LIMITS.maxSections)fail('TOO_MANY_SECTIONS',line);
+    seen.add(section);active={name:section,line,rowCount:0};sections.push(active);
+    if(!known.has(section))diagnostics.push({code:'UNSUPPORTED_SECTION',line,section});
+   }else if(row.trim()!==''){
+    active.rowCount++;
+    const output=outputs[active.name];
+    if(output&&output.length<LIMITS.previewRows)output.push({line,text:row});
+   }
+  }
+  for(const name of ['3MATCH','3TEAMS'])if(!seen.has(name))fail('MISSING_SECTION');
+  for(const section of sections){
+   if(outputs[section.name]&&section.rowCount>LIMITS.previewRows)
+    diagnostics.push({code:'PREVIEW_TRUNCATED',line:section.line,section:section.name});
+  }
+  if(!seen.has('3SCOUT'))diagnostics.push({code:'NO_SCOUT_SECTION',line:null});
+  return {format:'dvw-preview-v1',encoding,hasUtf8Bom,sections,metadata,events,eventCount:sections.find(s=>s.name==='3SCOUT')?.rowCount??0,diagnostics};
+ }
+ return Object.freeze({preview,LIMITS});
+});
