@@ -1,5 +1,5 @@
 /* Coherent, self-contained application shell. Never mix live HTML and core JS. */
-const BUILD='2026-12-12-p4.0',CACHE='scout-rebuild-shell-'+BUILD,INDEX=new URL('./index.html',self.registration.scope).href,ASSETS=['./manifest.webmanifest','./icon.svg'];
+const BUILD='2026-12-12-p4.0-r2',CACHE='scout-rebuild-shell-'+BUILD,INDEX=new URL('./index.html',self.registration.scope).href,ASSETS=['./manifest.webmanifest','./icon.svg'];
 const marker='<meta name="volleyscout-build" content="'+BUILD+'">';
 async function checked(response){return response.ok&&(await response.clone().text()).includes(marker)}
 self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE),html=await fetch(INDEX,{cache:'reload'});if(!await checked(html))throw Error('Release shell mismatch');await cache.put(INDEX,html);await cache.addAll(ASSETS);await self.skipWaiting()})()));

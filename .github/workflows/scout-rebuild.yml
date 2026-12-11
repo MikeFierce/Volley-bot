@@ -72,6 +72,10 @@ jobs:
         run: node scout-beta/rebuild/tests/coding-browser.test.cjs
       - name: Configurable PRO shortcut browser acceptance
         run: node scout-beta/rebuild/tests/hotkeys-browser.test.cjs
+      - name: PRO sequence warning and explicit override
+        run: node scout-beta/rebuild/tests/pro-sequence-browser.test.cjs
+      - name: Explicit video relink safeguard
+        run: node --test scout-beta/rebuild/tests/video-provenance.browser.cjs
       - name: Saved analyst report presets
         run: node scout-beta/rebuild/tests/report-presets-browser.test.cjs
       - name: Professional reports and media browser acceptance
