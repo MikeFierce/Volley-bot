@@ -455,7 +455,17 @@ try{legacyBaseline=D.readLegacy(localStorage);snapshotRaw=legacyBaseline.snapsho
 let localVideoUrl=null,playlist=[],playlistIndex=0,playlistMatch=null,playlistStop=null;function clearVideo(){clearPlaylist();if(localVideoUrl)URL.revokeObjectURL(localVideoUrl);localVideoUrl=null;const v=$('videoPlayer');v.removeAttribute('src');v.load();$('videoFile').value='';$('videoInfo').textContent='Видео не выбрано'}
 function videoTimestamp(){const v=$('videoPlayer');return localVideoUrl&&v.src&&Number.isFinite(v.currentTime)?Math.round(v.currentTime*100)/100:null}
 function videoClock(sec){if(!Number.isFinite(sec))return '—';const n=Math.floor(sec);return Math.floor(n/3600).toString().padStart(2,'0')+':'+Math.floor(n%3600/60).toString().padStart(2,'0')+':'+(n%60).toString().padStart(2,'0')}
-$('videoFile').onchange=()=>{const file=$('videoFile').files?.[0];if(!file)return;playlistStop=null;if(localVideoUrl)URL.revokeObjectURL(localVideoUrl);localVideoUrl=URL.createObjectURL(file);$('videoPlayer').src=localVideoUrl;$('videoInfo').textContent='Выбрано: '+file.name+' — временные метки будут записаны с касаниями'};
+function videoHasTimeline(){return draft.some(c=>Number.isFinite(c.videoTimeSec))||match.sets.some(set=>set.events.some(e=>e.type==='rally'&&e.contacts.some(c=>Number.isFinite(c.videoTimeSec))))||eventHistory.canUndo(historyState())||eventHistory.canRedo(historyState())}
+$('videoFile').onchange=()=>{
+ const input=$('videoFile'),file=input.files?.[0];if(!file)return;
+ // Files are local and not persisted. A legacy timeline cannot identify its source.
+ input.value='';
+ if((localVideoUrl||videoHasTimeline())&&!confirm('Использовать «'+file.name+'» с временной шкалой этого матча? Подтвердите только если это нужная запись с тем же началом и без обрезки. Отмена оставит текущую запись и метки без изменений.'))return;
+ const nextUrl=URL.createObjectURL(file),previousUrl=localVideoUrl,v=$('videoPlayer');
+ v.pause();playlistStop=null;localVideoUrl=nextUrl;v.src=nextUrl;
+ if(previousUrl)URL.revokeObjectURL(previousUrl);
+ $('videoInfo').textContent='Выбрано: '+file.name+' — временные метки будут сохранены с касаниями';
+};
 $('videoBack').onclick=()=>{const v=$('videoPlayer');if(v.src)v.currentTime=Math.max(0,v.currentTime-5)};
 $('videoForward').onclick=()=>{const v=$('videoPlayer');if(v.src)v.currentTime=Math.min(Number.isFinite(v.duration)?v.duration:v.currentTime+5,v.currentTime+5)};
 $('videoSlow').onclick=()=>$('videoPlayer').playbackRate=.5;
