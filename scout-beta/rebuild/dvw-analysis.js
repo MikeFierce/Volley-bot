@@ -82,7 +82,7 @@
  // Converting an interchange file to a native match is a separate, optional
  // action. Restrict it to this app's explicit export profile and validate all
  // journal and on-court assertions before producing a standalone JSON.
- function toMatch(input,{encoding='utf-8'}={}){
+ async function toMatch(input,{encoding='utf-8'}={}){
   const summary=build(input,{encoding});
   const unsupported=summary.rawEvents.find(r=>r.type!=='lineup'||!/^[*a](?:P\d{2}>LUp|z[1-6](?:>LUp)?)$/.test(r.code));
   if(!summary.scoutProfile||unsupported)fail('DVW_NATIVE_UNSUPPORTED',unsupported);
@@ -167,7 +167,14 @@
   }catch{fail('DVW_NATIVE_UNSUPPORTED')}
   const original=input instanceof Uint8Array?input:new Uint8Array(input);
   if(encoding!=='utf-8'||original.length!==canonical.length||canonical.some((byte,i)=>original[i]!==byte))fail('DVW_NATIVE_UNSUPPORTED');
-  return {...match,teamNames};
+  // Same byte-identical DVW has stable IDs across reimports; different files
+  // no longer collide merely because their set and rally numbers coincide.
+  if(!globalThis.crypto?.subtle)fail('DVW_IDENTITY_UNAVAILABLE');
+  const digest=await globalThis.crypto.subtle.digest('SHA-256',canonical);
+  const sourceDvwSha256=Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('');
+  for(const set of match.sets)for(const e of set.events)if(e.type==='rally')e.id='dvw-'+sourceDvwSha256+'-'+e.id.slice(4);
+  M.validateSnapshot(match);
+  return {...match,teamNames,sourceDvwSha256};
  }
  return Object.freeze({build,toMatch,skills});
 });

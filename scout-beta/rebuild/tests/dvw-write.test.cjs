@@ -46,10 +46,10 @@ test('exports a recorded fifteen-point decisive third set without fabricating a 
  assert.match(out,/\*\*3set/);
  assert.doesNotMatch(out,/\*\*4set/);
 });
-test('exports and independently rebuilds ordinary and decisive matches, but rejects false on-court data',()=>{
+test('exports and independently rebuilds ordinary and decisive matches, but rejects false on-court data',async()=>{
  const A=require('../dvw-analysis.js'),bytes=s=>new TextEncoder().encode(s);
  for(const decider of [false,true]){
-  const original=fixture(decider),serialized=W.write(original,{teamNames:names}),restored=A.toMatch(bytes(serialized));
+  const original=fixture(decider),serialized=W.write(original,{teamNames:names}),restored=await A.toMatch(bytes(serialized));
   const signature=match=>match.sets.map(set=>{
    const state=E.derive(set);
    return [set.initial.firstServer,state.score,state.rallies.map(r=>[r.winner,r.contacts.map(c=>[c.side,c.skill,c.quality,c.result??null])])];
@@ -62,15 +62,15 @@ test('exports and independently rebuilds ordinary and decisive matches, but reje
   }
   const unknown=serialized.replace('**1set','xUNKNOWN;preserve-me\r\n**1set');
   assert.match(A.build(bytes(unknown)).rawEvents.find(row=>row.code==='xUNKNOWN').raw,/preserve-me/);
-  assert.throws(()=>A.toMatch(bytes(unknown)),{code:'DVW_NATIVE_UNSUPPORTED'});
+  await assert.rejects(()=>A.toMatch(bytes(unknown)),{code:'DVW_NATIVE_UNSUPPORTED'});
   assert.equal(A.build(bytes(serialized)).contacts.length,original.sets.reduce((n,s)=>n+s.events.reduce((k,e)=>k+e.contacts.length,0),0));
   const corrupted=serialized.replace(/^(\*01S~\+[^\r\n]*)/m,x=>x.split(';').map((v,i)=>i===14?'99':v).join(';'));
-  assert.notEqual(corrupted,serialized);assert.throws(()=>A.toMatch(bytes(corrupted)),{code:'DVW_NATIVE_UNSUPPORTED'});
-  assert.throws(()=>A.toMatch(bytes(serialized.replace('GENERATOR-PRG: VolleyScout','GENERATOR-PRG: External'))),{code:'DVW_NATIVE_UNSUPPORTED'});
+  assert.notEqual(corrupted,serialized);await assert.rejects(()=>A.toMatch(bytes(corrupted)),{code:'DVW_NATIVE_UNSUPPORTED'});
+  await assert.rejects(()=>A.toMatch(bytes(serialized.replace('GENERATOR-PRG: VolleyScout','GENERATOR-PRG: External'))),{code:'DVW_NATIVE_UNSUPPORTED'});
  }
 });
 
-test('native conversion rejects discordant regulation, metadata, setter and vendor sections',()=>{
+test('native conversion rejects discordant regulation, metadata, setter and vendor sections',async()=>{
  const A=require('../dvw-analysis.js'),raw=W.write(fixture(true),{teamNames:names});
  for(const input of [
   raw.replace(';UTF-8;1;Z;',';UTF-8;9;Z;'),
@@ -78,18 +78,18 @@ test('native conversion rejects discordant regulation, metadata, setter and vend
   raw.replace('*P03>LUp','*P09>LUp'),
   raw.replace('[3SCOUT]','[3VIDEO]\r\nCamera0=example-file.mp4\r\n[3SCOUT]')
  ]){
-  assert.notEqual(input,raw);assert.throws(()=>A.toMatch(new TextEncoder().encode(input)),{code:'DVW_NATIVE_UNSUPPORTED'});
+  assert.notEqual(input,raw);await assert.rejects(()=>A.toMatch(new TextEncoder().encode(input)),{code:'DVW_NATIVE_UNSUPPORTED'});
  }
 });
 
-test('native DVW does not silently drop a tactical system or noncanonical content',()=>{
+test('native DVW does not silently drop a tactical system or noncanonical content',async()=>{
  const A=require('../dvw-analysis.js'),source=fixture(true);
  source.sets[0].initial.systems={a:'5-1',b:'5-1'};
  assert.throws(()=>W.write(source,{teamNames:names}),/5-1/);
  const raw=W.write(fixture(true),{teamNames:names,date:'2026-02-28',time:'19:30:45'});
- assert.equal(A.toMatch(new TextEncoder().encode(raw)).sets.length,3);
+ assert.equal((await A.toMatch(new TextEncoder().encode(raw))).sets.length,3);
  const extra=raw.replace('GENERATOR-REL: P4','GENERATOR-REL: P4\r\nUPSTREAM: keep');
- assert.throws(()=>A.toMatch(new TextEncoder().encode(extra)),{code:'DVW_NATIVE_UNSUPPORTED'});
+ await assert.rejects(()=>A.toMatch(new TextEncoder().encode(extra)),{code:'DVW_NATIVE_UNSUPPORTED'});
 });
 
 test('native DVW rejects missing grades and roster identity changes without altering the ledger',()=>{
@@ -97,4 +97,18 @@ test('native DVW rejects missing grades and roster identity changes without alte
  bad(m=>{delete m.sets[0].events.flatMap(e=>e.contacts).find(c=>c.result==='point').quality},/отсутствует оценка/);
  bad(m=>{m.sets[0].initial.rosters.a[0].number=77},/имени или номера/);
  bad(m=>{m.sets[0].initial.rosters.a[0].name='Different name'},/имени или номера/);
+});
+
+test('native imports namespace rally IDs by exact DVW SHA-256, not just set and rally number',async()=>{
+ const A=require('../dvw-analysis.js'),S=require('../season.js'),{createHash}=require('node:crypto'),raw=W.write(fixture(),{teamNames:names,date:'2026-02-28'}),next=W.write(fixture(),{teamNames:names,date:'2026-03-01'});
+ const bytes=s=>new TextEncoder().encode(s),first=await A.toMatch(bytes(raw)),copy=await A.toMatch(bytes(raw)),other=await A.toMatch(bytes(next));
+ const digest=createHash('sha256').update(raw,'utf8').digest('hex');
+ assert.equal(first.sourceDvwSha256,digest);assert.equal(copy.sourceDvwSha256,digest);assert.notEqual(other.sourceDvwSha256,digest);
+ const ids=m=>m.sets.flatMap(s=>s.events.filter(e=>e.type==='rally').map(e=>e.id));
+ assert.deepEqual(ids(first),ids(copy));assert.ok(ids(first).every(id=>id.startsWith('dvw-'+digest+'-')));
+ assert.equal(new Set([...ids(first),...ids(other)]).size,ids(first).length+ids(other).length);
+ const entry=(id,match)=>({matchId:id,match,side:'a',teamId:'same'});
+ assert.deepEqual(S.overlap([entry('first',first)],[entry('copy',copy)]),{exact:0,possible:1});
+ assert.deepEqual(S.overlap([entry('first',first)],[entry('other',other)]),{exact:0,possible:0});
+ assert.equal(W.write(first,{teamNames:names,date:'2026-02-28'}),raw);
 });
