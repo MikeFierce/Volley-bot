@@ -16,3 +16,28 @@ test('legacy offset remains readable and new drift records cannot be mistaken fo
  assert.equal(A.validRecord({...row,offset:1}),false);assert.equal(A.validRecord({...row,model:{offset:1,scale:0}}),false);
  assert.equal(A.validRecord({...row,model:{offset:null,scale:1}}),false);
 });
+
+test('explicit segments correct cuts and reject unmapped intervals without guessing',()=>{
+ const m=A.segments([[0,6,0,6],[8,12,6,10],[14,20,12,18]]);
+ assert.equal(A.at(m,5),5);assert.equal(A.at(m,9),7);assert.equal(A.inverse(m,7),9);
+ assert.ok(Number.isNaN(A.at(m,7)));assert.ok(Number.isNaN(A.inverse(m,11)));
+ assert.equal(A.inverse(m,6),8);assert.equal(A.at(m,6),6);
+ assert.deepEqual(A.clip(m,{start:8,end:10,videoTimeSec:9},18),{start:6,end:8,mark:7,limited:false});
+ assert.throws(()=>A.clip(m,{start:5,end:9,videoTimeSec:9},18),/разрыв/);
+ assert.throws(()=>A.clip(m,{start:6,end:8,videoTimeSec:7},18),/разрыв/);
+ assert.throws(()=>A.clip(m,{start:10,end:12,videoTimeSec:12},10),/пределами/);
+});
+test('segment boundaries touching on the match timeline choose the later interval',()=>{
+ const m=A.segments([[0,5,0,5],[5,10,7,12]]);
+ assert.equal(A.at(m,5),7);assert.ok(Number.isNaN(A.inverse(m,6)));
+ assert.deepEqual(A.clip(m,{start:4,end:5,videoTimeSec:4.5},12),{start:4,end:5,mark:4.5,limited:false});
+});
+test('segmented records round trip, reject overlaps, invalid scale and mixed versions',()=>{
+ const rows=[[0,6,0,6],[8,12,6,10]],m=A.segments(rows),row=A.record('1'.repeat(64),'2'.repeat(64),m);
+ assert.equal(A.validRecord(row),true);assert.deepEqual(A.fromRecord(row),m);assert.equal(A.validRecord({...row,offset:0}),false);
+ rows[0][0]=99;assert.equal(m.segments[0][0],0);
+ for(const x of [[],[[0,5,0,50]],[[0,5,0,5],[4,9,5,10]],[[0,5,0,5],[6,11,4,9]],[[0,5,0,5],[6,11,10,9]]])assert.throws(()=>A.segments(x));
+});
+test('legacy clip keeps safe duration clipping',()=>{
+ assert.deepEqual(A.clip(A.model(1),{start:2,end:12,videoTimeSec:5},10),{start:3,end:10,mark:6,limited:true});
+});
