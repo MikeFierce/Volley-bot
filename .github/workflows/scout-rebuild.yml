@@ -43,6 +43,9 @@ jobs:
       - name: Independent audit gameplay regression
         run: node scout-beta/rebuild/tests/audit-p23.test.cjs
 
+      - name: Independent five-set P4 tactical oracle
+        run: node scout-beta/rebuild/tests/audit-p4-tactics.test.cjs
+
       - name: Professional coding regression
         run: node scout-beta/rebuild/tests/coding.test.cjs
 

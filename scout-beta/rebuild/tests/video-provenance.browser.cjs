@@ -110,6 +110,12 @@ test('legacy marks and playlist never silently follow replaced local media',{tim
  await loc('videoAnchorSecond').click();
  assert.match(await loc('videoOffsetStatus').textContent(),/105%/);
  assert.equal(await loc('videoOffset').inputValue(),'0.75');
+ const driftCsv=page.waitForEvent('download');await loc('playlistCsv').click();
+ const driftRows=fs.readFileSync(await (await driftCsv).path(),'utf8').trim().split(/\r?\n/).map(line=>line.split(';').map(s=>s.replace(/^"|"$/g,'')));
+ assert.equal(driftRows[0].at(-1),'Масштаб времени');
+ assert.ok(Math.abs(Number(driftRows[2][16])-4.95)<1e-6);assert.ok(Math.abs(Number(driftRows[2][17])-10)<1e-6);
+ await loc('playlistPlay').click();await page.waitForFunction(()=>!document.querySelector('#videoPlayer').paused && document.querySelector('#videoPlayer').currentTime>=4.94);
+ await loc('videoPlayer').evaluate(v=>v.pause());
  await loc('videoOffsetSave').click();
  await page.waitForFunction(()=>document.querySelector('#videoOffsetStatus').textContent.includes('сохранена для этой записи'));
  await loc('videoOffsetReset').click();
