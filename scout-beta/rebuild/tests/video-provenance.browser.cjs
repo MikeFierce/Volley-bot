@@ -222,6 +222,9 @@ test('legacy marks and playlist never silently follow replaced local media',{tim
  assert.ok(Math.abs(starts[0]-.25)<.02&&Math.abs(starts[1]-.35)<.02,JSON.stringify(starts));
  await loc('cameraComparePlay').click();await page.waitForFunction(()=>document.querySelector('#cameraCompareStatus').textContent.includes('Эпизод завершён'));
  assert.ok(await loc('cameraCompareA').evaluate(v=>v.paused));assert.ok(await loc('cameraCompareB').evaluate(v=>v.paused));
+ await loc('tabAnalysis').click();assert.equal(await loc('cameraCompareB').evaluate(v=>v.getAttribute('src')),null);
+ await loc('tabLive').click();assert.ok(await loc('cameraComparePanel').isHidden());
+ await loc('cameraCompareOpen').click();await page.waitForFunction(()=>document.querySelector('#cameraCompareStatus').textContent.includes('Два ракурса готовы'));
  await loc('cameraCompareClose').click();assert.equal(await loc('cameraCompareB').evaluate(v=>v.getAttribute('src')),null);
  await loc('playlistNext').click();await bounds('1.95','2.45');
  await loc('playlistUp').click();await loc('playlistMedia').evaluate(e=>e.open=true);
