@@ -56,7 +56,7 @@ const server=http.createServer((req,res)=>{try{
  await p.waitForFunction(()=>document.querySelector('#seasonCompareStatus').textContent.includes('общие архивные матчи: 1'));
  assert.deepEqual(await p.locator('#seasonCompareRows tr').first().locator('td').allTextContents(),['Матчей в выборке','2','1']);
  const [csv]=await Promise.all([p.waitForEvent('download'),click('seasonCompareCsv')]);
- const csvText=fs.readFileSync(await csv.path(),'utf8');assert.match(csvText,/Матчей в выборке";"2";"1"/);
+ const csvText=fs.readFileSync(await csv.path(),'utf8');assert.match(csvText,/Матчей в выборке";"2";"1"/);assert.match(csvText,/Своя R1 · брейки/);assert.match(csvText,/Соперник R1 · снятие/);
  await p.locator('#seasonCompareMode').selectOption('player');
  await p.waitForFunction(()=>document.querySelector('#seasonComparePersonB').options.length===2);
  await p.locator('#seasonComparePersonA').selectOption({index:1});await p.locator('#seasonComparePersonB').selectOption({index:1});

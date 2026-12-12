@@ -85,3 +85,27 @@ test('explicit links combine recorded actions across matches without extrapolati
  assert.equal(blank.sideOutPct,null);
  assert.deepEqual(blank.players[0].skills,[]);
 });
+
+test('season tactics sum rotation counts and receive-to-attack outcomes across opposite match sides',()=>{
+ const E=require('./engine.js');
+ const roster=Object.fromEntries(['a','b'].map(s=>[s,Array.from({length:6},(_,i)=>({id:s+(i+1),role:'field'}))]));
+ const lineups=Object.fromEntries(['a','b'].map(s=>[s,Object.fromEntries(roster[s].map((p,i)=>[i+1,p.id]))]));
+ function fixture(side,results){
+  const other=side==='a'?'b':'a';let m=Match.startSet(Match.newMatch({rosters:roster}),{lineups,firstServer:other});
+  for(const [i,result] of results.entries()){
+   const state=E.derive(m.sets.at(-1)),server=state.serving,receiver=server==='a'?'b':'a';
+   const court=k=>E.onCourt(state,k);
+   const contacts=[{side:server,playerId:court(server)[1],skill:'serve',quality:'+'},{side:receiver,playerId:court(receiver)[6],skill:'receive',quality:'+'},{side:receiver,playerId:court(receiver)[3],skill:'set'},{side:receiver,playerId:court(receiver)[4],skill:'attack',...(result?{result}: {})}];
+   m=Match.appendRally(m,{id:side+i,contacts,winner:result==='point'?receiver:server});
+  }
+  return m;
+ }
+ const a=fixture('a',['error','point','point']),b=fixture('b',['error','error',null]);
+ const {teams:[t]}=aggregate([entry('a',a),entry('b',b,{side:'b'})]);
+ assert.equal(t.played,6);assert.equal(t.received,5);assert.equal(t.sideOut,1);assert.equal(t.served,1);assert.equal(t.breakPoints,0);
+ assert.equal(t.rotations.reduce((n,r)=>n+r.played,0),6);assert.equal(t.opponentRotations.reduce((n,r)=>n+r.received,0),5);
+ assert.equal(t.rotations[0].received,5);assert.equal(t.rotations[0].sideOutPct,20);assert.equal(t.rotations[1].served,1);
+ const grade=t.receptionAttack.find(r=>r.grade==='+');assert.deepEqual([grade.opportunities,grade.linked,grade.classified,grade.points,grade.errors,grade.efficiencyPct],[5,5,4,1,3,null]);
+ const full=aggregate([entry('a',a)]).teams[0].receptionAttack.find(r=>r.grade==='+');assert.equal(full.efficiencyPct,0);
+ assert.equal(t.receptionAttack.some(r=>Object.hasOwn(r,'episodes')),false);
+});
