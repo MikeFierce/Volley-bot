@@ -55,6 +55,14 @@ test('exports and independently rebuilds ordinary and decisive matches, but reje
    return [set.initial.firstServer,state.score,state.rallies.map(r=>[r.winner,r.contacts.map(c=>[c.side,c.skill,c.quality,c.result??null])])];
   });
   assert.deepEqual(restored.teamNames,names);assert.deepEqual(signature(restored),signature(original));
+  for(const side of ['a','b']){
+   const roster=m=>m.rosters[side].map(p=>[Number(p.number),p.name,p.role,p.position]);
+   const lineups=m=>m.sets.map(s=>Object.values(s.initial.lineups[side]).map(id=>Number(m.rosters[side].find(p=>p.id===id).number)));
+   assert.deepEqual(roster(restored),roster(original));assert.deepEqual(lineups(restored),lineups(original));
+  }
+  const unknown=serialized.replace('**1set','xUNKNOWN;preserve-me\r\n**1set');
+  assert.match(A.build(bytes(unknown)).rawEvents.find(row=>row.code==='xUNKNOWN').raw,/preserve-me/);
+  assert.throws(()=>A.toMatch(bytes(unknown)),{code:'DVW_NATIVE_UNSUPPORTED'});
   assert.equal(A.build(bytes(serialized)).contacts.length,original.sets.reduce((n,s)=>n+s.events.reduce((k,e)=>k+e.contacts.length,0),0));
   const corrupted=serialized.replace(/^(\*01S~\+[^\r\n]*)/m,x=>x.split(';').map((v,i)=>i===14?'99':v).join(';'));
   assert.notEqual(corrupted,serialized);assert.throws(()=>A.toMatch(bytes(corrupted)),{code:'DVW_NATIVE_UNSUPPORTED'});

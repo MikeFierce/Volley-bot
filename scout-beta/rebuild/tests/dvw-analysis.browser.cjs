@@ -6,6 +6,7 @@ function fixture(){
  const list=[];
  for(let set=1;set<=3;set++){
   list.push('*01SH#;;;;;;;00.00.01;'+set+';;;;;','*02AH#;;;;;;;00.00.02;'+set+';;;;;');
+  list.push('a$$&H#','xUNKNOWN;preserve-me');
   for(let n=1;n<=25;n++)list.push(score(n,set));
   list.push('**'+set+'set');
  }
@@ -39,6 +40,7 @@ test('DVW analysis, filtered CSV and exact source download do not change a confi
   assert.equal(contacts.trim().split('\r\n').length,2);
   assert.match(contacts,/"2";"1";"'=Synthetic A";"2";"Атака"/);
   assert.equal((await download('#dvwPointsCsv')).toString('utf8').trim().split('\r\n').length,76);
+  const raw=(await download('#dvwRawCsv')).toString('utf8');assert.ok(raw.includes('a$$&H#'));assert.ok(raw.includes('xUNKNOWN;preserve-me'));
   assert.deepEqual(await download('#dvwOriginal'),data);
   await load(Buffer.from(data.toString('utf8').replace('*p01:00','*p02:00')));
   await p.waitForFunction(()=>document.querySelector('#dvwStatus').textContent.includes('нарушают последовательность'));
@@ -57,6 +59,8 @@ test('DVW analysis, filtered CSV and exact source download do not change a confi
   await load(nativeDvw);
   await p.waitForFunction(()=>!document.querySelector('#dvwNative').disabled);
   assert.match(await p.locator('#dvwLedger').innerText(),/2:1 · 25:1, 1:25, 15:1/);
+  const rosters=(await download('#dvwRostersCsv')).toString('utf8');assert.match(rosters,/Synthetic Home/);
+  assert.deepEqual(await download('#dvwOriginal'),nativeDvw);
   const converted=JSON.parse((await download('#dvwNative')).toString('utf8'));
   const Match=require('../match.js');
   assert.deepEqual(Match.derive(converted).won,{a:2,b:1});assert.deepEqual(converted.teamNames,fixtureMatch.teamNames);

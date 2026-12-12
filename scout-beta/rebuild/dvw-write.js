@@ -30,7 +30,7 @@
  function roleOf(p){const role=p.role==='libero'?'libero':p.position||'player';if(!Object.hasOwn(roles,role))fail('неподдерживаемое амплуа');return role}
  function grades(c,skill){
   const terminalSkill=skill==='S'||skill==='A'||skill==='B',result=c.result??null;
-  if(![null,'point','error','inplay'].includes(result))fail('неподдерживаемый исход касания');
+  if(![null,'point','error'].includes(result))fail('неподдерживаемый исход касания');
   if(!terminalSkill&&result!==null)fail('неподдерживаемый исход касания');
   if(skill==='B'&&result==='error')fail('ошибка блока требует точного кода причины');
   if(result==='point'||result==='error'){

@@ -24,7 +24,7 @@
   const teams=metadata.teams.slice(0,2).map(x=>x.text.split(';')[1]?.trim()||'');
   if(teams.length!==2||teams.some(x=>!x))fail('DVW_TEAMS');
   const scoreRows=records.get('3SCOUT'),closed=scoreRows.reduce((n,r)=>n+Number(endCode.test(r.text.split(';',1)[0])),0);
-  const scores=[],contacts=[],points=[],ignored={},diagnostics=[];
+  const scores=[],contacts=[],points=[],rawEvents=[],ignored={},diagnostics=[];
   const wins=[0,0];
   const targetFor=set=>set===5||set===3&&closed===3&&wins[0]===1&&wins[1]===1?15:25;
   const pointWins=(x,target)=>Math.max(...x)>=target&&Math.abs(x[0]-x[1])>=2;
@@ -55,7 +55,7 @@
    }else{
     if(/^[*a]p/.test(code)||/^\*\*\d+set$/i.test(code))fail('DVW_BAD_MARKER',row);
     const key=pseudoCode.test(code)?'pseudoPlayer':/^[*a](?:P\d{2}|z[1-6])(?:>|$)/.test(code)?'lineup':/^[*a]c\d{2}:\d{2}/.test(code)?'substitution':/^[*a]T/.test(code)?'timeout':'unclassified';
-    ignored[key]=(ignored[key]||0)+1;
+    ignored[key]=(ignored[key]||0)+1;rawEvents.push({set:setIndex<=5?setIndex:null,type:key,line:row.line,code,raw:row.text});
    }
   }
   if(!scores.length||setRows||pending.length)fail('DVW_INCOMPLETE',{line:previousPointLine||null});
@@ -71,15 +71,21 @@
   if(!declared.length)diagnostics.push('DVW_NO_DECLARED_SCORE');
   const won=wins;
   if((scores.length>3?Math.max(...won)!==3:![2,3].includes(Math.max(...won)))||won[0]===won[1]||((won[0]>won[1])!==(scores.at(-1).score[0]>scores.at(-1).score[1])))fail('DVW_MATCH_SCORE');
+  const sourceRosters={a:[],b:[]};
+  for(const [side,key] of [['a','3PLAYERS-H'],['b','3PLAYERS-V']]){
+   const rows=records.get(key)||[];
+   sourceRosters[side]=rows.map(({line,text})=>{const f=text.split(';');return {line,number:f[1]||'',label:[f[9],f[10],f[11]].filter(Boolean).join(' '),role:f[13]||'',firstZones:f.slice(3,8)}});
+  }
   const scoutProfile=records.get('3DATAVOLLEYSCOUT').some(x=>x.text==='GENERATOR-PRG: VolleyScout');
-  return {format:'dvw-analysis-v1',encoding,teams,scores,points,contacts,won,ignored,diagnostics,scoutProfile,sectionCount:sections.length};
+  return {format:'dvw-analysis-v1',encoding,teams,scores,points,contacts,rawEvents,sourceRosters,won,ignored,diagnostics,scoutProfile,sectionCount:sections.length};
  }
  // Converting an interchange file to a native match is a separate, optional
  // action. Restrict it to this app's explicit export profile and validate all
  // journal and on-court assertions before producing a standalone JSON.
  function toMatch(input,{encoding='utf-8'}={}){
   const summary=build(input,{encoding});
-  if(!summary.scoutProfile||Object.keys(summary.ignored).some(k=>k!=='lineup'))fail('DVW_NATIVE_UNSUPPORTED');
+  const unsupported=summary.rawEvents.find(r=>r.type!=='lineup'||!/^[*a](?:P\d{2}>LUp|z[1-6](?:>LUp)?)$/.test(r.code));
+  if(!summary.scoutProfile||unsupported)fail('DVW_NATIVE_UNSUPPORTED',unsupported);
   const {records}=D.scan(input,{encoding,allowTrailingNul:true});
   const nativeSkills={S:'serve',R:'receive',E:'set',A:'attack',B:'block',D:'dig'};
   const positions={'':'player','1':'libero','2':'outside','3':'opposite','4':'middle','5':'setter'};
