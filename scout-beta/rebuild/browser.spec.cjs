@@ -139,7 +139,9 @@ test('roster error never destroys active match and score survives reload',async(
  await page.locator('#createMatch').click();
  await expect(page.locator('#message')).toContainText('от 6 до 20');
  await expect(page.locator('#score')).toHaveText('0 : 1');
+ await saved(page);
  await page.reload();
+ await saved(page);
  await expect(page.locator('#score')).toHaveText('0 : 1');
  await expect(page.locator('#teamA')).toHaveValue('Рубеж');
 });
@@ -205,7 +207,9 @@ test('saved team can be created independently, reloaded and chosen for a match',
  await page.locator('#libraryRoster').fill(roster8('Шаблон'));
  await page.locator('#librarySave').click();
  await expect(page.locator('#message')).toContainText('сохранена');
+ await saved(page);
  await page.reload();
+ await saved(page);
  await page.locator('#savedTeamA').selectOption('Команда-шаблон');
  await page.locator('#loadTeamA').click();
  await expect(page.locator('#teamA')).toHaveValue('Команда-шаблон');
@@ -282,6 +286,7 @@ test('LIVE validates contact before draft and keyboard follows same path',async(
  await page.locator('#courts .court').first().locator('.player').last().click();
  await page.keyboard.press('1');
  await expect(page.locator('#draft')).toContainText('1');
+ await saved(page);
  await page.reload();
  await saved(page);
  await tab(page,'Live');
@@ -416,7 +421,9 @@ test('real x/y court positions are stored and map shows only actual measured mar
  await tab(page,'Analysis');
  await page.locator('#mapPlot').selectOption('routes');
  await expect(page.locator('#mapPoints line')).toHaveCount(1);
+ await saved(page);
  await page.reload();
+ await saved(page);
  await tab(page,'Analysis');
  await page.locator('#mapPlot').selectOption('routes');
  await expect(page.locator('#mapPoints circle')).toHaveCount(2);
@@ -455,7 +462,9 @@ test('existing match is archived before reset and can be fully restored',async({
  await page.locator('#archiveLoad').click();
  await expect(page.locator('#score')).toHaveText('1 : 0');
  await expect(page.locator('#teamB')).toHaveValue('Гости');
+ await saved(page);
  await page.reload();
+ await saved(page);
  await expect(page.locator('#score')).toHaveText('1 : 0');
 });
 test('confirming a replacement archives the prior match automatically',async({page})=>{
