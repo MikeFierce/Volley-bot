@@ -12,6 +12,13 @@ const validId=id=>typeof id==='string'&&id.trim().length>0;
 const freshPhase=rotation=>({rotation,played:0,won:0,served:0,breakPoints:0,received:0,sideOut:0});
 const finishPhase=r=>({...r,sideOutPct:pct(r.sideOut,r.received),breakPointPct:pct(r.breakPoints,r.served)});
 function addPhase(row,r,side){row.played++;if(r.winner===side)row.won++;if(r.before.serving===side){row.served++;if(r.winner===side)row.breakPoints++}else if(['a','b'].includes(r.before.serving)){row.received++;if(r.winner===side)row.sideOut++}}
+// R1..R6 count rotations since the starting lineup; actual setter zone is a separate dimension.
+function setterZone(before,side){
+ const court=before.onCourt?.[side]||{},positions=before.positions?.[side]||{};
+ const zones=Object.entries(court).filter(([z,id])=>/^[1-6]$/.test(z)&&positions[id]==='setter').map(([z])=>Number(z));
+ return zones.length===1?zones[0]:null;
+}
+const phaseMap=()=>new Map(Array.from({length:6},(_,i)=>[i+1,freshPhase(i+1)]));
 const sorted=map=>[...map.entries()].sort(([a],[b])=>a<b?-1:a>b?1:0);
 function add(skills,row){
  let x=skills.get(row.skill);
@@ -65,7 +72,7 @@ function aggregate(entries){
   let t=teams.get(teamId);
   if(!t){
    t={matches:{total:0,finished:0,partial:0},played:0,won:0,served:0,breakPoints:0,received:0,sideOut:0,
-    serviceUnknown:0,recordedContacts:0,mappedContacts:0,unmappedRosterSlots:0,skills:new Map(),players:new Map(),unmappedPlayers:new Map(),sources:[],rotations:new Map(Array.from({length:6},(_,i)=>[i+1,freshPhase(i+1)])),opponentRotations:new Map(Array.from({length:6},(_,i)=>[i+1,freshPhase(i+1)])),transitions:[]};
+    serviceUnknown:0,recordedContacts:0,mappedContacts:0,unmappedRosterSlots:0,skills:new Map(),players:new Map(),unmappedPlayers:new Map(),sources:[],rotations:phaseMap(),opponentRotations:phaseMap(),setterZones:phaseMap(),opponentSetterZones:phaseMap(),transitions:[]};
    teams.set(teamId,t);
   }
   t.sources.push({matchId,side,finished:source.state.finished});
@@ -76,6 +83,7 @@ function aggregate(entries){
    if(r.reason==='penalty')continue;
    const opponent=side==='a'?'b':'a';
    for(const [k,map] of [[side,t.rotations],[opponent,t.opponentRotations]]){const value=r.before.rotation?.[k],rotation=Number.isInteger(value)&&value>=1&&value<=6?value:null;if(!map.has(rotation))map.set(rotation,freshPhase(rotation));addPhase(map.get(rotation),r,side)}
+   for(const [k,map] of [[side,t.setterZones],[opponent,t.opponentSetterZones]]){const zone=setterZone(r.before,k);if(!map.has(zone))map.set(zone,freshPhase(zone));addPhase(map.get(zone),r,side)}
    t.played++;if(r.winner===side)t.won++;
    if(r.before.serving===side){t.served++;if(r.winner===side)t.breakPoints++}
    else if(['a','b'].includes(r.before.serving)){t.received++;if(r.winner===side)t.sideOut++}
@@ -90,14 +98,21 @@ function aggregate(entries){
   }
  }
  return {teams:sorted(teams).map(([teamId,t])=>{
-  const {recordedContacts,mappedContacts,unmappedRosterSlots,skills,players,unmappedPlayers,rotations,opponentRotations,transitions:chains,...counts}=t;
+  const {recordedContacts,mappedContacts,unmappedRosterSlots,skills,players,unmappedPlayers,rotations,opponentRotations,setterZones,opponentSetterZones,transitions:chains,...counts}=t;
   return {teamId,...counts,sideOutPct:pct(t.sideOut,t.received),breakPointPct:pct(t.breakPoints,t.served),
    playerCoverage:{recordedContacts,mappedContacts,unmappedContacts:recordedContacts-mappedContacts,unmappedRosterSlots,pct:pct(mappedContacts,recordedContacts)},
-   rotations:Array.from(rotations.values(),finishPhase),opponentRotations:Array.from(opponentRotations.values(),finishPhase),
+   rotations:Array.from(rotations.values(),finishPhase),opponentRotations:Array.from(opponentRotations.values(),finishPhase),setterZones:Array.from(setterZones.values(),finishPhase),opponentSetterZones:Array.from(opponentSetterZones.values(),finishPhase),
    receptionAttack:transitions.aggregate(chains,{group:'grade'}).map(({side,dimension,episodes,...row})=>({grade:dimension,...row})),
    skills:skillsOf(skills),players:sorted(players).map(([playerId,bySkill])=>({playerId,skills:skillsOf(bySkill)})),
    unmappedPlayers:{skills:skillsOf(unmappedPlayers)}};
  })};
 }
-return {aggregate};
+// Archive IDs alone do not identify a match after copying/importing it.
+function overlap(a,b){
+ const byId=new Map(b.map(e=>[e.matchId,e])),ids=new Set(b.flatMap(e=>e.match.sets.flatMap(s=>s.events.filter(x=>x.type==='rally').map(x=>x.id))));
+ let exact=0,possible=0;
+ for(const entry of a){if(byId.has(entry.matchId))exact++;else if(entry.match.sets.some(s=>s.events.some(x=>x.type==='rally'&&ids.has(x.id))))possible++}
+ return {exact,possible};
+}
+return {aggregate,overlap};
 });

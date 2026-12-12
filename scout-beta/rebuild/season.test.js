@@ -109,3 +109,23 @@ test('season tactics sum rotation counts and receive-to-attack outcomes across o
  const full=aggregate([entry('a',a)]).teams[0].receptionAttack.find(r=>r.grade==='+');assert.equal(full.efficiencyPct,0);
  assert.equal(t.receptionAttack.some(r=>Object.hasOwn(r,'episodes')),false);
 });
+
+test('actual setter zone differs from relative rotation and unknown or multiple setters stay unknown',()=>{
+ const first=match([['a','attack','+','point']]),second=match([['a','attack','+','point']]),none=match([['a','attack','+','point']]),two=match([['a','attack','+','point']]);
+ for(const [m,z] of [[first,2],[second,5],[two,2],[two,3]]){
+  m.rosters.a[z-1].position='setter';m.sets[0].initial.rosters.a[z-1].position='setter';
+ }
+ const {teams:[t]}=aggregate([entry('first',first),entry('second',second),entry('none',none),entry('two',two)]);
+ assert.equal(t.rotations[0].played,4);
+ assert.equal(t.setterZones.find(x=>x.rotation===2).breakPoints,1);
+ assert.equal(t.setterZones.find(x=>x.rotation===5).breakPoints,1);
+ assert.equal(t.setterZones.find(x=>x.rotation===null).breakPoints,2);
+ assert.equal(t.opponentSetterZones.find(x=>x.rotation===null).played,4);
+});
+test('season comparison warns about potential copies even when archive IDs differ',()=>{
+ const first=match([['a','attack','+','point']]),copy=JSON.parse(JSON.stringify(first)),other=match([['a','attack','+','point']]);other.sets[0].events[0].id='unrelated';
+ const {overlap}=require('./season.js');
+ assert.deepEqual(overlap([entry('first',first)],[entry('copy',copy)]),{exact:0,possible:1});
+ assert.deepEqual(overlap([entry('first',first)],[entry('first',copy)]),{exact:1,possible:0});
+ assert.deepEqual(overlap([entry('first',first)],[entry('other',other)]),{exact:0,possible:0});
+});

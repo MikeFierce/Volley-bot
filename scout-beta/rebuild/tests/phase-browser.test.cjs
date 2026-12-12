@@ -33,6 +33,10 @@ function synthetic(){
  assert.match(await p.locator('#phaseRows tr').first().innerText(),/R2/);
  const [csv]=await Promise.all([p.waitForEvent('download'),p.locator('#phaseCsv').click()]);
  assert.match(fs.readFileSync(await csv.path(),'utf8'),/Розыгрыши на приёме.*Брейк/);
+ await p.locator('#phaseRows tr').first().getByRole('button',{name:/Видео: На приёме/}).click();
+ assert.equal(await p.locator('#playlistSelect option').count(),1);
+ assert.match(await p.locator('#playlistSelect option').first().textContent(),/Атака/);
+ await p.locator('#tabAnalysis').click();
  await p.locator('#phaseDefenseGroup').selectOption('defenseByPlayer');await p.locator('#phaseDefenseSkill').selectOption('dig');
  const row=p.locator('#phaseDefenseRows tr').first(),cells=await row.locator('td').allTextContents();
  assert.match(cells[0],/Player a5/);assert.equal(cells[14],'1');assert.equal(cells[11],'0');
