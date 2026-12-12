@@ -212,6 +212,19 @@ test('legacy marks and playlist never silently follow replaced local media',{tim
  assert.equal(montage.suggestedFilename(),'volley-scout-montage.webm');
  assert.equal(fs.readFileSync(await montage.path()).subarray(0,4).toString('hex'),'1a45dfa3');
  assert.match(await loc('playlistRenderStatus').textContent(),/без звука/);
+ // Changing the export title during an active render must cancel the old job.
+ await bounds('0.1','2.5');
+ let lateDownloads=0;const observeDownload=()=>lateDownloads++;page.on('download',observeDownload);
+ await loc('playlistClip').click();
+ await page.waitForFunction(()=>!document.querySelector('#playlistCancelRender').disabled);
+ await loc('playlistName').fill('Изменённая подборка');
+ await page.waitForFunction(()=>document.querySelector('#playlistRenderStatus').textContent.includes('Экспорт отменён'));
+ assert.equal(lateDownloads,0);page.off('download',observeDownload);
+ await loc('tabAnalysis').click();
+ await loc('file').setInputFiles({name:'fresh-match.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(fixture([1,2])))});
+ await page.waitForFunction(()=>document.querySelector('#message').textContent.includes('Матч импортирован')&&document.querySelector('#saveState').textContent.startsWith('Сохранено'));
+ assert.equal(await loc('videoCameraSelect').locator('option').count(),1);
+ assert.match(await loc('videoCameraStatus').textContent(),/0 \/ 4 · запись не выбрана/);
  assert.deepEqual(errors,[]);
  }finally{await browser?.close();server.close()}
 });
