@@ -1,0 +1,63 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict');
+const M=require('../match.js'),E=require('../engine.js'),W=require('../dvw-write.js');
+const {fixture}=require('./dvw-fixture.cjs');
+const names={a:'Рубеж',b:'Гости'};
+test('emits deterministic independent DVW section, score and contact records',()=>{
+ const match=fixture(),before=JSON.stringify(match),opts={teamNames:names,date:'2026-02-28',time:'19:30:45'};
+ const a=W.write(match,opts),b=W.write(match,opts);
+ assert.equal(a,b);assert.equal(JSON.stringify(match),before);
+ assert.match(a,/^\[3DATAVOLLEYSCOUT\]\r\nFILEFORMAT: 2\.0/);
+ const split=a.trimEnd().split('\r\n'),section=name=>{const n=split.indexOf('['+name+']'); assert.ok(n>=0);let stop=n+1;while(stop<split.length&&!split[stop].startsWith('['))stop++;return split.slice(n+1,stop)};
+ const matchInfo=section('3MATCH')[0].split(';');
+ assert.equal(matchInfo[0],'2026-02-28');assert.equal(matchInfo[1],'19.30.45');assert.equal(matchInfo[8],'UTF-8');
+ assert.deepEqual(section('3TEAMS').map(s=>s.split(';').slice(0,3)),[['H','Рубеж','2'],['V','Гости','0']]);
+ assert.equal(section('3SET').length,5);
+ assert.deepEqual(section('3SET').map(s=>s.split(';')[4]),['25-1','25-1','','','']);
+ assert.equal(section('3PLAYERS-H')[2].split(';')[13],'5');
+ const rows=section('3SCOUT').map(s=>s.split(';'));
+ assert.ok(rows.every(r=>r.length===27));
+ assert.equal(rows[0][0],'*P03>LUp');
+ assert.deepEqual(rows[0].slice(14,20),['1','2','3','4','5','6']);
+ assert.deepEqual(rows.filter(r=>/^\*\*[12]set/.test(r[0])).map(r=>r[0]),['**1set','**2set']);
+ const scored=rows.filter(r=>/^[*a]p\d\d:\d\d$/.test(r[0]));
+ assert.equal(scored.length,52);assert.equal(scored[0][0],'ap00:01');
+ assert.equal(scored[25][0],'*p25:01');assert.equal(scored[51][0],'*p25:01');
+ const play=rows.filter(r=>/^[*a]\d{2}[SREADB]/.test(r[0]));
+ assert.equal(play.length,98);assert.equal(play[0][0],'*01S~+');
+ assert.equal(play[1][0],'a06R~#');assert.equal(play.filter(x=>/S~#$/.test(x[0])).length,2);
+});
+test('refuses partial, unsupported, or ambiguous information without modifying match',()=>{
+ function bad(mut,re){const m=fixture();mut(m);const before=JSON.stringify(m);assert.throws(()=>W.write(m,{teamNames:names}),re);assert.equal(JSON.stringify(m),before)}
+ bad(m=>{m.sets.pop()},/незавершён/);
+ bad(m=>{m.sets[0].events[0].contacts=[]},/первая подача/);
+ bad(m=>{m.sets[0].events.unshift({type:'annotation',kind:'note',side:'a',note:'x'})},/неподдерживаемое событие/);
+ bad(m=>{m.sets[0].events[0].contacts[0].videoTimeSec=0},/videoTimeSec/);
+ bad(m=>{m.sets[0].events[0].contacts[0].quality='/'},/неоднозначная оценка/);
+ bad(m=>{m.sets[0].events[0].contacts[0].quality='++'},/без однозначного исхода/);
+ bad(m=>{m.rosters.a[1].number='01'},/номера/);
+ assert.throws(()=>W.write(fixture(),{teamNames:{a:'x;injected',b:'y'}}),/поле/);
+ assert.throws(()=>W.write(fixture(),{teamNames:{a:'x\n[3SCOUT]',b:'y'}}),/поле/);
+ assert.throws(()=>W.write(fixture(),{teamNames:names,date:'2026-02-31'}),/дата/);
+});
+test('exports a recorded fifteen-point decisive third set without fabricating a full fourth set',()=>{
+ const out=W.write(fixture(true),{teamNames:names});
+ assert.match(out,/True;;;;15-1;;/);
+ assert.match(out,/\*\*3set/);
+ assert.doesNotMatch(out,/\*\*4set/);
+});
+test('exports and independently rebuilds ordinary and decisive matches, but rejects false on-court data',()=>{
+ const A=require('../dvw-analysis.js'),bytes=s=>new TextEncoder().encode(s);
+ for(const decider of [false,true]){
+  const original=fixture(decider),serialized=W.write(original,{teamNames:names}),restored=A.toMatch(bytes(serialized));
+  const signature=match=>match.sets.map(set=>{
+   const state=E.derive(set);
+   return [set.initial.firstServer,state.score,state.rallies.map(r=>[r.winner,r.contacts.map(c=>[c.side,c.skill,c.quality,c.result??null])])];
+  });
+  assert.deepEqual(restored.teamNames,names);assert.deepEqual(signature(restored),signature(original));
+  assert.equal(A.build(bytes(serialized)).contacts.length,original.sets.reduce((n,s)=>n+s.events.reduce((k,e)=>k+e.contacts.length,0),0));
+  const corrupted=serialized.replace(/^(\*01S~\+[^\r\n]*)/m,x=>x.split(';').map((v,i)=>i===14?'99':v).join(';'));
+  assert.notEqual(corrupted,serialized);assert.throws(()=>A.toMatch(bytes(corrupted)),{code:'DVW_NATIVE_UNSUPPORTED'});
+  assert.throws(()=>A.toMatch(bytes(serialized.replace('GENERATOR-PRG: VolleyScout','GENERATOR-PRG: External'))),{code:'DVW_NATIVE_UNSUPPORTED'});
+ }
+});

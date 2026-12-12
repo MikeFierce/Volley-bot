@@ -11,9 +11,9 @@
  'use strict';
  const LIMITS=Object.freeze({maxBytes:4*1024*1024,maxRows:20000,maxLineChars:8192,maxSections:128,previewRows:200});
  const magic='3DATAVOLLEYSCOUT',known=new Set([magic,'3MATCH','3TEAMS','3SCOUT']);
- const encodings=new Set(['utf-8','windows-1251','windows-1252']);
+ const encodings=new Set(['utf-8','windows-1250','windows-1251','windows-1252']);
  function fail(code,line=null){throw Object.assign(new Error(code),{code,line})}
- function preview(input,{encoding='utf-8'}={}){
+ function scan(input,{encoding='utf-8',allowTrailingNul=false,keepRecords=true}={}){
   const bytes=input instanceof Uint8Array?input:input instanceof ArrayBuffer?new Uint8Array(input):null;
   if(!bytes)fail('INVALID_INPUT');
   if(bytes.length>LIMITS.maxBytes)fail('FILE_TOO_LARGE');
@@ -26,11 +26,12 @@
   let text;
   try{text=new TextDecoder(encoding,{fatal:true,ignoreBOM:true}).decode(hasUtf8Bom?bytes.subarray(3):bytes)}
   catch{fail('INVALID_ENCODING')}
+  if(allowTrailingNul)text=text.replace(/\r?\n\x00{1,32}(?:\r?\n)?$/,'\n');
   const lines=text.split(/\r?\n/);
   if(lines.at(-1)==='')lines.pop();
   if(lines.length>LIMITS.maxRows)fail('TOO_MANY_LINES');
   if(lines[0]!=='['+magic+']')fail('INVALID_HEADER',1);
-  const sections=[],seen=new Set(),diagnostics=[],metadata={match:[],teams:[]},events=[];
+  const sections=[],seen=new Set(),records=new Map(),diagnostics=[],metadata={match:[],teams:[]},events=[];
   const outputs={'3MATCH':metadata.match,'3TEAMS':metadata.teams,'3SCOUT':events};
   let active;
   for(let i=0;i<lines.length;i++){
@@ -43,10 +44,11 @@
     if(!section)fail('INVALID_SECTION',line);
     if(seen.has(section))fail('DUPLICATE_SECTION',line);
     if(sections.length>=LIMITS.maxSections)fail('TOO_MANY_SECTIONS',line);
-    seen.add(section);active={name:section,line,rowCount:0};sections.push(active);
+    seen.add(section);active={name:section,line,rowCount:0};sections.push(active);if(keepRecords)records.set(section,[]);
     if(!known.has(section))diagnostics.push({code:'UNSUPPORTED_SECTION',line,section});
    }else if(row.trim()!==''){
     active.rowCount++;
+    if(keepRecords)records.get(active.name).push({line,text:row});
     const output=outputs[active.name];
     if(output&&output.length<LIMITS.previewRows)output.push({line,text:row});
    }
@@ -57,7 +59,8 @@
     diagnostics.push({code:'PREVIEW_TRUNCATED',line:section.line,section:section.name});
   }
   if(!seen.has('3SCOUT'))diagnostics.push({code:'NO_SCOUT_SECTION',line:null});
-  return {format:'dvw-preview-v1',encoding,hasUtf8Bom,sections,metadata,events,eventCount:sections.find(s=>s.name==='3SCOUT')?.rowCount??0,diagnostics};
+  return {format:'dvw-preview-v1',encoding,hasUtf8Bom,sections,metadata,events,eventCount:sections.find(s=>s.name==='3SCOUT')?.rowCount??0,diagnostics,...(keepRecords?{records}:{})};
  }
- return Object.freeze({preview,LIMITS});
+ const preview=(input,options={})=>scan(input,{...options,allowTrailingNul:false,keepRecords:false});
+ return Object.freeze({preview,scan,LIMITS});
 });

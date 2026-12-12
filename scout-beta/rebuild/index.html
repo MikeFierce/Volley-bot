@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><head><meta name="volleyscout-build" content="2026-12-12-p4.0-r16"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10263e"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Питерский Скаут"><link rel="manifest" href="./manifest.webmanifest"><title>Питерский Скаут — протокол и статистика</title><style>
+<!doctype html><html lang="ru"><head><meta name="volleyscout-build" content="2026-12-12-p4.0-r17"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10263e"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Питерский Скаут"><link rel="manifest" href="./manifest.webmanifest"><title>Питерский Скаут — протокол и статистика</title><style>
 :root{font-family:system-ui,-apple-system,Arial;background:#eef3f9;color:#12243d}*{box-sizing:border-box}body{margin:0}main{max-width:1180px;margin:auto;padding:18px}.top{background:#10263e;color:white;padding:18px;border-radius:16px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.score{font-size:clamp(34px,6vw,60px);font-weight:850}.tag{font-size:12px;opacity:.8}.panel{background:white;padding:16px;border-radius:16px;margin-top:14px;box-shadow:0 3px 20px #17345610}h1{font-size:21px;margin:0 0 4px}h2{font-size:16px;margin:0 0 12px}.courts{display:grid;grid-template-columns:1fr 1fr;gap:12px}.court{background:#dcecf8;border:2px solid #b4d2e7;padding:10px;border-radius:12px}.court h3{margin:0 0 8px}.players{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.player{min-height:60px;background:white;border:2px solid transparent;border-radius:10px;cursor:pointer;font-size:13px}.player.libero{background:#ffe4c9;border-color:#e87d22}.player.setter{box-shadow:inset 0 0 0 2px #3975d7}.player.selected{outline:3px solid #10263e;outline-offset:2px}.player.libero.selected{background:#ffe4c9}.player.setter.selected{box-shadow:inset 0 0 0 2px #3975d7}.player small{display:block;color:inherit;opacity:.78}.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}button,select,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}.action,.choice{border:1px solid #ccd8e6;background:#f6f9fd;padding:14px 6px;border-radius:10px;font-weight:650}.action.active,.choice.active{background:#10263e;color:white}.choices{display:flex;gap:7px;flex-wrap:wrap}.choice{padding:10px 16px}.primary{background:#ff7330;color:#fff;border:0;border-radius:10px;padding:13px 16px;font-weight:700}.secondary{background:white;border:1px solid #b7c9dc;border-radius:10px;padding:12px}.history{max-height:240px;overflow:auto}.history button{width:100%;text-align:left;background:#f5f8fc;border:1px solid #e3eaf2;padding:10px;margin:3px 0;border-radius:8px}.error{color:#a31e26;font-weight:600}.muted{color:#62758a;font-size:13px}.controls{display:flex;gap:8px;flex-wrap:wrap}.controls select{padding:10px;border:1px solid #ccd8e6;border-radius:9px;max-width:100%}.selected-info{background:#fff4e9;border-radius:8px;padding:10px;margin:8px 0}@media(max-width:650px){main{padding:9px}.panel{padding:11px}.courts{gap:7px}.court{padding:6px}.player{min-height:55px;font-size:12px}.actions{gap:5px}.action{padding:11px 3px}.top{padding:12px}}[hidden]{display:none!important}.player.libero{background:#ffe4c9;border:2px solid #d46b0b}.player.setter{box-shadow:inset 0 0 0 3px #3975d7}.court:nth-child(2){border-color:#6f9ad4}.court:nth-child(1){border-color:#e8a65e}html{scroll-behavior:smooth}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #f18b34;outline-offset:2px}.top{box-shadow:0 8px 24px #0c284528}.panel{border:1px solid #e2eaf3}.panel h2{letter-spacing:.1px}.controls{align-items:center}.controls label{display:flex;align-items:center;gap:8px}.controls input:not([type=checkbox]),.controls select{border:1px solid #b8c9dc;border-radius:9px;padding:9px}.nav{display:flex;gap:8px;overflow-x:auto;padding:12px 0;position:sticky;top:0;background:#eef3f9ed;z-index:10;backdrop-filter:blur(10px)}.nav a{white-space:nowrap;background:white;border:1px solid #d4e0ee;border-radius:999px;padding:9px 12px;color:#10263e;text-decoration:none;font-weight:650;font-size:13px}.nav a:hover{background:#e2f0ff}.court:first-child{background:#fff0e2}.court:nth-child(2){background:#e3efff}textarea{width:100%;font:inherit;border:1px solid #b8c9dc;border-radius:9px;padding:9px;resize:vertical}#message:not(:empty){position:sticky;bottom:8px;background:#fff;border:1px solid #d5e2ef;padding:12px;border-radius:10px;box-shadow:0 6px 18px #1a2d4d20;z-index:12}#message.error{border-color:#d65454}@media(max-width:650px){.nav{margin:0 -9px;padding:8px 9px}.courts{grid-template-columns:1fr}.player{min-height:68px}.controls button{min-height:42px}} dialog{border:1px solid #c4d4e6;border-radius:16px;box-shadow:0 16px 60px #0d244960;padding:22px;width:min(620px,94vw);max-height:90vh;overflow-y:auto}dialog::backdrop{background:#081c33a8}dialog label{display:block;margin:10px 0}dialog input:not([type=color]),dialog textarea,dialog select{width:100%;border:1px solid #b5c9da;border-radius:9px;padding:8px}dialog .controls label{display:flex;align-items:center;gap:8px}dialog input[type=color]{width:48px;height:36px;padding:2px;border:1px solid #aaa;border-radius:8px}#teamLibraryControls{margin:10px 0 14px;gap:8px}#teamLibraryControls select{max-width:160px}#setup .controls input[type=color]{width:43px;height:32px;padding:1px;border:0}#setup .courts>div{min-width:0} @media(min-width:1050px){main{max-width:1550px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(350px,.9fr);column-gap:12px;grid-auto-flow:row dense;align-items:start}main>header,main>nav,#setup,#sets,#statsSection,#historySection{grid-column:1 / -1}#courtSection,#subsSection{grid-column:1}#touchSection,#finishSection,#journalSection{grid-column:2}#courtSection .players{gap:9px}#courtSection .player{min-height:76px}}#setupContents[hidden]{display:none!important}#toggleSetup{white-space:nowrap} .bench{margin-top:10px;padding:9px;border-radius:10px;background:#ffffffb5;min-height:42px}.bench-chip{display:inline-block;padding:5px 7px;margin:4px 4px 0 0;border:2px solid #c4d5e7;border-radius:7px;font-size:12px;background:white}.top #scoreTeams{margin-top:5px;font-weight:600;opacity:1} .videoPanel summary{cursor:pointer;font-weight:750}.videoPanel video{display:block;width:100%;max-height:320px;min-height:120px;background:#152333;margin:12px 0;border-radius:12px}.videoPanel input{max-width:100%}#videoInfo{margin-bottom:0}@media(min-width:1050px){#videoSection{grid-column:1 / -1}} .volleyMap{display:block;width:min(100%,300px);height:auto;aspect-ratio:2/3;margin:8px auto;cursor:crosshair;touch-action:manipulation;user-select:none}.mapInput{padding:12px;border:1px solid #d4e0ed;border-radius:12px;background:#f6fafd}.mapInput .controls{margin-top:10px}.mapInput .secondary.active{background:#17436d;color:#fff}#mapPoints circle{stroke:#fff;stroke-width:2;opacity:.85} #coachHelp summary{cursor:pointer;font-size:15px}.helpSteps{padding-left:20px;line-height:1.6}.helpSteps li{margin:8px 0}#demoNotice{border-left:5px solid #f18b34}#startRealMatch{margin:6px} 
 /* Mobile-first production usability: keep the original match workflow intact */
 html{max-width:100%;overflow-x:clip;-webkit-text-size-adjust:100%;scroll-padding-top:72px}body{max-width:100%;min-height:100dvh;overflow-x:clip}main,.panel,.court,.controls,.row{min-width:0}input,select,textarea{max-width:100%;font-size:16px}button,.action,.choice,.player{touch-action:manipulation}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #246fcb;outline-offset:2px}dialog{max-width:calc(100vw - 20px)}.nav{overscroll-behavior-x:contain;scroll-snap-type:x proximity}.nav a{scroll-snap-align:start}
@@ -95,7 +95,7 @@ main{display:block;max-width:1440px;padding:14px}
 #proPanel{margin-top:0;border-top:4px solid var(--vs-pro-accent);background:var(--vs-pro-surface)}#proPanel>.row>strong{font-size:17px;color:var(--vs-pro-ink)}#proCodes{width:100%;min-height:84px;border:1px solid var(--vs-pro-border);border-radius:8px;padding:8px;resize:vertical}.pro-mode-actions{display:flex;flex-wrap:wrap;gap:6px}.pro-mode-actions button{font-size:12px;padding:6px 9px}#proPlayers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.pro-roster{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:6px;border:1px solid var(--vs-pro-border);border-radius:8px;background:#fff}.pro-roster>strong{grid-column:1/-1;font-size:12px;overflow-wrap:anywhere;color:var(--vs-pro-ink)}.pro-player-code{min-width:0;min-height:32px;padding:4px;font:700 13px ui-monospace,monospace;background:#edf3fa;color:var(--vs-pro-ink);border:1px solid var(--vs-pro-border);border-radius:5px}.pro-player-code:focus-visible,#proCodes:focus-visible{outline:2px solid #2457a1;outline-offset:2px}.pro-focus #mobileQuick{grid-template-columns:repeat(2,minmax(0,1fr))}@media(min-width:1050px){.pro-workspace .live-toolbar{position:sticky;top:0;z-index:20;background:#fff}.pro-workspace .court-column{top:86px}.pro-workspace .entry-column{gap:8px}}@media(max-width:650px){.pro-player-code{min-height:44px}.pro-mode-actions button{min-height:44px}.pro-roster{padding:4px}}
 #storageDisclaimer{color:#43586c}
 </style></head><body><main>
-<header class="top"><div class="row"><div><h1>VolleyScout <span class="brand-small">/ Питерский Скаут</span></h1><div class="tag">LIVE • протокол матча • статистика · сборка 2026-12-12-p4.0-r16</div><div id="connectionStatus" class="tag" role="status">Данные сохраняются на устройстве</div><div id="cloudSyncIndicator" class="tag" role="status" hidden></div></div><div class="score" id="score">0 : 0</div><div id="server">Подаёт: —</div><div id="scoreTeams" class="tag"></div></div></header><nav class="nav app-nav" aria-label="Разделы VolleyScout"><button type="button" class="screen-tab" id="tabSetup">Составы</button><button type="button" class="screen-tab" id="tabLive">LIVE-матч</button><button type="button" class="screen-tab" id="tabAnalysis">Аналитика</button><button type="button" class="screen-tab" id="tabLibrary">Библиотека</button></nav><div class="section-nav" id="screenLinks"></div><p id="message" role="status" aria-live="polite"></p><div id="writerNotice" role="status" class="panel" style="border-color:#d6a033">Проверка права записи…</div><div id="saveState" role="status" class="panel" style="padding:6px 12px">Хранилище открывается…</div><details class="panel" id="backupPanel"><summary>Резервная копия вне браузера</summary><div class="controls"><button id="backupConfirmed" class="secondary" disabled>Скачать подтверждённую копию JSON</button><button id="backupAll" class="secondary" disabled>Выгрузить аварийный пакет</button><button id="restoreAll" class="secondary" disabled>Восстановить аварийный пакет</button><input id="restoreFile" type="file" accept=".json,application/json" hidden></div><p id="backupNotice" class="muted" role="status">Копия вне браузера защищает от удаления данных сайта. Скачивайте её после каждой партии.</p></details><div id="recoveryPanel" class="panel" hidden><b>Конфликт сохранений: автоматическое объединение запрещено.</b><p>Закройте все старые вкладки, выгрузите обе версии и выберите нужную копию для восстановления.</p><div class="controls"><button id="exportRecovery" class="secondary">Выгрузить исходные версии</button><button id="exportLegacyMatch" class="secondary">JSON старого матча</button><button id="exportV4Match" class="secondary">JSON версии v4</button><button id="exportCurrentMatch" class="secondary">JSON текущего матча</button><button id="exportConfirmedMatch" class="secondary">JSON подтверждённого матча</button><button id="keepCurrentMatch" class="secondary">Сохранить обе версии и продолжить с текущей</button></div></div><div id="legacyWarning" role="status" class="panel" hidden></div><div id="demoNotice" class="panel" hidden><strong>Сейчас открыт демонстрационный состав.</strong> Для настоящего матча заполните обе заявки и создайте матч. Демо можно свободно пробовать — оно не связано с официальным протоколом. <button id="startRealMatch" class="secondary" type="button">Перейти к составам</button></div><details class="panel" id="coachHelp"><summary><strong>Как вести матч — короткая инструкция</strong></summary><ol class="helpSteps"><li><b>Составы:</b> введите обе команды (номер, имя, роль), нажмите «Подготовить расстановку» и «Создать матч».</li><li><b>LIVE:</b> выберите игрока на площадке → элемент → оценку → «Добавить касание». Эйс и ошибка подачи записываются одной кнопкой. Оценки: <b>++</b> идеально, <b>+</b> положительно, <b>/</b> нейтрально, <b>−</b> плохо, <b>=</b> ошибка.</li><li><b>Очко:</b> завершите розыгрыш кнопкой команды. Если ошиблись — отмените касание или откройте розыгрыш в журнале для исправления.</li><li><b>Отчёт:</b> смотрите статистику, передачи и карты; сохраняйте JSON-копию матча после игры. Видео и координаты — необязательные данные.</li></ol></details>
+<header class="top"><div class="row"><div><h1>VolleyScout <span class="brand-small">/ Питерский Скаут</span></h1><div class="tag">LIVE • протокол матча • статистика · сборка 2026-12-12-p4.0-r17</div><div id="connectionStatus" class="tag" role="status">Данные сохраняются на устройстве</div><div id="cloudSyncIndicator" class="tag" role="status" hidden></div></div><div class="score" id="score">0 : 0</div><div id="server">Подаёт: —</div><div id="scoreTeams" class="tag"></div></div></header><nav class="nav app-nav" aria-label="Разделы VolleyScout"><button type="button" class="screen-tab" id="tabSetup">Составы</button><button type="button" class="screen-tab" id="tabLive">LIVE-матч</button><button type="button" class="screen-tab" id="tabAnalysis">Аналитика</button><button type="button" class="screen-tab" id="tabLibrary">Библиотека</button></nav><div class="section-nav" id="screenLinks"></div><p id="message" role="status" aria-live="polite"></p><div id="writerNotice" role="status" class="panel" style="border-color:#d6a033">Проверка права записи…</div><div id="saveState" role="status" class="panel" style="padding:6px 12px">Хранилище открывается…</div><details class="panel" id="backupPanel"><summary>Резервная копия вне браузера</summary><div class="controls"><button id="backupConfirmed" class="secondary" disabled>Скачать подтверждённую копию JSON</button><button id="backupAll" class="secondary" disabled>Выгрузить аварийный пакет</button><button id="restoreAll" class="secondary" disabled>Восстановить аварийный пакет</button><input id="restoreFile" type="file" accept=".json,application/json" hidden></div><p id="backupNotice" class="muted" role="status">Копия вне браузера защищает от удаления данных сайта. Скачивайте её после каждой партии.</p></details><div id="recoveryPanel" class="panel" hidden><b>Конфликт сохранений: автоматическое объединение запрещено.</b><p>Закройте все старые вкладки, выгрузите обе версии и выберите нужную копию для восстановления.</p><div class="controls"><button id="exportRecovery" class="secondary">Выгрузить исходные версии</button><button id="exportLegacyMatch" class="secondary">JSON старого матча</button><button id="exportV4Match" class="secondary">JSON версии v4</button><button id="exportCurrentMatch" class="secondary">JSON текущего матча</button><button id="exportConfirmedMatch" class="secondary">JSON подтверждённого матча</button><button id="keepCurrentMatch" class="secondary">Сохранить обе версии и продолжить с текущей</button></div></div><div id="legacyWarning" role="status" class="panel" hidden></div><div id="demoNotice" class="panel" hidden><strong>Сейчас открыт демонстрационный состав.</strong> Для настоящего матча заполните обе заявки и создайте матч. Демо можно свободно пробовать — оно не связано с официальным протоколом. <button id="startRealMatch" class="secondary" type="button">Перейти к составам</button></div><details class="panel" id="coachHelp"><summary><strong>Как вести матч — короткая инструкция</strong></summary><ol class="helpSteps"><li><b>Составы:</b> введите обе команды (номер, имя, роль), нажмите «Подготовить расстановку» и «Создать матч».</li><li><b>LIVE:</b> выберите игрока на площадке → элемент → оценку → «Добавить касание». Эйс и ошибка подачи записываются одной кнопкой. Оценки: <b>++</b> идеально, <b>+</b> положительно, <b>/</b> нейтрально, <b>−</b> плохо, <b>=</b> ошибка.</li><li><b>Очко:</b> завершите розыгрыш кнопкой команды. Если ошиблись — отмените касание или откройте розыгрыш в журнале для исправления.</li><li><b>Отчёт:</b> смотрите статистику, передачи и карты; сохраняйте JSON-копию матча после игры. Видео и координаты — необязательные данные.</li></ol></details>
 <section class="panel" id="setup"><div class="row"><h2>Команды и заявка игроков</h2><button type="button" class="secondary" id="toggleSetup">Свернуть настройки</button></div><div id="setupContents"><div class="controls" id="teamLibraryControls"><button type="button" class="secondary" id="openTeamLibrary">База команд: создать / изменить</button></div><dialog id="teamDialog" aria-label="Редактор сохранённых команд"><h2>База команд</h2><p class="muted">Создайте команду заранее: она останется в этом браузере и будет доступна для следующих матчей. Для переноса на другое устройство используйте JSON-экспорт матча.</p><label>Сохранённая команда <select id="librarySelect"></select></label><div class="controls"><button type="button" class="secondary" id="libraryNew">Новая</button><button type="button" class="secondary" id="libraryDelete">Удалить выбранную</button></div><label>Название команды <input id="libraryName" placeholder="Название"></label><label>Состав игроков <textarea rows="9" id="libraryRoster" placeholder="1, Иван Иванов, связующий"></textarea></label><div class="controls"><label>Цвет формы <input type="color" id="libraryFieldColor" value="#ffffff"></label><label>Цвет либеро <input type="color" id="libraryLiberoColor" value="#ffc78b"></label></div><div class="controls"><button type="button" class="primary" id="librarySave">Сохранить команду</button><button type="button" class="secondary" id="libraryClose">Закрыть</button></div></dialog><dialog id="rosterDialog" aria-label="Редактор игроков"><h2 id="rosterDialogTitle">Игроки</h2><p class="muted">Введите номер, фамилию и роль. Пустые строки не сохраняются.</p><div class="roster-table-head"><span>№</span><span>Имя / фамилия</span><span>Амплуа</span><span></span></div><div id="rosterRows"></div><p id="rosterDialogStatus" class="muted" role="status"></p><div class="roster-dialog-actions"><button type="button" id="addRosterRow" class="secondary">＋ Игрок</button><button type="button" id="saveRosterRows" class="primary">Готово</button><button type="button" id="cancelRosterRows" class="secondary">Отмена</button></div></dialog><p class="muted">Одна строка — один игрок: номер, фамилия и имя, роль. Амплуа можно не задавать в заявке: выберите их в расстановке. Либеро отметьте в заявке. Можно вставить список из Excel, ввести текст или использовать редактор игроков. После ввода заявки распределите шесть полевых игроков по зонам 1–6. Либеро в стартовую шестёрку не включается. Настройка создаёт новый матч после подтверждения.</p><div class="courts"><div class="roster-card roster-a"><div class="team-load"><select aria-label="Команда А из базы" id="savedTeamA"></select><button type="button" class="secondary" id="loadTeamA">Загрузить</button></div><label>Команда А <input id="teamA" value="Рубеж" style="width:100%;padding:8px"></label><div class="controls"><label>Форма <input id="fieldColorA" type="color" value="#ffffff"></label><label>Либеро <input id="liberoColorA" type="color" value="#ffc78b"></label><button type="button" class="secondary" id="saveTeamA">Сохранить в базу</button></div><div class="roster-input-tools"><button type="button" class="secondary" id="editRosterA">Редактор игроков</button><span id="rosterCountA" class="muted" aria-live="polite"></span></div><textarea id="rosterA" rows="8" aria-label="Заявка команды A" style="width:100%;margin-top:8px"></textarea></div><div class="roster-card roster-b"><div class="team-load"><select aria-label="Команда Б из базы" id="savedTeamB"></select><button type="button" class="secondary" id="loadTeamB">Загрузить</button></div><label>Команда Б <input id="teamB" value="Соперник" style="width:100%;padding:8px"></label><div class="controls"><label>Форма <input id="fieldColorB" type="color" value="#ffffff"></label><label>Либеро <input id="liberoColorB" type="color" value="#ffc78b"></label><button type="button" class="secondary" id="saveTeamB">Сохранить в базу</button></div><div class="roster-input-tools"><button type="button" class="secondary" id="editRosterB">Редактор игроков</button><span id="rosterCountB" class="muted" aria-live="polite"></span></div><textarea id="rosterB" rows="8" aria-label="Заявка команды B" style="width:100%;margin-top:8px"></textarea></div></div><div class="controls"><label>Формат матча <select id="bestOf"><option value="5">До 3 побед (5 партий)</option><option value="3">До 2 побед (3 партии)</option></select></label><label>Первая подача <select id="firstServer"><option value="a">Команда А</option><option value="b">Команда Б</option></select></label></div><div class="controls"><label>Схема А <select id="systemA"><option value="free">Свободная</option><option value="5-1">5–1</option><option value="4-2">4–2</option></select></label><label>Схема Б <select id="systemB"><option value="free">Свободная</option><option value="5-1">5–1</option><option value="4-2">4–2</option></select></label></div><p class="muted">Схема определяет основного связующего по заданным амплуа. Свободный режим оставляет все роли гибкими.</p><div id="lineupEditor" class="courts" style="margin:12px 0"></div><div class="setup-actions"><button class="secondary" id="prepareLineup">1. Подготовить расстановку</button><button class="primary" id="createMatch">2. Создать матч</button></div></div></section><section class="panel" id="sets"><div class="row"><h2>Партии матча</h2><strong id="matchScore">0 : 0 по партиям</strong><span id="setNumber">Партия 1</span><button class="secondary" id="nextSet">Начать следующую партию</button></div><button id="finishIncompleteSetup" class="secondary" hidden>Завершить неполный матч по решению судьи</button><p class="muted" id="setsHistory">Пока партий нет</p><div id="nextSetEditor" hidden><h3>Расстановка следующей партии</h3><p class="muted">Выберите по одному игроку в каждую зону. Состав можно менять перед каждой партией.</p><div class="controls"><label>Схема А <select id="nextSystemA"><option value="free">Свободная</option><option value="5-1">5–1</option><option value="4-2">4–2</option></select></label><label>Схема Б <select id="nextSystemB"><option value="free">Свободная</option><option value="5-1">5–1</option><option value="4-2">4–2</option></select></label></div><div class="courts" id="nextSetLineups"></div><div class="controls"><label>Первая подача <select id="nextServer"><option value="a">Команда А</option><option value="b">Команда Б</option></select></label><button class="primary" id="confirmNextSet">Начать партию</button><button class="secondary" id="cancelNextSet">Отмена</button></div></div><p class="muted">В решающей партии потребуется выбрать первую подачу. Стороны автоматически меняются при достижении 8 очков в решающей партии.</p></section><div id="liveWorkspace" class="live-workspace"><div id="mobileQuick" aria-label="Быстрые действия матча"><button id="mobileAdd" type="button">Касание</button><button id="mobileUndo" type="button">Отмена</button><button id="mobileWinA" type="button">Очко А</button><button id="mobileWinB" type="button">Очко Б</button></div><div class="live-toolbar"><div class="live-toolbar-score"><strong id="workspaceScore">0 : 0</strong><span id="workspaceServer" class="muted"></span></div><div class="live-toolbar-actions"><button type="button" id="compactMode" class="secondary" aria-pressed="false">Компактный экран</button><button type="button" id="fastMode" class="secondary" aria-pressed="false">Быстрый режим: выкл.</button><button type="button" id="compactToolsOpen" class="secondary" aria-haspopup="dialog">Разделы матча</button><button type="button" id="jumpSubs" class="secondary">Замены</button><button type="button" id="jumpJournal" class="secondary">События</button><button type="button" id="jumpSets" class="secondary">Партии</button><button type="button" id="quickUndoEvent" class="secondary" title="Отменить действие (Ctrl/⌘+Z)" disabled>↶ Отмена</button><button type="button" id="quickRedoEvent" class="secondary" title="Повторить действие (Ctrl/⌘+Shift+Z)" disabled>↷ Повтор</button><button type="button" id="proMode" class="secondary" aria-pressed="false">PRO: коды</button></div></div><dialog id="compactTools" aria-label="Разделы матча"><h2>Разделы матча</h2><div class="controls"><button id="compactSubs" type="button" class="secondary">Замены и либеро</button><button id="compactJournal" type="button" class="secondary">События и карточки</button><button id="compactSets" type="button" class="secondary">Партии</button><button id="compactVideo" type="button" class="secondary">Видео</button><button id="compactToolsClose" type="button" class="secondary">Закрыть</button></div></dialog><div class="court-column"><section class="panel" id="courtSection"><div class="row"><h2>Площадка и игроки</h2><span class="muted">Выберите игрока → нажмите 1–6 для быстрой записи касания</span></div><div class="court-legend" aria-label="Обозначения игроков"><span><i class="legend-setter"></i> С — связующий</span><span><i class="legend-libero"></i> Л — либеро</span><span>К — капитан</span></div><button id="finishIncompleteLive" class="secondary" hidden>Завершить неполный матч по решению судьи</button><div id="courtSwitchNotice" class="selected-info" role="status" hidden></div><div class="courts" id="courts"></div><a class="mobile-jump" href="#touchSection">↓ К записи касания</a></section>
 </div><div class="entry-column"><section class="panel" id="proPanel" hidden aria-label="Профессиональный ввод"><div class="row"><strong>PRO · Кодовый ввод</strong><span id="proContext" class="muted"></span></div><div class="pro-mode-actions"><button type="button" class="secondary" id="proFocus" aria-pressed="false">Свернуть сенсорный ввод</button><button type="button" class="secondary" id="proFocusCode">К кодам (F2)</button><button type="button" class="secondary" id="proShortcutsOpen" aria-haspopup="dialog">Горячие клавиши</button>
 <dialog id="proShortcutsDialog" aria-labelledby="proShortcutsTitle">
@@ -137,7 +137,7 @@ main{display:block;max-width:1440px;padding:14px}
 <p id="seasonStatus" role="status" aria-live="polite"></p>
 <div class="event-table-scroll" tabindex="0" role="region" aria-label="Статистика сезона"><table><thead><tr><th>Команда / игрок</th><th>Показатель</th><th>Касания / результат</th><th>Оценено / полнота</th><th>Очки</th><th>Ошибки</th><th>Эффективность</th></tr></thead><tbody id="seasonRows"></tbody></table></div><details id="seasonCompareDetails"><summary>Сравнение сезонных срезов</summary><p class="muted">Сохраните две подборки для сравнения команд. Для сравнения игроков можно взять один и тот же сезон с обеих сторон. Незаписанные исходы не считаются нулями.</p><div class="event-filters"><label>Срез A <select id="seasonCompareA"></select></label><label>Срез Б <select id="seasonCompareB"></select></label><label>Объект <select id="seasonCompareMode"><option value="team">Команды</option><option value="player">Игроки</option></select></label><label id="seasonComparePersonALabel" hidden>Игрок A <select id="seasonComparePersonA"></select></label><label id="seasonComparePersonBLabel" hidden>Игрок Б <select id="seasonComparePersonB"></select></label></div><div class="controls"><button id="seasonCompareRun" type="button" class="secondary">Пересчитать</button><button id="seasonCompareCsv" type="button" class="secondary" disabled>CSV сравнения сезонов</button></div><p id="seasonCompareStatus" class="muted" role="status"></p><div class="event-table-scroll" tabindex="0" role="region" aria-label="Сравнение сезонов"><table><thead><tr><th>Показатель</th><th id="seasonCompareHeadA">Срез A</th><th id="seasonCompareHeadB">Срез Б</th></tr></thead><tbody id="seasonCompareRows"></tbody></table></div></details>
 </details></section><section class="panel" id="statsSection"><h2>Статистика по журналу</h2><div class="controls"><label><input type="checkbox" id="allSetsStats"> Все партии матча</label></div><h3>Сравнение команд</h3><div id="teamCharts" class="team-charts"></div><h3>Командная статистика</h3><div id="teamStats"></div><h3>Распределение передач связующих</h3><div id="setterStats"></div><h3>Статистика игроков</h3><div id="stats" class="history"></div><p class="muted">Позитивность = (++ и +) / оценённые касания; Side-Out = очки на приёме / розыгрыши на приёме; Break Point = очки на своей подаче / розыгрыши на своей подаче. Эффективность атаки/подачи рассчитывается только при заполненных результатах всех попыток.</p></section><section class="panel" id="mapSection"><h2>Карта направлений и ударов</h2><div class="controls"><label>Команда <select id="mapSide"><option value="a">Команда А</option><option value="b">Команда Б</option></select></label><label>Элемент <select id="mapSkill"><option value="Атака">Атака</option><option value="Подача">Подача</option><option value="Приём">Приём</option><option value="Передача">Передача</option><option value="Блок">Блок</option><option value="Защита">Защита</option></select></label><label>Игрок <select id="mapPlayer"><option value="">Все игроки</option></select></label><label>Точки <select id="mapPlot"><option value="target">Куда</option><option value="origin">Откуда</option><option value="routes">Траектории</option><option value="heat">Тепловая карта попаданий</option></select></label><label><input type="checkbox" id="mapAllSets"> Все партии</label></div><svg id="mapDisplay" class="volleyMap" viewBox="0 0 300 450" role="img" aria-label="Точные записанные точки на площадке"><rect width="300" height="450" fill="#d7f1ec" stroke="#165c6a" stroke-width="5"/><path d="M0 225H300 M100 0V450 M200 0V450" stroke="#5b9ca0" stroke-width="2"/><g fill="#2d6670" font-size="20" text-anchor="middle"><text x="50" y="118">4</text><text x="150" y="118">3</text><text x="250" y="118">2</text><text x="50" y="355">5</text><text x="150" y="355">6</text><text x="250" y="355">1</text></g><g id="mapPoints"></g></svg><p id="mapInfo" class="muted">Точки появятся после записи координат.</p><p class="muted">На карте точек: зелёный — очко, красный — ошибка, синий — в игре или исход не указан. На тепловой карте число означает количество попаданий в ячейку, насыщенность — относительную частоту. Используются только введённые точные координаты.</p></section><section class="panel" id="historySection"><div class="row"><h2>История розыгрышей</h2><div class="controls"><button class="secondary" id="export">Экспорт JSON</button><button class="secondary" id="exportCsv">Отчёт CSV</button><button class="secondary" id="exportTeamCsv">Команды CSV</button><button class="secondary" id="exportSetterCsv">Передачи CSV</button><button class="secondary" id="exportTacticsCsv">Расстановки / блок CSV</button><button class="secondary" id="exportJournal">Журнал CSV</button><button class="secondary" id="import">Импорт JSON</button><input type="file" id="file" accept=".json,application/json" hidden><button class="secondary" id="reset">Сбросить матч</button></div></div><label>Партия в журнале <select id="historySet"><option value="">Текущая партия</option></select></label><div class="history" id="history"></div><dialog id="editRallyDialog" aria-label="Исправление розыгрыша"><h2>Исправление розыгрыша</h2><p class="muted" id="editRallySummary"></p><label>Кому очко <select id="editRallyWinner"><option value="a">Команда А</option><option value="b">Команда Б</option></select></label><label>Какое касание <select id="editContactIndex"></select></label><div id="editContactFields"><label>Команда игрока <select id="editContactSide"><option value="a">Команда А</option><option value="b">Команда Б</option></select></label><label>Игрок <select id="editContactPlayer"></select></label><label>Действие <select id="editContactSkill"></select></label><label>Оценка <select id="editContactQuality"></select></label><label>Направление <select id="editContactZone"></select></label><div id="editBlockOptions" hidden><label>Блокирующий 2 <select id="editBlockPartner2"></select></label><label>Блокирующий 3 <select id="editBlockPartner3"></select></label></div><label id="editAttackRow" hidden>Вид атаки <select id="editAttackType"><option value="">Не указан</option><option value="power">Силовая</option><option value="tip">Скидка</option><option value="roll">Накат</option><option value="other">Другое</option></select></label><label>Исход <select id="editContactResult"><option value="">Не размечен</option><option value="point">Очко</option><option value="error">Ошибка</option><option value="inplay">В игре</option></select></label></div><details id="batchOutcomePanel"><summary>Исправить несколько исходов одновременно</summary><p class="muted">Выберите исходы всех касаний. Допускается только один завершающий исход на последнем касании. Оценки, направления и видеометки останутся прежними.</p><div id="batchOutcomeRows"></div><p id="batchOutcomePreview" role="status"></p><button id="saveBatchOutcomes" type="button" class="primary">Сохранить все исходы</button></details><div class="controls"><button id="saveRallyEdit" class="primary" type="button">Сохранить исправление</button><button id="editDeleteContact" class="secondary" type="button">Удалить это касание</button><button id="editContactVideo" class="secondary" type="button">К видеомоменту</button><button id="closeRallyEdit" class="secondary" type="button">Закрыть</button></div><p class="muted">При изменении результата пересчитываются счёт, ротации и статистика следующих розыгрышей. Если изменение делает историю невозможной, данные останутся прежними.</p></dialog><p class="muted">Нажмите розыгрыш, чтобы изменить победителя или отдельное касание. История и счёт пересчитаются. Данные автоматически сохраняются в этом браузере.</p></section>
-<section id="dvwSection" class="panel"><details id="dvwDetails"><summary>Файл Data Volley (.dvw) · предпросмотр</summary><p class="muted">Файл обрабатывается локально. Показаны исходные строки; счёт не вычисляется, матч и архив не меняются. Импорт игрового журнала и обратная выгрузка в Data Volley 4 не подтверждены.</p><div class="controls"><label>Файл DVW <input id="dvwFile" type="file" accept=".dvw,text/plain"></label><label>Кодировка <select id="dvwEncoding"><option value="utf-8">UTF-8</option><option value="windows-1251">Windows-1251</option><option value="windows-1252">Windows-1252</option></select></label><button id="dvwClear" type="button" class="secondary">Очистить</button></div><p id="dvwStatus" role="status" class="muted">Выберите локальный файл.</p><div id="dvwResult"></div></details></section><section class="panel" id="archiveSection"><h2>Мои матчи — локальный архив</h2><p class="muted">Перед созданием нового матча, сбросом или импортом текущий матч автоматически сохраняется в архив этого браузера. Для переноса между устройствами всё равно нужен JSON.</p><div class="controls"><select id="archiveSelect"><option value="">Нет сохранённых матчей</option></select><button type="button" id="archiveSave" class="secondary">Сохранить текущий матч</button><button type="button" id="archiveLoad" class="primary">Открыть выбранный</button><button type="button" id="archiveDelete" class="secondary">Удалить из архива</button></div><p class="muted" id="archiveInfo">Архив хранится на этом устройстве.</p><details class="panel" id="cloudPanel"><summary>Облачные копии матчей</summary><p class="muted">Облачное сохранение работает только на отдельном сервере Scout. Передаётся подтверждённая версия матча и текущие касания. Локальная игра работает независимо от сети. Автоотправку можно включить для связанной копии; новые серверные версии никогда не загружаются поверх локальной игры автоматически. История отмен и настройки библиотеки остаются на устройстве.</p><button id="cloudConnect" type="button" class="secondary">Проверить подключение к серверу</button><form id="cloudLoginForm" hidden><label>Логин <input id="cloudLogin" autocomplete="username" maxlength="48" required></label><label>Пароль <input type="password" id="cloudPassword" autocomplete="current-password" maxlength="128" required></label><button type="submit" class="primary" id="cloudSignIn">Войти</button></form><div id="cloudWorkspace" hidden><p id="cloudAccount"></p><label>Матчи в облаке <select id="cloudMatches"></select></label><div class="controls"><button type="button" id="cloudRefresh" class="secondary">Обновить список</button><button type="button" id="cloudNew" class="secondary">Сохранить новой копией</button><button type="button" id="cloudUpdate" class="primary" disabled>Обновить связанную копию</button><button type="button" id="cloudAuto" class="secondary" aria-pressed="false" disabled>Автоотправка: выкл.</button><button type="button" id="cloudLoad" class="secondary">Открыть выбранный матч</button><button type="button" id="cloudLogout" class="secondary">Выйти</button></div><p id="cloudLinkStatus" class="muted"></p></div><p id="cloudStatus" role="status" aria-live="polite" class="muted">Сервер не подключён.</p></details><div class="controls"><button id="exportConflictHistory" class="secondary">Выгрузить сохранённые конфликты версий</button></div></section><details class="panel" id="acceptanceSection"><summary><strong>Проверка для Андрея — один полный матч</strong></summary><p class="muted">Проверяйте на отдельном тестовом матче. Данные хранятся на этом устройстве. Перед проверкой сохраните JSON текущего матча в разделе «История розыгрышей».</p><ol class="helpSteps"><li>Создайте две команды с минимум шестью полевыми игроками; укажите связующего и либеро. Проверьте сохранение и повторное открытие заявки.</li><li>Подготовьте расстановку: шесть разных игроков в зонах каждой команды. Обновите страницу и проверьте восстановление выбора.</li><li>Создайте матч. Убедитесь, что имена, номера, цвета и позиции появились на площадке.</li><li>Запишите подачу, приём, передачу и атаку с оценками. Завершите несколько розыгрышей за разные команды и проверьте счёт и переходы.</li><li>Отмените одно касание и исправьте один розыгрыш в журнале. Проверьте изменения счёта и статистики.</li><li>Проверьте замену, либеро и начало следующей партии после завершения текущей.</li><li>Сохраните JSON, обновите страницу, проверьте восстановление матча, экспорт отчётов и архив.</li></ol><label for="testerFeedback"><strong>Что не сработало?</strong></label><textarea id="testerFeedback" rows="4" placeholder="Шаг проверки, что нажал, что ожидал, что произошло. Укажите устройство и браузер."></textarea><div class="controls"><button type="button" class="secondary" id="copyTesterFeedback">Скопировать отчёт об ошибке</button></div><p class="muted" id="testerFeedbackStatus" role="status"></p></details><p class="muted" id="storageDisclaimer">Данные хранятся в браузере устройства. Для резервной копии регулярно сохраняйте JSON. Статистика зависит от точности введённых касаний; приложение не заменяет официальный протокол соревнований.</p></main>
+<section id="dvwSection" class="panel"><details id="dvwDetails"><summary>Файл Data Volley (.dvw) · импорт для анализа</summary><p class="muted">Файл обрабатывается локально. Подтверждённый по журналу счёт и действия можно проверить и выгрузить в CSV. Текущий матч и архив не меняются. Для поддерживаемого профиля VolleyScout можно подготовить отдельный JSON матча. Полная совместимость с Data Volley 4 не подтверждена.</p><div class="controls"><label>Файл DVW <input id="dvwFile" type="file" accept=".dvw,text/plain"></label><label>Кодировка <select id="dvwEncoding"><option value="utf-8">UTF-8</option><option value="windows-1250">Windows-1250</option><option value="windows-1251">Windows-1251</option><option value="windows-1252">Windows-1252</option></select></label><button id="dvwClear" type="button" class="secondary">Очистить</button><button id="dvwOriginal" type="button" class="secondary" disabled>Скачать исходный DVW</button></div><p id="dvwStatus" role="status" class="muted">Выберите локальный файл.</p><div id="dvwTools" hidden><div class="controls"><label>Партия <select id="dvwSet"></select></label><label>Действие <select id="dvwSkill"><option value="">Все действия</option><option value="S">Подача</option><option value="R">Приём</option><option value="E">Передача</option><option value="A">Атака</option><option value="B">Блок</option><option value="D">Защита</option><option value="F">Свободный мяч</option></select></label><button id="dvwContactsCsv" type="button" class="secondary" disabled>CSV касаний</button><button id="dvwPointsCsv" type="button" class="secondary" disabled>CSV очков</button></div><div id="dvwLedger"></div><button id="dvwNative" type="button" class="secondary" disabled>Скачать отдельный JSON матча</button><p id="dvwNativeStatus" role="status" class="muted"></p></div><div id="dvwResult"></div><hr><h3>Выгрузка текущего матча</h3><p class="muted">Экспериментальный DVW для завершённых матчей стандартного формата. Если в журнале есть данные, которые нельзя перенести без потерь, выгрузка будет остановлена.</p><button id="dvwWrite" type="button" class="secondary">Экспорт матча в DVW</button><p id="dvwWriteStatus" role="status" class="muted"></p></details></section><section class="panel" id="archiveSection"><h2>Мои матчи — локальный архив</h2><p class="muted">Перед созданием нового матча, сбросом или импортом текущий матч автоматически сохраняется в архив этого браузера. Для переноса между устройствами всё равно нужен JSON.</p><div class="controls"><select id="archiveSelect"><option value="">Нет сохранённых матчей</option></select><button type="button" id="archiveSave" class="secondary">Сохранить текущий матч</button><button type="button" id="archiveLoad" class="primary">Открыть выбранный</button><button type="button" id="archiveDelete" class="secondary">Удалить из архива</button></div><p class="muted" id="archiveInfo">Архив хранится на этом устройстве.</p><details class="panel" id="cloudPanel"><summary>Облачные копии матчей</summary><p class="muted">Облачное сохранение работает только на отдельном сервере Scout. Передаётся подтверждённая версия матча и текущие касания. Локальная игра работает независимо от сети. Автоотправку можно включить для связанной копии; новые серверные версии никогда не загружаются поверх локальной игры автоматически. История отмен и настройки библиотеки остаются на устройстве.</p><button id="cloudConnect" type="button" class="secondary">Проверить подключение к серверу</button><form id="cloudLoginForm" hidden><label>Логин <input id="cloudLogin" autocomplete="username" maxlength="48" required></label><label>Пароль <input type="password" id="cloudPassword" autocomplete="current-password" maxlength="128" required></label><button type="submit" class="primary" id="cloudSignIn">Войти</button></form><div id="cloudWorkspace" hidden><p id="cloudAccount"></p><label>Матчи в облаке <select id="cloudMatches"></select></label><div class="controls"><button type="button" id="cloudRefresh" class="secondary">Обновить список</button><button type="button" id="cloudNew" class="secondary">Сохранить новой копией</button><button type="button" id="cloudUpdate" class="primary" disabled>Обновить связанную копию</button><button type="button" id="cloudAuto" class="secondary" aria-pressed="false" disabled>Автоотправка: выкл.</button><button type="button" id="cloudLoad" class="secondary">Открыть выбранный матч</button><button type="button" id="cloudLogout" class="secondary">Выйти</button></div><p id="cloudLinkStatus" class="muted"></p></div><p id="cloudStatus" role="status" aria-live="polite" class="muted">Сервер не подключён.</p></details><div class="controls"><button id="exportConflictHistory" class="secondary">Выгрузить сохранённые конфликты версий</button></div></section><details class="panel" id="acceptanceSection"><summary><strong>Проверка для Андрея — один полный матч</strong></summary><p class="muted">Проверяйте на отдельном тестовом матче. Данные хранятся на этом устройстве. Перед проверкой сохраните JSON текущего матча в разделе «История розыгрышей».</p><ol class="helpSteps"><li>Создайте две команды с минимум шестью полевыми игроками; укажите связующего и либеро. Проверьте сохранение и повторное открытие заявки.</li><li>Подготовьте расстановку: шесть разных игроков в зонах каждой команды. Обновите страницу и проверьте восстановление выбора.</li><li>Создайте матч. Убедитесь, что имена, номера, цвета и позиции появились на площадке.</li><li>Запишите подачу, приём, передачу и атаку с оценками. Завершите несколько розыгрышей за разные команды и проверьте счёт и переходы.</li><li>Отмените одно касание и исправьте один розыгрыш в журнале. Проверьте изменения счёта и статистики.</li><li>Проверьте замену, либеро и начало следующей партии после завершения текущей.</li><li>Сохраните JSON, обновите страницу, проверьте восстановление матча, экспорт отчётов и архив.</li></ol><label for="testerFeedback"><strong>Что не сработало?</strong></label><textarea id="testerFeedback" rows="4" placeholder="Шаг проверки, что нажал, что ожидал, что произошло. Укажите устройство и браузер."></textarea><div class="controls"><button type="button" class="secondary" id="copyTesterFeedback">Скопировать отчёт об ошибке</button></div><p class="muted" id="testerFeedbackStatus" role="status"></p></details><p class="muted" id="storageDisclaimer">Данные хранятся в браузере устройства. Для резервной копии регулярно сохраняйте JSON. Статистика зависит от точности введённых касаний; приложение не заменяет официальный протокол соревнований.</p></main>
 <script data-module="durable">
 /* Durable active-match snapshots. Old clients cannot write this database. */
 (function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.ScoutDurable=api})(typeof globalThis!=='undefined'?globalThis:this,function(){
@@ -431,9 +431,9 @@ return {rows,filter,csv};
  'use strict';
  const LIMITS=Object.freeze({maxBytes:4*1024*1024,maxRows:20000,maxLineChars:8192,maxSections:128,previewRows:200});
  const magic='3DATAVOLLEYSCOUT',known=new Set([magic,'3MATCH','3TEAMS','3SCOUT']);
- const encodings=new Set(['utf-8','windows-1251','windows-1252']);
+ const encodings=new Set(['utf-8','windows-1250','windows-1251','windows-1252']);
  function fail(code,line=null){throw Object.assign(new Error(code),{code,line})}
- function preview(input,{encoding='utf-8'}={}){
+ function scan(input,{encoding='utf-8',allowTrailingNul=false,keepRecords=true}={}){
   const bytes=input instanceof Uint8Array?input:input instanceof ArrayBuffer?new Uint8Array(input):null;
   if(!bytes)fail('INVALID_INPUT');
   if(bytes.length>LIMITS.maxBytes)fail('FILE_TOO_LARGE');
@@ -446,11 +446,12 @@ return {rows,filter,csv};
   let text;
   try{text=new TextDecoder(encoding,{fatal:true,ignoreBOM:true}).decode(hasUtf8Bom?bytes.subarray(3):bytes)}
   catch{fail('INVALID_ENCODING')}
+  if(allowTrailingNul)text=text.replace(/\r?\n\x00{1,32}(?:\r?\n)?$/,'\n');
   const lines=text.split(/\r?\n/);
   if(lines.at(-1)==='')lines.pop();
   if(lines.length>LIMITS.maxRows)fail('TOO_MANY_LINES');
   if(lines[0]!=='['+magic+']')fail('INVALID_HEADER',1);
-  const sections=[],seen=new Set(),diagnostics=[],metadata={match:[],teams:[]},events=[];
+  const sections=[],seen=new Set(),records=new Map(),diagnostics=[],metadata={match:[],teams:[]},events=[];
   const outputs={'3MATCH':metadata.match,'3TEAMS':metadata.teams,'3SCOUT':events};
   let active;
   for(let i=0;i<lines.length;i++){
@@ -463,10 +464,11 @@ return {rows,filter,csv};
     if(!section)fail('INVALID_SECTION',line);
     if(seen.has(section))fail('DUPLICATE_SECTION',line);
     if(sections.length>=LIMITS.maxSections)fail('TOO_MANY_SECTIONS',line);
-    seen.add(section);active={name:section,line,rowCount:0};sections.push(active);
+    seen.add(section);active={name:section,line,rowCount:0};sections.push(active);if(keepRecords)records.set(section,[]);
     if(!known.has(section))diagnostics.push({code:'UNSUPPORTED_SECTION',line,section});
    }else if(row.trim()!==''){
     active.rowCount++;
+    if(keepRecords)records.get(active.name).push({line,text:row});
     const output=outputs[active.name];
     if(output&&output.length<LIMITS.previewRows)output.push({line,text:row});
    }
@@ -477,9 +479,290 @@ return {rows,filter,csv};
     diagnostics.push({code:'PREVIEW_TRUNCATED',line:section.line,section:section.name});
   }
   if(!seen.has('3SCOUT'))diagnostics.push({code:'NO_SCOUT_SECTION',line:null});
-  return {format:'dvw-preview-v1',encoding,hasUtf8Bom,sections,metadata,events,eventCount:sections.find(s=>s.name==='3SCOUT')?.rowCount??0,diagnostics};
+  return {format:'dvw-preview-v1',encoding,hasUtf8Bom,sections,metadata,events,eventCount:sections.find(s=>s.name==='3SCOUT')?.rowCount??0,diagnostics,...(keepRecords?{records}:{})};
  }
- return Object.freeze({preview,LIMITS});
+ const preview=(input,options={})=>scan(input,{...options,allowTrailingNul:false,keepRecords:false});
+ return Object.freeze({preview,scan,LIMITS});
+});
+
+</script>
+<script data-module="dvw-analysis">
+/* Conservative DVW ledger import. Raw codes and non-score rows are not reinterpreted
+ * as VolleyScout actions. All scores must match explicit point and set markers.
+ * Format observations: OpenVolley dv_read/dv_write and their published examples.
+ */
+(function(root,factory){
+ 'use strict';
+ if(typeof module==='object'&&module.exports)module.exports=factory(require('./dvw-preview.js'),require('./match.js'),require('./engine.js'));
+ else root.ScoutDvwAnalysis=factory(root.ScoutDvwPreview,root.ScoutMatch,root.ScoutEngine);
+})(globalThis,function(D,M,E){
+ 'use strict';
+ const skills=Object.freeze({S:'Подача',R:'Приём',E:'Передача',A:'Атака',B:'Блок',D:'Защита',F:'Свободный мяч'});
+ const scoreCode=/^([*a])p(\d{2}):(\d{2})$/;
+ const endCode=/^\*\*([1-5])set$/i;
+ const playerCode=/^([*a])(\d{2})([SREABDF])([A-Z~])([#=+!/-])/;
+ const pseudoCode=/^[*a]\$\$/;
+ const same=(a,b)=>a[0]===b[0]&&a[1]===b[1];
+ const equal=(a,b)=>a.length===b.length&&a.every((x,i)=>same(x,b[i]));
+ function fail(code,row){throw Object.assign(Error(code),{code,line:row?.line??null})}
+ function build(input,{encoding='utf-8'}={}){
+  const {sections,records,metadata}=D.scan(input,{encoding,allowTrailingNul:true});
+  if(!records.has('3SCOUT'))fail('MISSING_SCOUT');
+  const match=records.get('3MATCH')[0]?.text.split(';')??[];
+  if(match[9]==='0'||match[9]==='2')fail('DVW_NOT_INDOOR',records.get('3MATCH')[0]);
+  const teams=metadata.teams.slice(0,2).map(x=>x.text.split(';')[1]?.trim()||'');
+  if(teams.length!==2||teams.some(x=>!x))fail('DVW_TEAMS');
+  const scoreRows=records.get('3SCOUT'),closed=scoreRows.reduce((n,r)=>n+Number(endCode.test(r.text.split(';',1)[0])),0);
+  const scores=[],contacts=[],points=[],ignored={},diagnostics=[];
+  const wins=[0,0];
+  const targetFor=set=>set===5||set===3&&closed===3&&wins[0]===1&&wins[1]===1?15:25;
+  const pointWins=(x,target)=>Math.max(...x)>=target&&Math.abs(x[0]-x[1])>=2;
+  let score=[0,0],previousPointLine=0,setIndex=1,setRows=0,pending=[],nextStart=0;
+  for(const row of scoreRows){
+   const cols=row.text.split(';'),code=cols[0],scored=scoreCode.exec(code),ended=endCode.exec(code),player=playerCode.exec(code);
+   if(scored){
+    const side=scored[1]==='*'?'a':'b',after=[Number(scored[2]),Number(scored[3])],expected=score.slice();expected[side==='a'?0:1]++;
+    if(setIndex>5||pointWins(score,targetFor(setIndex))||!same(after,expected))fail('DVW_SCORE_SEQUENCE',row);
+    const rally=points.length-nextStart+1;
+    const point={set:setIndex,rally,side,before:score,after,line:row.line,contacts:pending};
+    for(const c of pending)c.rally=rally;
+    pending=[];points.push(point);score=after;previousPointLine=row.line;setRows++;
+   }else if(ended){
+    if(Number(ended[1])!==setIndex||!setRows||pending.length)fail('DVW_SET_SEQUENCE',row);
+    const target=targetFor(setIndex);
+    if(!pointWins(score,target))fail('DVW_SET_SCORE',row);
+    const winner=score[0]>score[1]?0:1;wins[winner]++;
+    if(wins[winner]>=3&&setIndex<closed)fail('DVW_MATCH_SCORE',row);
+    scores.push({set:setIndex,score,rallies:setRows,line:row.line});
+    setIndex++;score=[0,0];nextStart=points.length;setRows=0;previousPointLine=row.line;
+   }else if(player){
+    if(setIndex>5)fail('DVW_SET_SEQUENCE',row);
+    const video=cols[12]??'',videoSeconds=/^\d{1,5}(?:\.\d{1,3})?$/.test(video)?Number(video):null;
+    const c={set:setIndex,rally:null,side:player[1]==='*'?'a':'b',jersey:Number(player[2]),skill:player[3],type:player[4],evaluation:player[5],videoSeconds,line:row.line,code};
+    if(c.jersey===0)fail('DVW_PLAYER',row);
+    pending.push(c);contacts.push(c);
+   }else{
+    if(/^[*a]p/.test(code)||/^\*\*\d+set$/i.test(code))fail('DVW_BAD_MARKER',row);
+    const key=pseudoCode.test(code)?'pseudoPlayer':/^[*a](?:P\d{2}|z[1-6])(?:>|$)/.test(code)?'lineup':/^[*a]c\d{2}:\d{2}/.test(code)?'substitution':/^[*a]T/.test(code)?'timeout':'unclassified';
+    ignored[key]=(ignored[key]||0)+1;
+   }
+  }
+  if(!scores.length||setRows||pending.length)fail('DVW_INCOMPLETE',{line:previousPointLine||null});
+  const declared=[];
+  for(const row of (records.get('3SET')||[])){
+   const value=(row.text.split(';')[4]||'').trim();
+   if(!value)continue;
+   const pair=/^(\d{1,2})-(\d{1,2})$/.exec(value)||/^(\d{1,2}):(\d{1,2})$/.exec(value);
+   if(!pair)fail('DVW_DECLARED_SCORE',row);
+   declared.push([Number(pair[1]),Number(pair[2])]);
+  }
+  if(declared.length&&!equal(declared,scores.map(x=>x.score)))fail('DVW_DECLARED_MISMATCH');
+  if(!declared.length)diagnostics.push('DVW_NO_DECLARED_SCORE');
+  const won=wins;
+  if((scores.length>3?Math.max(...won)!==3:![2,3].includes(Math.max(...won)))||won[0]===won[1]||((won[0]>won[1])!==(scores.at(-1).score[0]>scores.at(-1).score[1])))fail('DVW_MATCH_SCORE');
+  const scoutProfile=records.get('3DATAVOLLEYSCOUT').some(x=>x.text==='GENERATOR-PRG: VolleyScout');
+  return {format:'dvw-analysis-v1',encoding,teams,scores,points,contacts,won,ignored,diagnostics,scoutProfile,sectionCount:sections.length};
+ }
+ // Converting an interchange file to a native match is a separate, optional
+ // action. Restrict it to this app's explicit export profile and validate all
+ // journal and on-court assertions before producing a standalone JSON.
+ function toMatch(input,{encoding='utf-8'}={}){
+  const summary=build(input,{encoding});
+  if(!summary.scoutProfile||Object.keys(summary.ignored).some(k=>k!=='lineup'))fail('DVW_NATIVE_UNSUPPORTED');
+  const {records}=D.scan(input,{encoding,allowTrailingNul:true});
+  const nativeSkills={S:'serve',R:'receive',E:'set',A:'attack',B:'block',D:'dig'};
+  const positions={'':'player','1':'libero','2':'outside','3':'opposite','4':'middle','5':'setter'};
+  const qualities={'#':'++','+':'+','-':'-','=':'='};
+  const sides=['a','b'],rosters={},lineups=[];
+  if(summary.points.length>1000||summary.contacts.length>20000)fail('DVW_NATIVE_UNSUPPORTED');
+  for(const [side,tag] of [['a','H'],['b','V']]){
+   const people=records.get('3PLAYERS-'+tag)||[],ids=new Set();
+   if(people.length<6||people.length>20)fail('DVW_NATIVE_UNSUPPORTED');
+   rosters[side]=people.map(row=>{
+    const v=row.text.split(';'),n=Number(v[1]),role=Object.hasOwn(positions,v[13]||'')?positions[v[13]||'']:null,name=v[9]?.trim();
+    if(!/^\d{1,2}$/.test(v[1])||!n||ids.has(n)||!name||name.length>120||!role||v[10]||v[11]||v[12])fail('DVW_NATIVE_UNSUPPORTED',row);
+    ids.add(n);const id=side.toUpperCase()+'-'+n;
+    for(let i=0;i<summary.scores.length;i++){
+     if(!lineups[i])lineups[i]={a:{},b:{}};
+     const z=v[3+i];if(z){if(!/^[1-6]$/.test(z)||lineups[i][side][z])fail('DVW_NATIVE_UNSUPPORTED',row);lineups[i][side][z]=id}
+    }
+    return {id,number:n,name,role:role==='libero'?'libero':'field',position:role==='libero'?'player':role};
+   });
+  }
+  const lookup=new Map(records.get('3SCOUT').map(r=>[r.line,r.text.split(';')]));
+  let match=M.newMatch({rosters,bestOf:Math.max(...summary.won)===3?5:3});
+  for(const entry of summary.scores){
+   const points=summary.points.filter(p=>p.set===entry.set),opening=points[0]?.contacts[0],court=lineups[entry.set-1];
+   if(!opening||opening.skill!=='S'||!sides.every(k=>Object.keys(court[k]).length===6))fail('DVW_NATIVE_UNSUPPORTED',opening);
+   try{match=M.startSet(match,{lineups:court,firstServer:opening.side})}catch{fail('DVW_NATIVE_UNSUPPORTED',opening)}
+   for(const p of points){
+    const contacts=p.contacts.map((c,i)=>{
+     const skill=nativeSkills[c.skill],quality=qualities[c.evaluation];
+     if(!skill||!quality||c.type!=='~'||c.videoSeconds!==null||c.code.length!==6)fail('DVW_NATIVE_UNSUPPORTED',c);
+     const terminal=['serve','attack','block'].includes(skill),result=terminal&&c.evaluation==='#'?'point':terminal&&c.evaluation==='='?'error':undefined;
+     if(result&&(i!==p.contacts.length-1||(result==='point'?c.side!==p.side:c.side===p.side)))fail('DVW_NATIVE_UNSUPPORTED',c);
+     return {side:c.side,playerId:c.side.toUpperCase()+'-'+c.jersey,skill,quality,...(result?{result}:{})};
+    });
+    try{
+     const set=match.sets.at(-1),state=E.derive(set);
+     if(!same([state.score.a,state.score.b],p.before))throw Error();
+     const onCourt=Object.fromEntries(sides.map(side=>[side,E.onCourt(state,side)]));
+     for(const line of [...p.contacts.map(c=>c.line),p.line]){
+      const raw=lookup.get(line);
+      if(!raw||raw.slice(4,7).some(Boolean)||raw[11]||raw[12]||raw[13])throw Error();
+      const names=sides.flatMap(k=>['1','2','3','4','5','6'].map(z=>Number(onCourt[k][z]?.split('-').at(-1))));
+      if(names.some((v,i)=>!v||v!==Number(raw[14+i])))throw Error();
+     }
+     E.validateContactSequence(contacts,onCourt);
+     match=M.appendRally(match,{id:'dvw-'+p.set+'-'+p.rally,winner:p.side,contacts});
+    }catch{fail('DVW_NATIVE_UNSUPPORTED',p)}
+   }
+  }
+  try{const state=M.validateSnapshot(match);if(!state.finished||state.won.a!==summary.won[0]||state.won.b!==summary.won[1])throw Error()}
+  catch{fail('DVW_NATIVE_UNSUPPORTED')}
+  return {...match,teamNames:{a:summary.teams[0],b:summary.teams[1]}};
+ }
+ return Object.freeze({build,toMatch,skills});
+});
+
+</script>
+<script data-module="dvw-write">
+/* Narrow VolleyScout DVW writer. Wire-format references, not source dependencies:
+ * https://datavolley.openvolley.org/reference/dv_read.html
+ * https://datavolley.openvolley.org/reference/dv_write.html
+ * Completeness is relative to this subset; original Data Volley 4 is not certified.
+ */
+(function(root,factory){
+ 'use strict';
+ if(typeof module==='object'&&module.exports)module.exports=factory(require('./match.js'),require('./engine.js'));
+ else root.ScoutDvwWrite=factory(root.ScoutMatch,root.ScoutEngine);
+})(globalThis,function(M,E){
+ 'use strict';
+ const sides=['a','b'],zones=['1','2','3','4','5','6'],prefix={a:'*',b:'a'};
+ const roles={player:'',libero:'1',outside:'2',opposite:'3',middle:'4',setter:'5'};
+ const skillCodes={serve:'S','Подача':'S',receive:'R','Приём':'R',set:'E','Передача':'E',attack:'A','Атака':'A',block:'B','Блок':'B',dig:'D','Защита':'D'};
+ const analogGrades={'++':'#','+':'+','-':'-','=':'='};
+ const allowed=new Set(['side','playerId','skill','quality','result','zone','origin','target','passType','combination','blockPartners','attackType']);
+ const pad=n=>String(n).padStart(2,'0'),pair=s=>pad(s.a)+':'+pad(s.b);
+ const semi=(...parts)=>parts.join(';');
+ const nonempty=v=>v!==undefined&&v!==null&&v!==''&&(!Array.isArray(v)||v.length>0);
+ const fail=reason=>{throw Error('Экспорт DVW недоступен: '+reason+'.')};
+ function field(v){
+  if(typeof v!=='string'||!v.trim()||v.length>120||/[;\u0000-\u001f\u007f-\u009f\u2028\u2029\ufeff]/.test(v)||/^\s*\[/.test(v)||/[\ud800-\udfff]/u.test(v))fail('недопустимое текстовое поле');
+  return v.trim();
+ }
+ function metadata(date,time){
+  if(date&&(!/^\d{4}-\d{2}-\d{2}$/.test(date)||Number.isNaN(Date.parse(date))||new Date(date).toISOString().slice(0,10)!==date))fail('недопустимая дата');
+  if(time&&!/^(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d$/.test(time))fail('недопустимое время');
+  return [date,time.replaceAll(':','.')];
+ }
+ function roleOf(p){const role=p.role==='libero'?'libero':p.position||'player';if(!Object.hasOwn(roles,role))fail('неподдерживаемое амплуа');return role}
+ function grades(c,skill){
+  const terminalSkill=skill==='S'||skill==='A'||skill==='B',result=c.result??null;
+  if(![null,'point','error','inplay'].includes(result))fail('неподдерживаемый исход касания');
+  if(!terminalSkill&&result!==null)fail('неподдерживаемый исход касания');
+  if(skill==='B'&&result==='error')fail('ошибка блока требует точного кода причины');
+  if(result==='point'||result==='error'){
+   const grade=result==='point'?'++':'=';
+   if(c.quality!==undefined&&c.quality!==grade)fail('оценка расходится с исходом касания');
+   return analogGrades[grade];
+  }
+  if(!Object.hasOwn(analogGrades,c.quality))fail('неоднозначная оценка касания');
+  if(terminalSkill&&['++','='].includes(c.quality))fail('оценка без однозначного исхода касания');
+  return analogGrades[c.quality];
+ }
+ function write(match,{teamNames,date='',time=''}={}){
+  if(!M||!E||!match)fail('матч не выбран');
+  if(!Array.isArray(match.sets)||!match.sets.length)fail('незавершённый матч');
+  if(match.incompleteDecision||match.sets.some(s=>!Array.isArray(s.events)||s.events.some(e=>e.type!=='rally'||e.reason)))fail('неподдерживаемое событие, штрафное очко или технический результат');
+  if(match.sets.reduce((sum,s)=>sum+s.events.length,0)>1000)fail('слишком много розыгрышей');
+  let summary;try{summary=M.validateSnapshot(match)}catch{fail('некорректный протокол матча')}
+  if(!summary.finished||summary.sets.some(s=>!s.finished||s.incomplete))fail('незавершённый матч');
+  if(!sides.every(k=>match.rosters[k].length<=20))fail('слишком большая заявка');
+  if(typeof date!=='string'||typeof time!=='string')fail('недопустимая дата или время');
+  const [stamp,clock]=metadata(date,time);
+  const title={a:field(teamNames?.a),b:field(teamNames?.b)};
+  if(title.a.toLowerCase()===title.b.toLowerCase())fail('названия команд совпадают');
+  const byId={a:new Map(),b:new Map()},setterId={a:null,b:null};
+  for(const side of sides){
+   const nums=new Set();
+   for(const p of match.rosters[side]){
+    if(!/^\d{1,2}$/.test(String(p.number))||Number(p.number)<1||Number(p.number)>99||nums.has(Number(p.number)))fail('уникальные игровые номера должны быть от 1 до 99');
+    nums.add(Number(p.number));const who={number:Number(p.number),name:field(p.name),role:roleOf(p)};
+    byId[side].set(p.id,who);
+    if(who.role==='setter'){
+     if(setterId[side])fail('несколько связующих не поддерживаются');
+     setterId[side]=p.id;
+    }
+   }
+  }
+  const scoreRows=[],scoutRows=[];
+  function jersey(side,id){const player=byId[side].get(id);if(!player)fail('игрок отсутствует в заявке');return player.number}
+  function setterZone(side,court){return zones.find(z=>setterId[side]&&court[z]===setterId[side])||''}
+  function scout(code,n,court,phase=''){
+   scoutRows.push(semi(code,phase,'','','','','','',n,setterZone('a',court.a),setterZone('b',court.b),'','','',
+    ...sides.flatMap(side=>zones.map(z=>jersey(side,court[side][z]))),''));
+  }
+  function announceSetter(side,n,court,opening){
+   const z=setterZone(side,court[side]);if(!z)return;
+   if(opening)scout(prefix[side]+'P'+pad(jersey(side,setterId[side]))+'>LUp',n,court);
+   scout(prefix[side]+'z'+z+(opening?'>LUp':''),n,court);
+  }
+  for(const [si,set] of match.sets.entries()){
+   const n=si+1;
+   for(const side of sides){
+    if(set.initial.systems?.[side]==='4-2')fail('расстановка 4–2 не поддерживается');
+    for(const p of set.initial.rosters[side]){
+     const original=byId[side].get(p.id);
+     if(!original||roleOf(p)!==original.role)fail('изменение амплуа между партиями не поддерживается');
+    }
+   }
+   const state=E.derive(set);
+   if(state.score.a>99||state.score.b>99)fail('счёт партии превышает 99 очков');
+   const openingServe=state.rallies[0]?.contacts[0];
+   if(!openingServe||skillCodes[openingServe.skill]!=='S'||openingServe.side!==set.initial.firstServer)fail('не записана первая подача партии');
+   scoreRows.push(semi('True','','','',state.score.a+'-'+state.score.b,'',''));
+   for(const side of sides)announceSetter(side,n,set.initial.lineups,true);
+   for(const rally of state.rallies){
+    if(rally.contacts.length>64)fail('слишком много касаний в розыгрыше');
+    try{E.validateTerminal(rally.contacts);E.validateContactSequence(rally.contacts,rally.before.onCourt)}catch{fail('спорная последовательность касаний')}
+    for(const c of rally.contacts){
+     const skill=Object.hasOwn(skillCodes,c.skill)?skillCodes[c.skill]:null;if(!skill)fail('неподдерживаемое касание');
+     for(const [name,value] of Object.entries(c)){
+      if(nonempty(value)&&(!allowed.has(name)||['zone','origin','target','passType','combination','blockPartners','attackType'].includes(name)))
+       fail('неподдерживаемое поле '+name);
+     }
+     const phase=c.result==='point'?(c.side===rally.before.serving?'p':'s'):'';
+     // No made-up technique: the source ledger does not encode DV serve/tempo types.
+     scout(prefix[c.side]+pad(jersey(c.side,c.playerId))+skill+'~'+grades(c,skill),n,rally.before.onCourt,phase);
+    }
+    scout(prefix[rally.winner]+'p'+pair(rally.after.score),n,rally.before.onCourt);
+    if(rally.before.serving!==rally.after.serving)announceSetter(rally.winner,n,rally.after.onCourt,false);
+   }
+   scout('**'+n+'set',n,{a:E.onCourt(state,'a'),b:E.onCourt(state,'b')});
+  }
+  while(scoreRows.length<5)scoreRows.push('True;;;;;;');
+  function teamRow(side){return semi(side==='a'?'H':'V',title[side],summary.won[side],'','','','')}
+  function players(side){
+   return match.rosters[side].map((p,i)=>{
+    const who=byId[side].get(p.id),starts=Array.from({length:5},(_,j)=>{
+     const lineup=match.sets[j]?.initial.lineups[side];
+     return lineup?zones.find(z=>lineup[z]===p.id)||'':'';
+    });
+    return semi('0',who.number,i+1,...starts,(side==='a'?'H':'V')+'-'+who.number,who.name,'','','',roles[who.role],'False','','','','','');
+   });
+  }
+  const body=['[3DATAVOLLEYSCOUT]','FILEFORMAT: 2.0','GENERATOR-IDP: VolleyScout','GENERATOR-PRG: VolleyScout','GENERATOR-REL: P4',
+   '[3MATCH]',semi(stamp,clock,'','','','','','','UTF-8','1','Z','0',''),
+   '[3TEAMS]',...sides.map(teamRow),'[3MORE]',';;;;;;',';0;0;','[3COMMENTS]',
+   '[3SET]',...scoreRows,'[3PLAYERS-H]',...players('a'),'[3PLAYERS-V]',...players('b'),
+   '[3ATTACKCOMBINATION]','[3SETTERCALL]','[3WINNINGSYMBOLS]','[3RESERVE]','[3SCOUT]',...scoutRows];
+  if(body.length>20000)fail('слишком много строк');
+  const result=body.join('\r\n')+'\r\n';
+  if(new TextEncoder().encode(result).length>4*1024*1024)fail('слишком большой файл');
+  return result;
+ }
+ return Object.freeze({write});
 });
 
 </script>
@@ -1103,7 +1386,7 @@ function assertWriter(){if(restoringWorkspace||durableRecord?.restore)throw Erro
 function makeSnapshot(nextMatch,nextDraft,revision){return {schema:1,revision,match:nextMatch,draft:nextDraft,eventHistory:eventHistory.pack({match:nextMatch,draft:nextDraft}),cloud:cloudLink,teamNames:JSON.parse(JSON.stringify(teamNames)),colorSchemes:JSON.parse(JSON.stringify(colorSchemes))}}
 function writeSnapshot(nextMatch,nextDraft){assertWriter();const summary=nextMatch!==match||!lastConfirmed&&!pendingCount?M.validateSnapshot(nextMatch):null;if(nextDraft.length){const target=nextMatch.sets.at(-1);if(nextMatch===match&&renderedMatch===match&&renderedState)E.validateDraftAtState(target,nextDraft,renderedState);else E.validateDraft(target,nextDraft)}const previous=proposedRevision||null,next=makeSnapshot(nextMatch,nextDraft,proposedRevision+1);proposedRevision=next.revision;latestProposed=next;loadedSnapshot=next;pendingCount++;updateSaveState();writeTail=writeTail.then(async()=>{if(writeFailure)throw writeFailure;if(detectLegacyConflict())throw Error('Конфликт старой версии до подтверждения');const stored=await D.commit(db,previous,next,legacyBaseline);durableRecord=stored;lastConfirmed=next;if(activeScreen==='analysis'){if($('transitionDetails').open)queueMicrotask(()=>{try{renderTransitions()}catch{$('transitionCsv').disabled=true;$('transitionStatus').textContent='Не удалось построить сводку из подтверждённых данных.'}});if($('phaseDetails').open)queueMicrotask(()=>{try{renderPhases()}catch{$('phaseCsv').disabled=$('phaseDefenseCsv').disabled=true;$('phaseStatus').textContent='Не удалось построить сводку из подтверждённых данных.'}})}if(summary){backupSet=next.match.sets.at(-1);backupFinished=summary.sets.at(-1).finished}}).catch(e=>{if(!writeFailure)writeFailure=e;writerState='conflict';updateWriterNotice()}).finally(()=>{pendingCount--;updateSaveState();if(!pendingCount&&!writeFailure&&$('message').textContent.startsWith('Ожидает подтверждения записи · '))$('message').textContent=$('message').textContent.slice('Ожидает подтверждения записи · '.length)});}
 function saveDraft(nextDraft=draft){const before=historyState(),checkpoint=eventHistory.checkpoint();eventHistory.record(before,{match,draft:nextDraft});try{writeSnapshot(match,nextDraft)}catch(e){eventHistory.rollback(checkpoint);throw e}draft=nextDraft;updateEventHistoryControls()}
-function recoveryPayload(){return {recovery:true,build:'2026-12-12-p4.0-r16',legacy:D.readLegacy(localStorage),migrationBaseline:durableRecord?.legacy||legacyBaseline,confirmed:lastConfirmed,proposed:latestProposed,archiveRaw:localStorage.getItem(archiveKey),pendingWorkspaceRestore:durableRecord?.restore||null,workspace:D.readWorkspace(localStorage)}}
+function recoveryPayload(){return {recovery:true,build:'2026-12-12-p4.0-r17',legacy:D.readLegacy(localStorage),migrationBaseline:durableRecord?.legacy||legacyBaseline,confirmed:lastConfirmed,proposed:latestProposed,archiveRaw:localStorage.getItem(archiveKey),pendingWorkspaceRestore:durableRecord?.restore||null,workspace:D.readWorkspace(localStorage)}}
 function downloadRecoveryCopy(snapshot,name){try{const payload=D.exportCopy(snapshot);M.validateSnapshot(payload);downloadText(name,JSON.stringify(payload,null,2),'application/json')}catch(e){notify('Копия недоступна: '+e.message,true)}}
 $('exportRecovery').onclick=async()=>{try{const copies=db?await D.conflicts(db):[];downloadText('scout-recovery-versions.json',JSON.stringify({...recoveryPayload(),previousConflicts:copies},null,2),'application/json')}catch(e){notify(e.message,true)}};
 $('exportConflictHistory').onclick=async()=>{try{if(!db)throw Error('Хранилище недоступно');const copies=await D.conflicts(db);downloadText('scout-conflict-history.json',JSON.stringify(copies,null,2),'application/json');notify('Сохранённых конфликтов: '+copies.length)}catch(e){notify(e.message,true)}};
@@ -1659,33 +1942,87 @@ $('transitionDetails').ontoggle=renderTransitions;
 $('transitionCsv').onclick=()=>{if(transitionOutput.length)downloadText('volleyscout-receive-first-attack.csv',window.ScoutReports.csv(transitionOutput,transitionColumns),'text/csv;charset=utf-8')};
 
 $('transitionDistributionCsv').onclick=()=>{if(distributionOutput.length)downloadText('volleyscout-first-set-distribution.csv',window.ScoutReports.csv(distributionOutput,distributionColumns),'text/csv;charset=utf-8')};
-let dvwPreviewFile=null,dvwPreviewRun=0;
-const dvwDiagnostics={INVALID_ENCODING:'Файл не читается в этой кодировке. Выберите кодировку источника явно.',ENCODING_CONFLICT:'Файл помечен как UTF-8. Выберите UTF-8.',UNSUPPORTED_BOM:'Эта кодировка DVW пока не поддерживается.',FILE_TOO_LARGE:'Для проверки доступно до 4 МиБ.',MISSING_SCOUT:'Нет журнала [3SCOUT].',UNKNOWN_SECTION:'Раздел показан, но не интерпретируется.'};
+let dvwPreviewFile=null,dvwPreviewRun=0,dvwImported=null,dvwBytes=null;
+const dvwDiagnostics={INVALID_ENCODING:'Файл не читается в этой кодировке. Выберите кодировку источника явно.',ENCODING_CONFLICT:'Файл помечен как UTF-8. Выберите UTF-8.',UNSUPPORTED_BOM:'Эта кодировка DVW пока не поддерживается.',FILE_TOO_LARGE:'Для проверки доступно до 4 МиБ.',MISSING_SCOUT:'Нет журнала [3SCOUT].',NO_SCOUT_SECTION:'Нет журнала [3SCOUT].',DVW_SCORE_SEQUENCE:'Маркеры очков нарушают последовательность счёта.',DVW_SET_SEQUENCE:'Границы партий противоречат журналу.',DVW_SET_SCORE:'Некорректный счёт партии для поддерживаемого формата.',DVW_MATCH_SCORE:'Не подтверждён итог матча.',DVW_NOT_INDOOR:'Пляжная игра и старый формат side-out не поддерживаются.',DVW_TEAMS:'Не удалось определить обе команды.',DVW_BAD_MARKER:'Некорректный маркер игрового счёта.',DVW_PLAYER:'Недопустимый номер игрока.',DVW_INCOMPLETE:'Матч или его последняя партия не завершены.',DVW_DECLARED_SCORE:'Не читается заявленный счёт партии.',DVW_DECLARED_MISMATCH:'Счёт в журнале не совпадает с заявленным.',INVALID_CONTROL:'В файле найдены неожиданные управляющие байты.',DVW_NATIVE_UNSUPPORTED:'Этот файл можно изучать в анализе, но нельзя безопасно преобразовать в редактируемый матч.',UNSUPPORTED_SECTION:'Раздел показан, но не интерпретируется.',PREVIEW_TRUNCATED:'Предпросмотр исходных строк ограничен.'};
+const dvwIssue=e=>(dvwDiagnostics[e.code]||'Файл не прошёл проверку DVW.')+(e.line?' Строка '+e.line+'.':'');
+const dvwColumns=['Партия','Розыгрыш в партии','Команда','Номер','Действие','Исходная оценка DVW','Метка видео, с','Строка файла','Код DVW'];
+const dvwSets=['Партия','Розыгрыш в партии','Команда очка','До очка','После очка','Кодированных касаний','Строка файла'];
+function dvwShow(title,items,txt){
+ if(!items.length)return;
+ const pane=$('dvwResult'),h=document.createElement('h3'),pre=document.createElement('pre');h.textContent=title;
+ pre.style.cssText='max-height:14rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere';pre.tabIndex=0;
+ pre.textContent=items.slice(0,80).map(txt).join('\n');pane.append(h,pre);
+ if(items.length>80){const note=document.createElement('p');note.textContent='Показаны первые 80 строк. Полная выборка доступна в CSV, если импорт подтверждён.';pane.append(note)}
+}
+function dvwContactRows(){
+ const r=dvwImported;if(!r)return [];
+ const s=$('dvwSet').value,k=$('dvwSkill').value;
+ return r.contacts.filter(c=>(!s||c.set===Number(s))&&(!k||c.skill===k)).map(c=>[c.set,c.rally,r.teams[c.side==='a'?0:1],c.jersey,window.ScoutDvwAnalysis.skills[c.skill],c.evaluation,c.videoSeconds??'',c.line,c.code]);
+}
+function paintDvwImport(){
+ const r=dvwImported,pane=$('dvwLedger');pane.replaceChildren();
+ const contactRows=dvwContactRows();$('dvwContactsCsv').disabled=!contactRows.length;$('dvwPointsCsv').disabled=!r;
+ if(!r)return;
+ const line=document.createElement('p');line.textContent=r.teams.join(' — ')+' · '+r.won.join(':')+' · '+r.scores.map(s=>s.score.join(':')).join(', ')+' · '+r.points.length+' очков';
+ const count=document.createElement('p');count.textContent='Касания по явному номеру: '+contactRows.length+' из '+r.contacts.length+'. Коды не превращаются в наши оценки.';
+ const table=document.createElement('table'),thead=document.createElement('thead'),tbody=document.createElement('tbody');const header=document.createElement('tr');thead.append(header);
+ for(const x of dvwColumns.slice(0,8)){const el=document.createElement('th');el.scope='col';el.textContent=x;header.append(el)}
+ for(const row of contactRows.slice(0,60)){const tr=document.createElement('tr');for(const x of row.slice(0,8)){const td=document.createElement('td');td.textContent=x;tr.append(td)}tbody.append(tr)}
+ table.append(thead,tbody);const scroll=document.createElement('div');scroll.className='event-table-scroll';scroll.tabIndex=0;scroll.setAttribute('role','region');scroll.setAttribute('aria-label','Разбор DVW');scroll.append(table);
+ const note=document.createElement('p');const labels={substitution:'замены',timeout:'тайм-ауты',pseudoPlayer:'неномерные действия',lineup:'расстановки',unclassified:'прочие служебные строки'};
+ note.textContent='Сохранены только в оригинале, не включены в статистику: '+(Object.entries(r.ignored).map(([k,n])=>labels[k]+' '+n).join(', ')||'таких записей нет')+'.'+(r.diagnostics.length?' Отдельный заявленный счёт отсутствует; подтверждены только маркеры журнала.':'');
+ pane.append(line,count,scroll,note);
+}
 async function inspectDvw(){
- const f=dvwPreviewFile,n=++dvwPreviewRun,pane=$('dvwResult'),status=$('dvwStatus');pane.replaceChildren();
+ const f=dvwPreviewFile,n=++dvwPreviewRun,pane=$('dvwResult'),status=$('dvwStatus');pane.replaceChildren();dvwImported=null;dvwBytes=null;$('dvwNative').disabled=true;$('dvwNativeStatus').textContent='';
+ $('dvwTools').hidden=true;$('dvwOriginal').disabled=true;paintDvwImport();
  if(!f){status.textContent='Выберите локальный файл.';return}
  try{
   if(f.size>window.ScoutDvwPreview.LIMITS.maxBytes)throw Object.assign(Error(),{code:'FILE_TOO_LARGE'});
   const data=await f.arrayBuffer();if(n!==dvwPreviewRun)return;
-  const r=window.ScoutDvwPreview.preview(data,{encoding:$('dvwEncoding').value});
-  status.textContent='Разделов: '+r.sections.length+' · строк в журнале: '+r.eventCount+' · '+r.encoding+'. Матч не импортирован.';
-  function show(title,items,txt){
-   if(!items.length)return;
-   const h=document.createElement('h3'),pre=document.createElement('pre');h.textContent=title;
-   pre.style.cssText='max-height:14rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere';pre.tabIndex=0;
-   pre.textContent=items.slice(0,80).map(txt).join('\n');pane.append(h,pre);
-   if(items.length>80){const note=document.createElement('p');note.textContent='Показаны первые 80 строк.';pane.append(note)}
-  }
-  show('Проверка',r.diagnostics,d=>(dvwDiagnostics[d.code]||d.code)+(d.section?' ['+d.section+']':'')+(d.line?' · строка '+d.line:''));
-  show('Разделы',r.sections,s=>'['+s.name+'] · строка '+s.line+' · записей '+s.rowCount);
-  show('Матч',r.metadata.match,v=>v.line+': '+v.text);
-  show('Команды',r.metadata.teams,v=>v.line+': '+v.text);
-  show('Исходные коды событий',r.events,v=>v.line+': '+v.text);
- }catch(e){if(n===dvwPreviewRun)status.textContent=(dvwDiagnostics[e.code]||'Файл не прошёл проверку структуры DVW.')+(e.line?' Строка '+e.line+'.':'')}
+  const encoding=$('dvwEncoding').value,r=window.ScoutDvwPreview.scan(data,{encoding,allowTrailingNul:true,keepRecords:false});
+  $('dvwOriginal').disabled=false;
+  try{
+   dvwImported=window.ScoutDvwAnalysis.build(data,{encoding});
+   options($('dvwSet'),[['','Все партии'],...dvwImported.scores.map(s=>[String(s.set),'Партия '+s.set])]);
+   $('dvwSkill').value='';$('dvwTools').hidden=false;paintDvwImport();
+   if(dvwImported.scoutProfile){dvwBytes=data;$('dvwNative').disabled=false}
+   else $('dvwNativeStatus').textContent='Внешний DVW доступен для анализа; перенос в редактируемый матч ограничен профилем VolleyScout.';
+   status.textContent='Журнал DVW загружен для анализа. Текущий матч и архив не изменены.';
+  }catch(e){status.textContent='Только исходные строки. '+dvwIssue(e)+' Текущий матч и архив не изменены.'}
+  dvwShow('Проверка',r.diagnostics,d=>(dvwDiagnostics[d.code]||d.code)+(d.section?' ['+d.section+']':'')+(d.line?' · строка '+d.line:''));
+  dvwShow('Разделы',r.sections,s=>'['+s.name+'] · строка '+s.line+' · записей '+s.rowCount);
+  dvwShow('Матч',r.metadata.match,v=>v.line+': '+v.text);
+  dvwShow('Команды',r.metadata.teams,v=>v.line+': '+v.text);
+  dvwShow('Исходные коды событий',r.events,v=>v.line+': '+v.text);
+ }catch(e){if(n===dvwPreviewRun)status.textContent=dvwIssue(e)}
 }
 $('dvwFile').onchange=()=>{dvwPreviewFile=$('dvwFile').files?.[0]||null;inspectDvw()};
 $('dvwEncoding').onchange=inspectDvw;
 $('dvwClear').onclick=()=>{dvwPreviewFile=null;$('dvwFile').value='';inspectDvw()};
+$('dvwSet').onchange=$('dvwSkill').onchange=paintDvwImport;
+$('dvwContactsCsv').onclick=()=>{const rows=dvwContactRows();if(rows.length)downloadText('scout-dvw-contacts.csv',window.ScoutReports.csv(rows,dvwColumns),'text/csv;charset=utf-8')};
+$('dvwPointsCsv').onclick=()=>{const r=dvwImported;if(r)downloadText('scout-dvw-points.csv',window.ScoutReports.csv(r.points.map(p=>[p.set,p.rally,r.teams[p.side==='a'?0:1],p.before.join(':'),p.after.join(':'),p.contacts.length,p.line]),dvwSets),'text/csv;charset=utf-8')};
+$('dvwOriginal').onclick=()=>{if(dvwPreviewFile&&!$('dvwOriginal').disabled)downloadBlob('scout-original.dvw',dvwPreviewFile)};
+$('dvwNative').onclick=()=>{
+ const status=$('dvwNativeStatus');
+ if(!dvwImported?.scoutProfile||!dvwBytes)return;
+ try{
+  const match=window.ScoutDvwAnalysis.toMatch(dvwBytes,{encoding:dvwImported.encoding});
+  downloadText('volley-scout-from-dvw.json',JSON.stringify(match,null,2),'application/json');
+  status.textContent='JSON скачан отдельно. Для открытия воспользуйтесь импортом JSON; текущий матч не менялся.';
+ }catch(e){status.textContent=dvwIssue(e)}
+};
+$('dvwWrite').onclick=()=>{
+ const status=$('dvwWriteStatus');
+ try{
+  if(!lastConfirmed||pendingCount||writeFailure||restoringWorkspace||writerState==='conflict'||detectLegacyConflict()||!D.sameLegacy(legacyBaseline,D.readLegacy(localStorage)))throw Error('Сначала подтвердите и проверьте актуальную версию матча.');
+  if(lastConfirmed.draft?.length)throw Error('Сначала завершите текущий розыгрыш.');
+  const text=window.ScoutDvwWrite.write(lastConfirmed.match,{teamNames:lastConfirmed.teamNames});
+  downloadText('volley-scout-match.dvw',text,'text/plain;charset=utf-8');
+  status.textContent='Ограниченный DVW экспортирован; рабочий матч не менялся.';
+ }catch(e){status.textContent=e.message}
+};
 
 let phaseStamp=null,phaseData=null,phaseOutput=[],phaseDefenseOutput=[];
 const phaseColumns=['Своя R','R соперника','Розыгрыши на приёме','Снятия','Снятие %','Розыгрыши на подаче','Брейки','Брейк %','Всего','Выиграно','Статус выборки'];

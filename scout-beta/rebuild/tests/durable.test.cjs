@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const D=require('../durable.js'),M=require('../match.js');
 const root=path.join(__dirname,'..'),readSource=f=>fs.readFileSync(path.join(root,f),'utf8').replace(/\r\n/g,'\n'),html=readSource('index.html');
-for(const module of ['durable','engine','match','coding','event-search','reports','season-registry','season','dvw-preview','phase-analysis','transitions','video-render'])assert.ok(html.includes('<script data-module="'+module+'">\n'+readSource(module+'.js')+'\n</script>'),'inline bundle differs: '+module);
+for(const module of ['durable','engine','match','coding','event-search','reports','season-registry','season','dvw-preview','dvw-analysis','dvw-write','phase-analysis','transitions','video-render'])assert.ok(html.includes('<script data-module="'+module+'">\n'+readSource(module+'.js')+'\n</script>'),'inline bundle differs: '+module);
 const blank={snapshot:null,match:null,draft:null,names:null,colors:null};
 const s={schema:1,revision:1,match:{sets:[1]},draft:[],teamNames:{a:'A',b:'B'},colorSchemes:{a:{},b:{}}};
 const old={...blank,match:JSON.stringify(s.match),draft:'[]',names:JSON.stringify(s.teamNames),colors:JSON.stringify(s.colorSchemes)};
