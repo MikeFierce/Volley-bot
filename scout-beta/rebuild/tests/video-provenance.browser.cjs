@@ -40,12 +40,18 @@ test('legacy marks and playlist never silently follow replaced local media',{tim
  wav.writeUInt32LE(36+len,4);wav.writeUInt32LE(16,16);wav.writeUInt16LE(1,20);wav.writeUInt16LE(1,22);wav.writeUInt32LE(rate,24);wav.writeUInt32LE(rate*2,28);wav.writeUInt16LE(2,32);wav.writeUInt16LE(16,34);wav.writeUInt32LE(len,40);
  const selectFile=(name,mimeType,buffer)=>loc('videoFile').setInputFiles({name,mimeType,buffer});
  const src=()=>loc('videoPlayer').evaluate(v=>v.getAttribute('src'));
- const approveImport=dialog=>dialog.accept();page.on('dialog',approveImport);
- await loc('file').setInputFiles({name:'legacy.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(fixture()))});
+ const dialogErrors=[],dialogTasks=[];const handleDialog=(dialog,accept)=>{const task=(accept?dialog.accept():dialog.dismiss()).catch(e=>{dialogErrors.push(String(e))});dialogTasks.push(task);return task};
+ const approveImport=dialog=>handleDialog(dialog,true);page.on('dialog',approveImport);
+ const importMatch=async(name,times)=>{
+  const expected=times||[5,7];
+  await loc('file').setInputFiles({name,mimeType:'application/json',buffer:Buffer.from(JSON.stringify(fixture(expected)))});
+  await page.waitForFunction(async values=>{const db=await ScoutDurable.open(indexedDB);try{const x=(await ScoutDurable.read(db))?.snapshot;return x?.match?.sets[0]?.events.filter(e=>e.type==='rally').map(e=>e.contacts[0]?.videoTimeSec).join(',')===values.join(',')&&document.querySelector('#saveState').textContent.startsWith('Сохранено')}finally{db.close()}},expected);
+ };
+ await importMatch('legacy.json');await Promise.all(dialogTasks);
  await loc('tabAnalysis').click();
  await loc('eventBuildPlaylist').click();page.off('dialog',approveImport);
  const dialogs=[];let accept=false;
- page.on('dialog',async dialog=>{dialogs.push(dialog.message());await (accept?dialog.accept():dialog.dismiss())});
+ page.on('dialog',dialog=>{dialogs.push(dialog.message());handleDialog(dialog,accept)});
  await selectFile('old.webm','video/webm',recording);
  assert.equal(dialogs.length,1,'legacy marks require explicit initial link');
  assert.equal(await src(),null);
@@ -200,7 +206,7 @@ test('legacy marks and playlist never silently follow replaced local media',{tim
  await setCollection(JSON.parse(savedJson));
  await page.waitForFunction(()=>document.querySelector('#videoCollectionsStatus').textContent.includes('JSON открыт'));
 
- await loc('file').setInputFiles({name:'export-test.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(fixture([.8,2.1])))});
+ await importMatch('export-test.json',[.8,2.1]);await Promise.all(dialogTasks);
 
  await loc('tabAnalysis').click();
  await loc('eventBuildPlaylist').click();
@@ -245,10 +251,9 @@ test('legacy marks and playlist never silently follow replaced local media',{tim
  await page.waitForFunction(()=>document.querySelector('#playlistRenderStatus').textContent.includes('Экспорт отменён'));
  assert.equal(lateDownloads,0);page.off('download',observeDownload);
  await loc('tabAnalysis').click();
- await loc('file').setInputFiles({name:'fresh-match.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(fixture([1,2])))});
- await page.waitForFunction(()=>document.querySelector('#message').textContent.includes('Матч импортирован')&&document.querySelector('#saveState').textContent.startsWith('Сохранено'));
+ await importMatch('fresh-match.json',[1,2]);await Promise.all(dialogTasks);
  assert.equal(await loc('videoCameraSelect').locator('option').count(),1);
  assert.match(await loc('videoCameraStatus').textContent(),/0 \/ 4 · запись не выбрана/);
- assert.deepEqual(errors,[]);
+ assert.deepEqual(dialogErrors,[]);assert.deepEqual(errors,[]);
  }finally{await browser?.close();server.close()}
 });

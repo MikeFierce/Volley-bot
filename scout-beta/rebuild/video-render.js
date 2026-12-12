@@ -143,14 +143,15 @@ async function render(file,episodes,{signal,onProgress=()=>{},includeAudio=false
   if(signal?.aborted)throw abort();
   throw e;
  }finally{
-  v.pause();
-  // Recorder errors can race with abort while shutdown is already in flight.
-  if(recorder&&recorder.state!=='inactive'){
-   recorder.ondataavailable=null;recorder.onerror=null;
-   recorder.stop();
-  }
-  for(const s of [stream,sourceAudio,checkAudio])s?.getTracks().forEach(t=>t.stop());
-  v.removeAttribute('src');v.load();for(const url of urls)URL.revokeObjectURL(url);
+  // Cleanup is best-effort per resource. A stop/decoder race must never mask
+  // the primary error, especially the explicit cancellation outcome.
+  const release=fn=>{try{fn()}catch{}};
+  release(()=>v.pause());
+  if(recorder){recorder.ondataavailable=null;recorder.onerror=null;release(()=>{if(recorder.state!=='inactive')recorder.stop()})}
+  for(const s of [stream,sourceAudio,checkAudio])for(const t of s?.getTracks()||[])release(()=>t.stop());
+  release(()=>{v.removeAttribute('src');v.load()});
+  for(const url of urls)release(()=>URL.revokeObjectURL(url));
+  if(signal?.aborted)throw abort();
  }
 }
 root.ScoutVideoRender={supported,formats,plan,render};
