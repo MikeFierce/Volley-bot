@@ -1,0 +1,9 @@
+# P4 independent continuation — r32
+
+Verified baseline r28: 4a09c7046661ad12e7b5a8f54d447f871e373656, all three GitHub Actions successful.
+Draft PR 7, no changes to P4 base, main or production.
+
+- Camera per episode, ordered multi-source montage, explicit source in montage CSV. Files and assignments are session-local; saved collections retain episode identities and bounds, not temporary camera assignments. Up to four source files; mixing audio from different sources is explicitly rejected. Existing single-source audio is retained. Browser test checks decoded color order across two separate files and switches back to the first.
+- Two-angle comparison uses the full common interval in match time, independent playback rates, shared pause and seek. Refuses incomplete/unmapped intervals. Muted playback, drift correction (not frame-level synchronization), releases sources on navigation, close, edit or match replacement, pauses when tab is hidden. Added model and real-browser checks; no device claim.
+- Native DVW conversion uses exact SHA-256 of validated canonical input in rally IDs. Same exact file produces stable IDs, different byte contents do not collide merely by set/point number. Previously imported JSON is not silently rewritten; regenerate it from original DVW to use new IDs. Identical byte contents cannot distinguish two distinct matches without distinguishing metadata. Native conversion needs secure context for WebCrypto; external vendor DVW analysis remains as before.
+- Alignment model tests: 9/9 independent JS tests. GitHub r31 Strict local DVW preview and alignment regression completed successfully. Full CI for r32 must be checked separately. No claim of full Data Volley 4 compatibility, recognition, cross-device long MP4, mixed-camera audio, frame-accurate playback, physical device or real match acceptance.

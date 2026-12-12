@@ -64,3 +64,16 @@ test('rotation 6 wraps to 1 without leaking another set or mutating input',()=>{
  const edited=E.editRally(m,'alt-0',{winner:'a'});
  assert.equal(analyze({sets:[edited]},E).total.serve.wins,2);
 });
+
+test('phase video uses exactly one real recorded contact per rally, honors both rotation filters and excludes penalties',()=>{
+ let m=start('a');
+ m=add(m,'one','b',[touch('a','A1','serve',{videoTimeSec:2}),touch('b','B6','receive',{videoTimeSec:3})]);
+ m=add(m,'two','a',[touch('a','A4','attack',{videoTimeSec:5,result:'point'})]);
+ m=add(m,'no-video','a');
+ const x=analyze({sets:[m]},E);
+ assert.deepEqual(x.total.clips.serve.map(c=>[c.rallyId,c.index,c.videoTimeSec]),[['one',0,2]]);
+ assert.deepEqual(x.total.clips.receive.map(c=>[c.rallyId,c.index,c.videoTimeSec]),[['two',0,5]]);
+ assert.equal(x.opponentRotations[1].clips.receive.length,1);
+ assert.equal(analyze({sets:[m]},E,{opponentRotation:1}).total.clips.receive.length,0);
+ assert.equal(analyze({sets:[m]},E,{side:'b'}).total.clips.receive[0].side,'a');
+});

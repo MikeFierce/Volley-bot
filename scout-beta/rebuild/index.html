@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><head><meta name="volleyscout-build" content="2026-12-12-p4.0-r19"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10263e"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Питерский Скаут"><link rel="manifest" href="./manifest.webmanifest"><title>Питерский Скаут — протокол и статистика</title><style>
+<!doctype html><html lang="ru"><head><meta name="volleyscout-build" content="2026-12-12-p4.0-r33"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10263e"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Питерский Скаут"><link rel="manifest" href="./manifest.webmanifest"><title>Питерский Скаут — протокол и статистика</title><style>
 :root{font-family:system-ui,-apple-system,Arial;background:#eef3f9;color:#12243d}*{box-sizing:border-box}body{margin:0}main{max-width:1180px;margin:auto;padding:18px}.top{background:#10263e;color:white;padding:18px;border-radius:16px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.score{font-size:clamp(34px,6vw,60px);font-weight:850}.tag{font-size:12px;opacity:.8}.panel{background:white;padding:16px;border-radius:16px;margin-top:14px;box-shadow:0 3px 20px #17345610}h1{font-size:21px;margin:0 0 4px}h2{font-size:16px;margin:0 0 12px}.courts{display:grid;grid-template-columns:1fr 1fr;gap:12px}.court{background:#dcecf8;border:2px solid #b4d2e7;padding:10px;border-radius:12px}.court h3{margin:0 0 8px}.players{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.player{min-height:60px;background:white;border:2px solid transparent;border-radius:10px;cursor:pointer;font-size:13px}.player.libero{background:#ffe4c9;border-color:#e87d22}.player.setter{box-shadow:inset 0 0 0 2px #3975d7}.player.selected{outline:3px solid #10263e;outline-offset:2px}.player.libero.selected{background:#ffe4c9}.player.setter.selected{box-shadow:inset 0 0 0 2px #3975d7}.player small{display:block;color:inherit;opacity:.78}.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}button,select,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}.action,.choice{border:1px solid #ccd8e6;background:#f6f9fd;padding:14px 6px;border-radius:10px;font-weight:650}.action.active,.choice.active{background:#10263e;color:white}.choices{display:flex;gap:7px;flex-wrap:wrap}.choice{padding:10px 16px}.primary{background:#ff7330;color:#fff;border:0;border-radius:10px;padding:13px 16px;font-weight:700}.secondary{background:white;border:1px solid #b7c9dc;border-radius:10px;padding:12px}.history{max-height:240px;overflow:auto}.history button{width:100%;text-align:left;background:#f5f8fc;border:1px solid #e3eaf2;padding:10px;margin:3px 0;border-radius:8px}.error{color:#a31e26;font-weight:600}.muted{color:#62758a;font-size:13px}.controls{display:flex;gap:8px;flex-wrap:wrap}.controls select{padding:10px;border:1px solid #ccd8e6;border-radius:9px;max-width:100%}.selected-info{background:#fff4e9;border-radius:8px;padding:10px;margin:8px 0}@media(max-width:650px){main{padding:9px}.panel{padding:11px}.courts{gap:7px}.court{padding:6px}.player{min-height:55px;font-size:12px}.actions{gap:5px}.action{padding:11px 3px}.top{padding:12px}}[hidden]{display:none!important}.player.libero{background:#ffe4c9;border:2px solid #d46b0b}.player.setter{box-shadow:inset 0 0 0 3px #3975d7}.court:nth-child(2){border-color:#6f9ad4}.court:nth-child(1){border-color:#e8a65e}html{scroll-behavior:smooth}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #f18b34;outline-offset:2px}.top{box-shadow:0 8px 24px #0c284528}.panel{border:1px solid #e2eaf3}.panel h2{letter-spacing:.1px}.controls{align-items:center}.controls label{display:flex;align-items:center;gap:8px}.controls input:not([type=checkbox]),.controls select{border:1px solid #b8c9dc;border-radius:9px;padding:9px}.nav{display:flex;gap:8px;overflow-x:auto;padding:12px 0;position:sticky;top:0;background:#eef3f9ed;z-index:10;backdrop-filter:blur(10px)}.nav a{white-space:nowrap;background:white;border:1px solid #d4e0ee;border-radius:999px;padding:9px 12px;color:#10263e;text-decoration:none;font-weight:650;font-size:13px}.nav a:hover{background:#e2f0ff}.court:first-child{background:#fff0e2}.court:nth-child(2){background:#e3efff}textarea{width:100%;font:inherit;border:1px solid #b8c9dc;border-radius:9px;padding:9px;resize:vertical}#message:not(:empty){position:sticky;bottom:8px;background:#fff;border:1px solid #d5e2ef;padding:12px;border-radius:10px;box-shadow:0 6px 18px #1a2d4d20;z-index:12}#message.error{border-color:#d65454}@media(max-width:650px){.nav{margin:0 -9px;padding:8px 9px}.courts{grid-template-columns:1fr}.player{min-height:68px}.controls button{min-height:42px}} dialog{border:1px solid #c4d4e6;border-radius:16px;box-shadow:0 16px 60px #0d244960;padding:22px;width:min(620px,94vw);max-height:90vh;overflow-y:auto}dialog::backdrop{background:#081c33a8}dialog label{display:block;margin:10px 0}dialog input:not([type=color]),dialog textarea,dialog select{width:100%;border:1px solid #b5c9da;border-radius:9px;padding:8px}dialog .controls label{display:flex;align-items:center;gap:8px}dialog input[type=color]{width:48px;height:36px;padding:2px;border:1px solid #aaa;border-radius:8px}#teamLibraryControls{margin:10px 0 14px;gap:8px}#teamLibraryControls select{max-width:160px}#setup .controls input[type=color]{width:43px;height:32px;padding:1px;border:0}#setup .courts>div{min-width:0} @media(min-width:1050px){main{max-width:1550px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(350px,.9fr);column-gap:12px;grid-auto-flow:row dense;align-items:start}main>header,main>nav,#setup,#sets,#statsSection,#historySection{grid-column:1 / -1}#courtSection,#subsSection{grid-column:1}#touchSection,#finishSection,#journalSection{grid-column:2}#courtSection .players{gap:9px}#courtSection .player{min-height:76px}}#setupContents[hidden]{display:none!important}#toggleSetup{white-space:nowrap} .bench{margin-top:10px;padding:9px;border-radius:10px;background:#ffffffb5;min-height:42px}.bench-chip{display:inline-block;padding:5px 7px;margin:4px 4px 0 0;border:2px solid #c4d5e7;border-radius:7px;font-size:12px;background:white}.top #scoreTeams{margin-top:5px;font-weight:600;opacity:1} .videoPanel summary{cursor:pointer;font-weight:750}.videoPanel video{display:block;width:100%;max-height:320px;min-height:120px;background:#152333;margin:12px 0;border-radius:12px}.videoPanel input{max-width:100%}#videoInfo{margin-bottom:0}@media(min-width:1050px){#videoSection{grid-column:1 / -1}} .volleyMap{display:block;width:min(100%,300px);height:auto;aspect-ratio:2/3;margin:8px auto;cursor:crosshair;touch-action:manipulation;user-select:none}.mapInput{padding:12px;border:1px solid #d4e0ed;border-radius:12px;background:#f6fafd}.mapInput .controls{margin-top:10px}.mapInput .secondary.active{background:#17436d;color:#fff}#mapPoints circle{stroke:#fff;stroke-width:2;opacity:.85} #coachHelp summary{cursor:pointer;font-size:15px}.helpSteps{padding-left:20px;line-height:1.6}.helpSteps li{margin:8px 0}#demoNotice{border-left:5px solid #f18b34}#startRealMatch{margin:6px} 
 /* Mobile-first production usability: keep the original match workflow intact */
 html{max-width:100%;overflow-x:clip;-webkit-text-size-adjust:100%;scroll-padding-top:72px}body{max-width:100%;min-height:100dvh;overflow-x:clip}main,.panel,.court,.controls,.row{min-width:0}input,select,textarea{max-width:100%;font-size:16px}button,.action,.choice,.player{touch-action:manipulation}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #246fcb;outline-offset:2px}dialog{max-width:calc(100vw - 20px)}.nav{overscroll-behavior-x:contain;scroll-snap-type:x proximity}.nav a{scroll-snap-align:start}
@@ -95,7 +95,7 @@ main{display:block;max-width:1440px;padding:14px}
 #proPanel{margin-top:0;border-top:4px solid var(--vs-pro-accent);background:var(--vs-pro-surface)}#proPanel>.row>strong{font-size:17px;color:var(--vs-pro-ink)}#proCodes{width:100%;min-height:84px;border:1px solid var(--vs-pro-border);border-radius:8px;padding:8px;resize:vertical}.pro-mode-actions{display:flex;flex-wrap:wrap;gap:6px}.pro-mode-actions button{font-size:12px;padding:6px 9px}#proPlayers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.pro-roster{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:6px;border:1px solid var(--vs-pro-border);border-radius:8px;background:#fff}.pro-roster>strong{grid-column:1/-1;font-size:12px;overflow-wrap:anywhere;color:var(--vs-pro-ink)}.pro-player-code{min-width:0;min-height:32px;padding:4px;font:700 13px ui-monospace,monospace;background:#edf3fa;color:var(--vs-pro-ink);border:1px solid var(--vs-pro-border);border-radius:5px}.pro-player-code:focus-visible,#proCodes:focus-visible{outline:2px solid #2457a1;outline-offset:2px}.pro-focus #mobileQuick{grid-template-columns:repeat(2,minmax(0,1fr))}@media(min-width:1050px){.pro-workspace .live-toolbar{position:sticky;top:0;z-index:20;background:#fff}.pro-workspace .court-column{top:86px}.pro-workspace .entry-column{gap:8px}}@media(max-width:650px){.pro-player-code{min-height:44px}.pro-mode-actions button{min-height:44px}.pro-roster{padding:4px}}
 #storageDisclaimer{color:#43586c}
 </style></head><body><main>
-<header class="top"><div class="row"><div><h1>VolleyScout <span class="brand-small">/ Питерский Скаут</span></h1><div class="tag">LIVE • протокол матча • статистика · сборка 2026-12-12-p4.0-r19</div><div id="connectionStatus" class="tag" role="status">Данные сохраняются на устройстве</div><div id="cloudSyncIndicator" class="tag" role="status" hidden></div></div><div class="score" id="score">0 : 0</div><div id="server">Подаёт: —</div><div id="scoreTeams" class="tag"></div></div></header><nav class="nav app-nav" aria-label="Разделы VolleyScout"><button type="button" class="screen-tab" id="tabSetup">Составы</button><button type="button" class="screen-tab" id="tabLive">LIVE-матч</button><button type="button" class="screen-tab" id="tabAnalysis">Аналитика</button><button type="button" class="screen-tab" id="tabLibrary">Библиотека</button></nav><div class="section-nav" id="screenLinks"></div><p id="message" role="status" aria-live="polite"></p><div id="writerNotice" role="status" class="panel" style="border-color:#d6a033">Проверка права записи…</div><div id="saveState" role="status" class="panel" style="padding:6px 12px">Хранилище открывается…</div><details class="panel" id="backupPanel"><summary>Резервная копия вне браузера</summary><div class="controls"><button id="backupConfirmed" class="secondary" disabled>Скачать подтверждённую копию JSON</button><button id="backupAll" class="secondary" disabled>Выгрузить аварийный пакет</button><button id="restoreAll" class="secondary" disabled>Восстановить аварийный пакет</button><input id="restoreFile" type="file" accept=".json,application/json" hidden></div><p id="backupNotice" class="muted" role="status">Копия вне браузера защищает от удаления данных сайта. Скачивайте её после каждой партии.</p></details><div id="recoveryPanel" class="panel" hidden><b>Конфликт сохранений: автоматическое объединение запрещено.</b><p>Закройте все старые вкладки, выгрузите обе версии и выберите нужную копию для восстановления.</p><div class="controls"><button id="exportRecovery" class="secondary">Выгрузить исходные версии</button><button id="exportLegacyMatch" class="secondary">JSON старого матча</button><button id="exportV4Match" class="secondary">JSON версии v4</button><button id="exportCurrentMatch" class="secondary">JSON текущего матча</button><button id="exportConfirmedMatch" class="secondary">JSON подтверждённого матча</button><button id="keepCurrentMatch" class="secondary">Сохранить обе версии и продолжить с текущей</button></div></div><div id="legacyWarning" role="status" class="panel" hidden></div><div id="demoNotice" class="panel" hidden><strong>Сейчас открыт демонстрационный состав.</strong> Для настоящего матча заполните обе заявки и создайте матч. Демо можно свободно пробовать — оно не связано с официальным протоколом. <button id="startRealMatch" class="secondary" type="button">Перейти к составам</button></div><details class="panel" id="coachHelp"><summary><strong>Как вести матч — короткая инструкция</strong></summary><ol class="helpSteps"><li><b>Составы:</b> введите обе команды (номер, имя, роль), нажмите «Подготовить расстановку» и «Создать матч».</li><li><b>LIVE:</b> выберите игрока на площадке → элемент → оценку → «Добавить касание». Эйс и ошибка подачи записываются одной кнопкой. Оценки: <b>++</b> идеально, <b>+</b> положительно, <b>/</b> нейтрально, <b>−</b> плохо, <b>=</b> ошибка.</li><li><b>Очко:</b> завершите розыгрыш кнопкой команды. Если ошиблись — отмените касание или откройте розыгрыш в журнале для исправления.</li><li><b>Отчёт:</b> смотрите статистику, передачи и карты; сохраняйте JSON-копию матча после игры. Видео и координаты — необязательные данные.</li></ol></details>
+<header class="top"><div class="row"><div><h1>VolleyScout <span class="brand-small">/ Питерский Скаут</span></h1><div class="tag">LIVE • протокол матча • статистика · сборка 2026-12-12-p4.0-r33</div><div id="connectionStatus" class="tag" role="status">Данные сохраняются на устройстве</div><div id="cloudSyncIndicator" class="tag" role="status" hidden></div></div><div class="score" id="score">0 : 0</div><div id="server">Подаёт: —</div><div id="scoreTeams" class="tag"></div></div></header><nav class="nav app-nav" aria-label="Разделы VolleyScout"><button type="button" class="screen-tab" id="tabSetup">Составы</button><button type="button" class="screen-tab" id="tabLive">LIVE-матч</button><button type="button" class="screen-tab" id="tabAnalysis">Аналитика</button><button type="button" class="screen-tab" id="tabLibrary">Библиотека</button></nav><div class="section-nav" id="screenLinks"></div><p id="message" role="status" aria-live="polite"></p><div id="writerNotice" role="status" class="panel" style="border-color:#d6a033">Проверка права записи…</div><div id="saveState" role="status" class="panel" style="padding:6px 12px">Хранилище открывается…</div><details class="panel" id="backupPanel"><summary>Резервная копия вне браузера</summary><div class="controls"><button id="backupConfirmed" class="secondary" disabled>Скачать подтверждённую копию JSON</button><button id="backupAll" class="secondary" disabled>Выгрузить аварийный пакет</button><button id="restoreAll" class="secondary" disabled>Восстановить аварийный пакет</button><input id="restoreFile" type="file" accept=".json,application/json" hidden></div><p id="backupNotice" class="muted" role="status">Копия вне браузера защищает от удаления данных сайта. Скачивайте её после каждой партии.</p></details><div id="recoveryPanel" class="panel" hidden><b>Конфликт сохранений: автоматическое объединение запрещено.</b><p>Закройте все старые вкладки, выгрузите обе версии и выберите нужную копию для восстановления.</p><div class="controls"><button id="exportRecovery" class="secondary">Выгрузить исходные версии</button><button id="exportLegacyMatch" class="secondary">JSON старого матча</button><button id="exportV4Match" class="secondary">JSON версии v4</button><button id="exportCurrentMatch" class="secondary">JSON текущего матча</button><button id="exportConfirmedMatch" class="secondary">JSON подтверждённого матча</button><button id="keepCurrentMatch" class="secondary">Сохранить обе версии и продолжить с текущей</button></div></div><div id="legacyWarning" role="status" class="panel" hidden></div><div id="demoNotice" class="panel" hidden><strong>Сейчас открыт демонстрационный состав.</strong> Для настоящего матча заполните обе заявки и создайте матч. Демо можно свободно пробовать — оно не связано с официальным протоколом. <button id="startRealMatch" class="secondary" type="button">Перейти к составам</button></div><details class="panel" id="coachHelp"><summary><strong>Как вести матч — короткая инструкция</strong></summary><ol class="helpSteps"><li><b>Составы:</b> введите обе команды (номер, имя, роль), нажмите «Подготовить расстановку» и «Создать матч».</li><li><b>LIVE:</b> выберите игрока на площадке → элемент → оценку → «Добавить касание». Эйс и ошибка подачи записываются одной кнопкой. Оценки: <b>++</b> идеально, <b>+</b> положительно, <b>/</b> нейтрально, <b>−</b> плохо, <b>=</b> ошибка.</li><li><b>Очко:</b> завершите розыгрыш кнопкой команды. Если ошиблись — отмените касание или откройте розыгрыш в журнале для исправления.</li><li><b>Отчёт:</b> смотрите статистику, передачи и карты; сохраняйте JSON-копию матча после игры. Видео и координаты — необязательные данные.</li></ol></details>
 <section class="panel" id="setup"><div class="row"><h2>Команды и заявка игроков</h2><button type="button" class="secondary" id="toggleSetup">Свернуть настройки</button></div><div id="setupContents"><div class="controls" id="teamLibraryControls"><button type="button" class="secondary" id="openTeamLibrary">База команд: создать / изменить</button></div><dialog id="teamDialog" aria-label="Редактор сохранённых команд"><h2>База команд</h2><p class="muted">Создайте команду заранее: она останется в этом браузере и будет доступна для следующих матчей. Для переноса на другое устройство используйте JSON-экспорт матча.</p><label>Сохранённая команда <select id="librarySelect"></select></label><div class="controls"><button type="button" class="secondary" id="libraryNew">Новая</button><button type="button" class="secondary" id="libraryDelete">Удалить выбранную</button></div><label>Название команды <input id="libraryName" placeholder="Название"></label><label>Состав игроков <textarea rows="9" id="libraryRoster" placeholder="1, Иван Иванов, связующий"></textarea></label><div class="controls"><label>Цвет формы <input type="color" id="libraryFieldColor" value="#ffffff"></label><label>Цвет либеро <input type="color" id="libraryLiberoColor" value="#ffc78b"></label></div><div class="controls"><button type="button" class="primary" id="librarySave">Сохранить команду</button><button type="button" class="secondary" id="libraryClose">Закрыть</button></div></dialog><dialog id="rosterDialog" aria-label="Редактор игроков"><h2 id="rosterDialogTitle">Игроки</h2><p class="muted">Введите номер, фамилию и роль. Пустые строки не сохраняются.</p><div class="roster-table-head"><span>№</span><span>Имя / фамилия</span><span>Амплуа</span><span></span></div><div id="rosterRows"></div><p id="rosterDialogStatus" class="muted" role="status"></p><div class="roster-dialog-actions"><button type="button" id="addRosterRow" class="secondary">＋ Игрок</button><button type="button" id="saveRosterRows" class="primary">Готово</button><button type="button" id="cancelRosterRows" class="secondary">Отмена</button></div></dialog><p class="muted">Одна строка — один игрок: номер, фамилия и имя, роль. Амплуа можно не задавать в заявке: выберите их в расстановке. Либеро отметьте в заявке. Можно вставить список из Excel, ввести текст или использовать редактор игроков. После ввода заявки распределите шесть полевых игроков по зонам 1–6. Либеро в стартовую шестёрку не включается. Настройка создаёт новый матч после подтверждения.</p><div class="courts"><div class="roster-card roster-a"><div class="team-load"><select aria-label="Команда А из базы" id="savedTeamA"></select><button type="button" class="secondary" id="loadTeamA">Загрузить</button></div><label>Команда А <input id="teamA" value="Рубеж" style="width:100%;padding:8px"></label><div class="controls"><label>Форма <input id="fieldColorA" type="color" value="#ffffff"></label><label>Либеро <input id="liberoColorA" type="color" value="#ffc78b"></label><button type="button" class="secondary" id="saveTeamA">Сохранить в базу</button></div><div class="roster-input-tools"><button type="button" class="secondary" id="editRosterA">Редактор игроков</button><span id="rosterCountA" class="muted" aria-live="polite"></span></div><textarea id="rosterA" rows="8" aria-label="Заявка команды A" style="width:100%;margin-top:8px"></textarea></div><div class="roster-card roster-b"><div class="team-load"><select aria-label="Команда Б из базы" id="savedTeamB"></select><button type="button" class="secondary" id="loadTeamB">Загрузить</button></div><label>Команда Б <input id="teamB" value="Соперник" style="width:100%;padding:8px"></label><div class="controls"><label>Форма <input id="fieldColorB" type="color" value="#ffffff"></label><label>Либеро <input id="liberoColorB" type="color" value="#ffc78b"></label><button type="button" class="secondary" id="saveTeamB">Сохранить в базу</button></div><div class="roster-input-tools"><button type="button" class="secondary" id="editRosterB">Редактор игроков</button><span id="rosterCountB" class="muted" aria-live="polite"></span></div><textarea id="rosterB" rows="8" aria-label="Заявка команды B" style="width:100%;margin-top:8px"></textarea></div></div><div class="controls"><label>Формат матча <select id="bestOf"><option value="5">До 3 побед (5 партий)</option><option value="3">До 2 побед (3 партии)</option></select></label><label>Первая подача <select id="firstServer"><option value="a">Команда А</option><option value="b">Команда Б</option></select></label></div><div class="controls"><label>Схема А <select id="systemA"><option value="free">Свободная</option><option value="5-1">5–1</option><option value="4-2">4–2</option></select></label><label>Схема Б <select id="systemB"><option value="free">Свободная</option><option value="5-1">5–1</option><option value="4-2">4–2</option></select></label></div><p class="muted">Схема определяет основного связующего по заданным амплуа. Свободный режим оставляет все роли гибкими.</p><div id="lineupEditor" class="courts" style="margin:12px 0"></div><div class="setup-actions"><button class="secondary" id="prepareLineup">1. Подготовить расстановку</button><button class="primary" id="createMatch">2. Создать матч</button></div></div></section><section class="panel" id="sets"><div class="row"><h2>Партии матча</h2><strong id="matchScore">0 : 0 по партиям</strong><span id="setNumber">Партия 1</span><button class="secondary" id="nextSet">Начать следующую партию</button></div><button id="finishIncompleteSetup" class="secondary" hidden>Завершить неполный матч по решению судьи</button><p class="muted" id="setsHistory">Пока партий нет</p><div id="nextSetEditor" hidden><h3>Расстановка следующей партии</h3><p class="muted">Выберите по одному игроку в каждую зону. Состав можно менять перед каждой партией.</p><div class="controls"><label>Схема А <select id="nextSystemA"><option value="free">Свободная</option><option value="5-1">5–1</option><option value="4-2">4–2</option></select></label><label>Схема Б <select id="nextSystemB"><option value="free">Свободная</option><option value="5-1">5–1</option><option value="4-2">4–2</option></select></label></div><div class="courts" id="nextSetLineups"></div><div class="controls"><label>Первая подача <select id="nextServer"><option value="a">Команда А</option><option value="b">Команда Б</option></select></label><button class="primary" id="confirmNextSet">Начать партию</button><button class="secondary" id="cancelNextSet">Отмена</button></div></div><p class="muted">В решающей партии потребуется выбрать первую подачу. Стороны автоматически меняются при достижении 8 очков в решающей партии.</p></section><div id="liveWorkspace" class="live-workspace"><div id="mobileQuick" aria-label="Быстрые действия матча"><button id="mobileAdd" type="button">Касание</button><button id="mobileUndo" type="button">Отмена</button><button id="mobileWinA" type="button">Очко А</button><button id="mobileWinB" type="button">Очко Б</button></div><div class="live-toolbar"><div class="live-toolbar-score"><strong id="workspaceScore">0 : 0</strong><span id="workspaceServer" class="muted"></span></div><div class="live-toolbar-actions"><button type="button" id="compactMode" class="secondary" aria-pressed="false">Компактный экран</button><button type="button" id="fastMode" class="secondary" aria-pressed="false">Быстрый режим: выкл.</button><button type="button" id="compactToolsOpen" class="secondary" aria-haspopup="dialog">Разделы матча</button><button type="button" id="jumpSubs" class="secondary">Замены</button><button type="button" id="jumpJournal" class="secondary">События</button><button type="button" id="jumpSets" class="secondary">Партии</button><button type="button" id="quickUndoEvent" class="secondary" title="Отменить действие (Ctrl/⌘+Z)" disabled>↶ Отмена</button><button type="button" id="quickRedoEvent" class="secondary" title="Повторить действие (Ctrl/⌘+Shift+Z)" disabled>↷ Повтор</button><button type="button" id="proMode" class="secondary" aria-pressed="false">PRO: коды</button></div></div><dialog id="compactTools" aria-label="Разделы матча"><h2>Разделы матча</h2><div class="controls"><button id="compactSubs" type="button" class="secondary">Замены и либеро</button><button id="compactJournal" type="button" class="secondary">События и карточки</button><button id="compactSets" type="button" class="secondary">Партии</button><button id="compactVideo" type="button" class="secondary">Видео</button><button id="compactToolsClose" type="button" class="secondary">Закрыть</button></div></dialog><div class="court-column"><section class="panel" id="courtSection"><div class="row"><h2>Площадка и игроки</h2><span class="muted">Выберите игрока → нажмите 1–6 для быстрой записи касания</span></div><div class="court-legend" aria-label="Обозначения игроков"><span><i class="legend-setter"></i> С — связующий</span><span><i class="legend-libero"></i> Л — либеро</span><span>К — капитан</span></div><button id="finishIncompleteLive" class="secondary" hidden>Завершить неполный матч по решению судьи</button><div id="courtSwitchNotice" class="selected-info" role="status" hidden></div><div class="courts" id="courts"></div><a class="mobile-jump" href="#touchSection">↓ К записи касания</a></section>
 </div><div class="entry-column"><section class="panel" id="proPanel" hidden aria-label="Профессиональный ввод"><div class="row"><strong>PRO · Кодовый ввод</strong><span id="proContext" class="muted"></span></div><div class="pro-mode-actions"><button type="button" class="secondary" id="proFocus" aria-pressed="false">Свернуть сенсорный ввод</button><button type="button" class="secondary" id="proFocusCode">К кодам (F2)</button><button type="button" class="secondary" id="proShortcutsOpen" aria-haspopup="dialog">Горячие клавиши</button>
 <dialog id="proShortcutsDialog" aria-labelledby="proShortcutsTitle">
@@ -114,7 +114,7 @@ main{display:block;max-width:1440px;padding:14px}
 </div></dialog></div><div id="proPlayers" aria-label="Игроки на площадке"></div><label for="proCodes">Коды касаний и победитель</label><textarea id="proCodes" rows="2" maxlength="2048" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="a1s+ b6r# b3p+ b4a#@5:p >b"></textarea><p id="proDraftState" class="muted" aria-live="polite"></p><div class="controls"><button type="button" id="proPreview" class="secondary">Проверить</button><button type="button" id="proApply" class="primary" disabled>Записать (Ctrl+Enter)</button><button type="button" id="proClear" class="secondary">Очистить ввод</button></div><p id="proStatus" role="status" aria-live="polite" class="muted">Сначала проверьте коды.</p><ol id="proPreviewList" hidden></ol><div id="proSequenceWarning" class="pro-error" hidden><p id="proSequenceText" role="status" aria-live="polite"></p><label><input id="proSequenceAccept" type="checkbox"> Подтверждаю запись с пропущенным касанием соперника или неполными данными</label></div><details><summary>Справочник кодов</summary><p class="muted">a/b — команда, номер игрока, s/r/p/a/b/d — подача / приём / передача / атака / блок / защита. Оценки # = идеально (++), +, /, -, =, !. Необязательные @1…9 — зона; :p / :e / :i — очко / ошибка / в игре (только подача, атака, блок). &gt;a или &gt;b в конце — завершить розыгрыш. Без победителя касания добавляются в черновик. Например a1s+ b6r# b3p+ b4a#@5:p &gt;b. Формат VolleyScout, не DVW. Ctrl+Enter записывает только проверенный ввод; Ctrl+Shift+Enter проверяет. Оценка сама по себе не назначает очко.</p></details><div class="pro-journal"><strong>Текущий розыгрыш</strong><ol id="proJournal" aria-label="Касания текущего розыгрыша"></ol></div></section><section class="panel" id="touchSection"><h2>Запись касания</h2><div id="selection" class="selected-info">Сначала выберите игрока</div><div id="livePositionRow" class="position-row" hidden><label>Амплуа <select id="livePosition"></select></label><button type="button" class="secondary" id="saveLivePosition">Изменить</button></div><div class="actions" id="actions"></div><p class="muted" id="nextSkillHint" hidden></p><p class="muted" id="fastHint" hidden>Выберите игрока → действие → оценку. Оценка сразу записывает касание. Для ввода направления выключите быстрый режим.</p><div style="margin-top:12px"><b>Оценка</b><div class="choices" id="qualities"></div></div><div style="margin-top:12px"><b id="zonesHeading">Куда направлен мяч</b><div class="choices" id="zones"></div><details class="zone-details" id="seamDetails"><summary>Стыки зон <span id="seamSelected"></span></summary><div class="choices" id="seamZones"></div></details></div><div id="touchResultOptions" hidden class="controls" style="margin-top:10px"><label>Результат действия <select id="touchResult"><option value="">Не определён</option><option value="point">Очко</option><option value="inplay">Продолжение розыгрыша</option><option value="error">Ошибка</option></select></label><span class="muted">Для точного процента эффективности отметьте результат каждого действия.</span></div><div id="blockOptions" hidden class="controls"><label>Блокирующий 2 <select id="blockPartner2"></select></label><label>Блокирующий 3 <select id="blockPartner3"></select></label><small>Основному игроку — исход, партнёрам — участие в блоке. Одно командное касание.</small></div><div id="attackOptions" hidden><label>Вид атаки <select id="attackType"><option value="">Не указан</option><option value="power">Силовая</option><option value="tip">Скидка</option><option value="roll">Накат</option><option value="other">Другое</option></select></label></div><div id="passOptions" hidden class="controls" style="margin-top:10px"><label>Тип передачи <select id="passType"><option value="быстро">Быстро</option><option value="высоко">Высоко</option><option value="иное">Иное</option><option value="узко">Узко</option><option value="широко">Широко</option></select></label><label>Комбинация <select id="combination"><option value="">Без комбинации</option><option value="вход в зону">Вход в зону</option><option value="забегание за голову">Забегание за голову</option></select></label></div><details class="mapInput" style="margin-top:8px"><summary>Точные координаты мяча (необязательно)</summary><p class="muted">Для настоящей карты отметьте координаты на схеме. Если не отмечены, программа не придумывает их по номеру зоны.</p><div class="controls"><button id="pointModeOrigin" type="button" class="secondary">Откуда</button><button id="pointModeTarget" type="button" class="secondary">Куда</button><button id="clearPoint" type="button" class="secondary">Сбросить точки</button></div><svg id="coordCourt" class="volleyMap" viewBox="0 0 300 450" role="img" aria-label="Схема поля для выбора точки"><rect width="300" height="450" fill="#d7f1ec" stroke="#165c6a" stroke-width="5"/><path d="M0 225H300 M100 0V450 M200 0V450" stroke="#5b9ca0" stroke-width="2"/><g fill="#2d6670" font-size="20" text-anchor="middle"><text x="50" y="118">4</text><text x="150" y="118">3</text><text x="250" y="118">2</text><text x="50" y="355">5</text><text x="150" y="355">6</text><text x="250" y="355">1</text></g><circle id="coordOriginDot" r="9" fill="#006fd6" stroke="white" stroke-width="3" visibility="hidden"/><circle id="coordTargetDot" r="9" fill="#e54b20" stroke="white" stroke-width="3" visibility="hidden"/></svg><p id="pointPreview" class="muted">Точки не выбраны</p></details><div class="rally-actions"><button class="primary" id="add">＋ Записать касание</button><button class="secondary" id="undoTouch">↶ Отменить касание</button></div><a class="mobile-jump" href="#courtSection">↑ К выбору следующего игрока</a><div class="muted" id="draft" aria-live="polite"></div></section>
 <section class="panel" id="finishSection"><h2>Очко и завершение розыгрыша</h2><div class="live-score" aria-live="polite"><strong id="liveScore">0 : 0</strong><span id="liveServer" class="muted"></span></div><div class="score-actions"><button class="primary" id="winA">Очко команде А</button><button class="primary" id="winB">Очко команде Б</button></div><button type="button" id="nextSetLive" class="primary" hidden>Начать следующую партию</button><div class="rally-actions quick-serve"><button class="secondary" id="quickAce">Эйс</button><button class="secondary" id="quickFault">Ошибка подачи</button></div><div class="rally-actions"><button type="button" class="secondary" id="undoEvent" disabled>↶ Отменить действие</button><button type="button" class="secondary" id="redoEvent" disabled>↷ Повторить действие</button></div><p class="muted">Последние 32 действия текущего матча сохраняются вместе с ним. Отмена и повтор доступны после подтверждения записи. При создании нового матча, открытии архива или обычном импорте история начинается заново.</p><details class="correction-tools"><summary>Исправить завершённый розыгрыш</summary><div class="rally-actions"><button class="secondary" id="undoLastRecordedTouch">Удалить последнее записанное касание</button><button class="secondary" id="undoRally">Отменить розыгрыш</button></div></details><p class="muted">При завершении розыгрыша счёт и переход вычисляются автоматически. Уточнение уже записанных касаний доступно в журнале.</p></section>
 </div><div class="live-tools"><section class="panel" id="subsSection"><h2>Замены и либеро</h2><div class="controls"><select aria-label="Команда для замены" id="side"><option value="a">Рубеж</option><option value="b">Соперник</option></select><select aria-label="Вид замены" id="operation"><option value="substitution">Замена игрока</option><option value="enter">Выход либеро</option><option value="exit">Возврат игрока вместо либеро</option><option value="switch">Замена либеро на второго</option><option value="redesignate">Переназначить либеро</option></select><select aria-label="Выбывающий игрок" id="out"></select><select aria-label="Входящий игрок" id="incoming"></select><label id="subPositionRow">Амплуа входящего <select id="subPosition"></select></label><button class="secondary" id="apply">Применить</button></div><p class="muted">Либеро может заменять игрока задней линии, включая зону 1 на приёме. Прямой обмен двух либеро не расходует обычную замену. При переходе на подачу или переднюю линию полевой игрок возвращается автоматически.</p></section>
-<section class="panel" id="journalSection"><h2>Карточки, ошибки и события</h2><div class="controls"><select aria-label="Команда события" id="journalSide"><option value="a">Команда А</option><option value="b">Команда Б</option></select><select aria-label="Вид события" id="journalKind"><option value="yellow">Жёлтая карточка</option><option value="red">Красная карточка</option><option value="expulsion">Удаление</option><option value="disqualification">Дисквалификация</option><option value="injury">Травма</option><option value="illness">Болезнь</option><option value="fault">Ошибка / нарушение</option><option value="timeout">Тайм-аут</option><option value="note">Заметка</option></select><select aria-label="Игрок события" id="journalPlayer"></select><label id="sanctionReplacementRow" hidden>Обязательная замена <select id="sanctionReplacement"></select></label><p class="muted" id="sanctionHint" hidden></p><input id="journalNote" placeholder="Описание события (необязательно)"><button class="secondary" id="journalAdd">Записать в журнал</button></div><p class="muted">Жёлтая карточка — предупреждение без очка. Красная — штрафное очко и право подачи сопернику автоматически. Удаление — до конца партии, дисквалификация — до конца матча. Для полевого игрока на площадке выберите законную замену. Если обычная замена невозможна, доступны исключительная замена или завершение партии по решению судьи при отсутствии замены.</p></section><details class="panel videoPanel" id="videoSection"><summary>Видеоразбор — необязательный модуль</summary><p class="muted">Выберите локальную видеозапись. Время проигрывания будет сохраняться с касаниями. Сам видеофайл не загружается на сервер и не включается в резервную копию; при повторном открытии его нужно выбрать снова.</p><input type="file" id="videoFile" accept="video/*"><video id="videoPlayer" controls playsinline preload="metadata"></video><div class="controls"><button class="secondary" id="videoBack" type="button">−5 сек</button><button class="secondary" id="videoForward" type="button">+5 сек</button><button class="secondary" id="videoSlow" type="button">0,5×</button><button class="secondary" id="videoNormal" type="button">1×</button><button class="secondary" id="videoJumpLast" type="button">К последнему касанию</button></div><p class="muted" id="videoInfo">Видео не выбрано</p><details id="videoAlignment"><summary>Синхронизация видеозаписи</summary><p class="muted">Передвиньте видео к известному касанию и выберите это касание в подборке. При замене записи текущая поправка обнуляется. Её можно запомнить и явно восстановить для этой записи и той же версии матча. Журнал не меняется. Положительное число означает, что действие в записи показано позже метки.</p><div class="controls"><label>Поправка, с <input type="number" step="any" id="videoOffset" value="0" inputmode="decimal" style="width:7em"></label><button id="videoOffsetApply" type="button" class="secondary">Применить</button><button id="videoOffsetAnchor" type="button" class="secondary">Совместить с выбранным эпизодом</button><button id="videoOffsetReset" type="button" class="secondary">Обнулить</button><button id="videoOffsetSave" type="button" class="secondary">Запомнить для записи</button><button id="videoOffsetRestore" type="button" class="secondary">Восстановить поправку</button><button id="videoOffsetForget" type="button" class="secondary">Удалить сохранённую</button></div><p id="videoOffsetStatus" role="status" class="muted"></p></details><details id="videoCollections"><summary>Сохранённые видеоподборки</summary><div class="controls"><label>Подборка <select id="videoCollectionsSelect"></select></label><button id="videoCollectionsLoad" class="secondary" type="button">Открыть</button><button id="videoCollectionsDelete" class="secondary" type="button">Удалить</button><button id="videoCollectionsImport" class="secondary" type="button">Открыть JSON</button><input id="videoCollectionsFile" type="file" accept=".json,application/json" hidden></div><p id="videoCollectionsStatus" role="status" class="muted"></p></details><section id="playlistPanel" hidden aria-label="Плейлист видеоэпизодов"><h3>Видеоэпизоды</h3><p class="muted">Выборка из поиска действий. Используйте видеозапись всего текущего матча, с которой были получены метки. По умолчанию: 3 секунды до метки и 5 после. Уточните границы для каждого эпизода и скачайте монтажный список; правки не меняют метки матча. Сохраните подборку, чтобы вернуться к ней после закрытия. CSV не содержит видео.</p><label>Эпизод <select id="playlistSelect"></select></label><div class="controls"><button id="playlistPrev" class="secondary" type="button">Предыдущий</button><button id="playlistPlay" class="primary" type="button">Воспроизвести эпизод</button><button id="playlistNext" class="secondary" type="button">Следующий</button><button id="playlistClear" class="secondary" type="button">Закрыть список</button></div><div class="controls"><label>Начало, с <input type="number" id="playlistStart" min="0" step="any" inputmode="decimal" style="width:7em"></label><label>Конец, с <input type="number" id="playlistEnd" min="0" step="any" inputmode="decimal" style="width:7em"></label><button id="playlistApply" class="secondary" type="button">Применить границы</button><button id="playlistReset" class="secondary" type="button">Сбросить границы</button><button id="playlistCsv" class="secondary" type="button">Скачать монтажный CSV</button></div><div class="controls"><button id="playlistUp" type="button" class="secondary">Выше</button><button id="playlistDown" type="button" class="secondary">Ниже</button><button id="playlistRemove" type="button" class="secondary">Убрать эпизод</button></div><div class="controls"><label>Название <input id="playlistName" maxlength="80"></label><label>Назначение <select id="playlistKind"><option value="custom">Разбор матча</option><option value="player">Индивидуальный отчёт</option><option value="coach">Тактический отчёт</option></select></label><button id="playlistSave" class="secondary" type="button">Сохранить подборку</button><button id="playlistJson" class="secondary" type="button">Скачать JSON подборки</button></div><details id="playlistMedia"><summary>Экспорт видеофайла</summary><p class="muted">Создаёт файл на этом устройстве: до 720p, до 30 эпизодов и 180 секунд за экспорт с лимитом файла 64 МиБ. Для длинных роликов приложение ограничивает битрейт: на движении качество может быть ниже. MP4 и исходный звук доступны только в браузерах, поддерживающих нужный кодек. Для сборного ролика выставьте порядок и уберите лишние эпизоды. Исходная запись не изменяется.</p><div class="controls"><label>Формат <select id="playlistFormat"></select></label><label><input id="playlistAudio" type="checkbox"> Включить исходный звук</label><button id="playlistClip" class="secondary" type="button">Скачать текущий клип</button><button id="playlistMontage" class="secondary" type="button">Скачать сборный ролик</button><button id="playlistCancelRender" class="secondary" type="button" disabled>Отменить экспорт</button></div><progress id="playlistRenderProgress" aria-label="Экспорт видео" max="1" value="0" hidden></progress><p id="playlistRenderStatus" role="status" class="muted"></p></details><p id="playlistTrimStatus" role="status" class="muted"></p><p id="playlistStatus" role="status" class="muted"></p></section></details></div></div><section class="panel" id="eventSearchSection"><div class="row"><h2>Поиск игровых действий</h2><button type="button" class="secondary" id="eventCsv" disabled>CSV выборки</button><button type="button" class="secondary" id="eventBuildPlaylist" disabled>Видеоэпизоды выборки</button><button type="button" class="secondary" id="videoCollectionsOpen">Мои видеоподборки</button></div><div class="event-filters"><label>Партия<select id="eventSet"></select></label><label>Команда<select id="eventSide"><option value="">Все</option><option value="a">А</option><option value="b">Б</option></select></label><label>Игрок<select id="eventPlayer"></select></label><label>Элемент<select id="eventSkill"><option value="">Все</option><option>Подача</option><option>Приём</option><option>Передача</option><option>Атака</option><option>Блок</option><option>Защита</option></select></label><label>Оценка<select id="eventQuality"><option value="">Все</option><option>++</option><option>+</option><option>/</option><option>-</option><option>=</option><option>!</option></select></label><label>Исход<select id="eventResult"><option value="">Все</option><option value="point">Очко</option><option value="error">Ошибка</option><option value="inplay">В игре</option><option value="ambiguous">Спорный</option></select></label><label>Расстановка<select id="eventRotation"><option value="">Все</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label><label class="event-check"><input type="checkbox" id="eventVideo"> Только с видеометкой</label></div><p id="eventCount" class="muted" role="status"></p><div class="event-table-scroll" tabindex="0" role="region" aria-label="Найденные действия"><table id="eventTable"><thead><tr><th>Партия / №</th><th>Игрок</th><th>Элемент</th><th>Оценка</th><th>Исход</th><th>Зона / R</th><th>Счёт</th><th>Действия</th></tr></thead><tbody id="eventRows"></tbody></table></div><div class="controls"><button id="eventPrev" type="button" class="secondary">Назад</button><span id="eventPage" class="muted"></span><button id="eventNext" type="button" class="secondary">Далее</button><button id="eventReset" type="button" class="secondary">Сброс фильтров</button></div></section><section class="panel" id="reportSection"><div class="row"><h2>Профессиональный отчёт</h2><button id="reportCsv" class="secondary" type="button" disabled>CSV отчёта</button></div><details class="panel" id="reportPresets"><summary>Шаблоны отчётов</summary>
+<section class="panel" id="journalSection"><h2>Карточки, ошибки и события</h2><div class="controls"><select aria-label="Команда события" id="journalSide"><option value="a">Команда А</option><option value="b">Команда Б</option></select><select aria-label="Вид события" id="journalKind"><option value="yellow">Жёлтая карточка</option><option value="red">Красная карточка</option><option value="expulsion">Удаление</option><option value="disqualification">Дисквалификация</option><option value="injury">Травма</option><option value="illness">Болезнь</option><option value="fault">Ошибка / нарушение</option><option value="timeout">Тайм-аут</option><option value="note">Заметка</option></select><select aria-label="Игрок события" id="journalPlayer"></select><label id="sanctionReplacementRow" hidden>Обязательная замена <select id="sanctionReplacement"></select></label><p class="muted" id="sanctionHint" hidden></p><input id="journalNote" placeholder="Описание события (необязательно)"><button class="secondary" id="journalAdd">Записать в журнал</button></div><p class="muted">Жёлтая карточка — предупреждение без очка. Красная — штрафное очко и право подачи сопернику автоматически. Удаление — до конца партии, дисквалификация — до конца матча. Для полевого игрока на площадке выберите законную замену. Если обычная замена невозможна, доступны исключительная замена или завершение партии по решению судьи при отсутствии замены.</p></section><details class="panel videoPanel" id="videoSection"><summary>Видеоразбор — необязательный модуль</summary><p class="muted">Выберите локальную видеозапись. Время проигрывания будет сохраняться с касаниями. Сам видеофайл не загружается на сервер и не включается в резервную копию; при повторном открытии его нужно выбрать снова.</p><input type="file" id="videoFile" accept="video/*"><details id="videoCameras"><summary>Камеры матча · до 4 записей</summary><p class="muted">Файлы остаются на устройстве до закрытия страницы. Каждая камера имеет свою привязку к меткам матча. Новая камера не связана с метками: откройте запись, задайте синхронизацию или явно подтвердите общий таймкод. Для монтажа можно назначить камеру каждому эпизоду. Назначения действуют до закрытия страницы и не включаются в сохранённую подборку.</p><div class="controls"><button id="videoCameraPin" type="button" class="secondary">Добавить текущую камеру</button><label>Добавить файлы <input id="videoCameraFiles" type="file" accept="video/*" multiple></label><label>Камера <select id="videoCameraSelect"></select></label><button id="videoCameraOpen" type="button" class="secondary">Переключить</button><button id="videoCameraRemove" type="button" class="secondary">Убрать из списка</button><button id="videoCameraSameTime" type="button" class="secondary">Подтвердить общий таймкод</button></div><p id="videoCameraStatus" role="status" class="muted"></p></details><video id="videoPlayer" controls playsinline preload="metadata"></video><div class="controls"><button class="secondary" id="videoBack" type="button">−5 сек</button><button class="secondary" id="videoForward" type="button">+5 сек</button><button class="secondary" id="videoSlow" type="button">0,5×</button><button class="secondary" id="videoNormal" type="button">1×</button><button class="secondary" id="videoJumpLast" type="button">К последнему касанию</button></div><p class="muted" id="videoInfo">Видео не выбрано</p><details id="videoAlignment"><summary>Синхронизация видеозаписи</summary><p class="muted">Передвиньте видео к известному касанию и выберите это касание в подборке. При замене записи текущая поправка обнуляется. Её можно запомнить и явно восстановить для этой записи и той же версии матча. Журнал не меняется. Положительное число означает, что действие в записи показано позже метки. Для постепенного расхождения выберите два известных касания, выставьте видео на каждое и нажмите «Точка 1», затем «Точка 2». Лучше выбирать далеко разнесённые точки. Для обрезанной записи используйте интервалы ниже. Эпизоды в пропусках или пересекающие границы интервала не воспроизводятся и не экспортируются без уточнения.</p><div class="controls"><label>Поправка, с <input type="number" step="any" id="videoOffset" value="0" inputmode="decimal" style="width:7em"></label><button id="videoOffsetApply" type="button" class="secondary">Применить</button><button id="videoOffsetAnchor" type="button" class="secondary">Совместить с выбранным эпизодом</button><button id="videoOffsetReset" type="button" class="secondary">Обнулить</button><button id="videoAnchorFirst" type="button" class="secondary">Точка 1</button><button id="videoAnchorSecond" type="button" class="secondary">Точка 2 · исправить дрейф</button><button id="videoOffsetSave" type="button" class="secondary">Запомнить для записи</button><button id="videoOffsetRestore" type="button" class="secondary">Восстановить поправку</button><button id="videoOffsetForget" type="button" class="secondary">Удалить сохранённую</button></div><p id="videoOffsetStatus" role="status" class="muted"></p><details id="videoSegments"><summary>Монтажные разрывы · интервалы</summary><p class="muted">Одна строка на непрерывный фрагмент: начало и конец по меткам матча; начало и конец в видео (секунды, через пробел). Например: 0 120 0 120 и следующая строка 180 300 120 240. Не покрытые интервалы считаются отсутствующими. Можно задать до 30 фрагментов одной записи. Применение заменяет постоянную поправку.</p><label>Интервалы <textarea id="videoSegmentRows" rows="4" placeholder="0 120 0 120&#10;180 300 120 240" spellcheck="false"></textarea></label><div class="controls"><button id="videoSegmentApply" type="button" class="secondary">Применить интервалы</button></div><p id="videoSegmentStatus" class="muted" role="status"></p></details></details><details id="videoCollections"><summary>Сохранённые видеоподборки</summary><div class="controls"><label>Подборка <select id="videoCollectionsSelect"></select></label><button id="videoCollectionsLoad" class="secondary" type="button">Открыть</button><button id="videoCollectionsDelete" class="secondary" type="button">Удалить</button><button id="videoCollectionsImport" class="secondary" type="button">Открыть JSON</button><input id="videoCollectionsFile" type="file" accept=".json,application/json" hidden></div><p id="videoCollectionsStatus" role="status" class="muted"></p></details><section id="playlistPanel" hidden aria-label="Плейлист видеоэпизодов"><h3>Видеоэпизоды</h3><p class="muted">Выборка из поиска действий. Используйте видеозапись всего текущего матча, с которой были получены метки. По умолчанию: 3 секунды до метки и 5 после. Уточните границы для каждого эпизода и скачайте монтажный список; правки не меняют метки матча. Сохраните подборку, чтобы вернуться к ней после закрытия. CSV не содержит видео.</p><label>Эпизод <select id="playlistSelect"></select></label><div class="controls"><button id="playlistPrev" class="secondary" type="button">Предыдущий</button><button id="playlistPlay" class="primary" type="button">Воспроизвести эпизод</button><button id="playlistNext" class="secondary" type="button">Следующий</button><button id="playlistClear" class="secondary" type="button">Закрыть список</button></div><div class="controls"><label>Начало, с <input type="number" id="playlistStart" min="0" step="any" inputmode="decimal" style="width:7em"></label><label>Конец, с <input type="number" id="playlistEnd" min="0" step="any" inputmode="decimal" style="width:7em"></label><button id="playlistApply" class="secondary" type="button">Применить границы</button><button id="playlistReset" class="secondary" type="button">Сбросить границы</button><button id="playlistCsv" class="secondary" type="button">Скачать монтажный CSV</button></div><div class="controls"><button id="playlistUp" type="button" class="secondary">Выше</button><button id="playlistDown" type="button" class="secondary">Ниже</button><button id="playlistRemove" type="button" class="secondary">Убрать эпизод</button></div><div class="controls"><label>Название <input id="playlistName" maxlength="80"></label><label>Назначение <select id="playlistKind"><option value="custom">Разбор матча</option><option value="player">Индивидуальный отчёт</option><option value="coach">Тактический отчёт</option></select></label><button id="playlistSave" class="secondary" type="button">Сохранить подборку</button><button id="playlistJson" class="secondary" type="button">Скачать JSON подборки</button></div><details id="playlistMedia"><summary>Экспорт видеофайла</summary><div class="controls"><label>Камера для выбранного эпизода <select id="playlistCamera"></select></label></div><p id="playlistCameraStatus" class="muted" role="status"></p><details id="cameraCompare"><summary>Сравнить два ракурса эпизода</summary><p class="muted">Текущая и другая синхронизированная камера. Обе должны полностью покрывать границы эпизода. Просмотр без звука, с общей шкалой матча; не является покадровой синхронизацией.</p><div class="controls"><label>Вторая камера <select id="cameraCompareSelect"></select></label><button id="cameraCompareOpen" type="button" class="secondary">Открыть сравнение</button><button id="cameraCompareClose" type="button" class="secondary">Закрыть</button></div><div id="cameraComparePanel" hidden><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:8px"><div><p id="cameraCompareNameA" class="muted"></p><video id="cameraCompareA" muted playsinline preload="auto" style="width:100%;background:#000"></video></div><div><p id="cameraCompareNameB" class="muted"></p><video id="cameraCompareB" muted playsinline preload="auto" style="width:100%;background:#000"></video></div></div><div class="controls"><button id="cameraComparePlay" class="primary" type="button">Играть вместе</button><button id="cameraComparePause" class="secondary" type="button">Пауза</button></div><label>Время эпизода <input id="cameraCompareTime" type="range" min="0" max="1" value="0" step="0.01" style="width:100%"></label></div><p id="cameraCompareStatus" class="muted" role="status"></p></details><p class="muted">По умолчанию используется текущая камера. Для монтажа из нескольких камер выключите звук. Для просмотра откройте нужную камеру; назначение влияет на экспорт и монтажный CSV, а не на проигрыватель. После закрытия страницы камеры назначаются заново.</p><p class="muted">Создаёт файл на этом устройстве: до 720p, до 30 эпизодов и 180 секунд за экспорт с лимитом файла 64 МиБ. Для длинных роликов приложение ограничивает битрейт: на движении качество может быть ниже. MP4 и исходный звук доступны только в браузерах, поддерживающих нужный кодек. Для сборного ролика выставьте порядок и уберите лишние эпизоды. Исходная запись не изменяется.</p><div class="controls"><label>Формат <select id="playlistFormat"></select></label><label><input id="playlistAudio" type="checkbox"> Включить исходный звук</label><button id="playlistClip" class="secondary" type="button">Скачать текущий клип</button><button id="playlistMontage" class="secondary" type="button">Скачать сборный ролик</button><button id="playlistCancelRender" class="secondary" type="button" disabled>Отменить экспорт</button></div><progress id="playlistRenderProgress" aria-label="Экспорт видео" max="1" value="0" hidden></progress><p id="playlistRenderStatus" role="status" class="muted"></p></details><p id="playlistTrimStatus" role="status" class="muted"></p><p id="playlistStatus" role="status" class="muted"></p></section></details></div></div><section class="panel" id="eventSearchSection"><div class="row"><h2>Поиск игровых действий</h2><button type="button" class="secondary" id="eventCsv" disabled>CSV выборки</button><button type="button" class="secondary" id="eventBuildPlaylist" disabled>Видеоэпизоды выборки</button><button type="button" class="secondary" id="videoCollectionsOpen">Мои видеоподборки</button></div><div class="event-filters"><label>Партия<select id="eventSet"></select></label><label>Команда<select id="eventSide"><option value="">Все</option><option value="a">А</option><option value="b">Б</option></select></label><label>Игрок<select id="eventPlayer"></select></label><label>Элемент<select id="eventSkill"><option value="">Все</option><option>Подача</option><option>Приём</option><option>Передача</option><option>Атака</option><option>Блок</option><option>Защита</option></select></label><label>Оценка<select id="eventQuality"><option value="">Все</option><option>++</option><option>+</option><option>/</option><option>-</option><option>=</option><option>!</option></select></label><label>Исход<select id="eventResult"><option value="">Все</option><option value="point">Очко</option><option value="error">Ошибка</option><option value="inplay">В игре</option><option value="ambiguous">Спорный</option></select></label><label>Расстановка<select id="eventRotation"><option value="">Все</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label><label class="event-check"><input type="checkbox" id="eventVideo"> Только с видеометкой</label></div><p id="eventCount" class="muted" role="status"></p><div class="event-table-scroll" tabindex="0" role="region" aria-label="Найденные действия"><table id="eventTable"><thead><tr><th>Партия / №</th><th>Игрок</th><th>Элемент</th><th>Оценка</th><th>Исход</th><th>Зона / R</th><th>Счёт</th><th>Действия</th></tr></thead><tbody id="eventRows"></tbody></table></div><div class="controls"><button id="eventPrev" type="button" class="secondary">Назад</button><span id="eventPage" class="muted"></span><button id="eventNext" type="button" class="secondary">Далее</button><button id="eventReset" type="button" class="secondary">Сброс фильтров</button></div></section><section class="panel" id="reportSection"><div class="row"><h2>Профессиональный отчёт</h2><button id="reportCsv" class="secondary" type="button" disabled>CSV отчёта</button></div><details class="panel" id="reportPresets"><summary>Шаблоны отчётов</summary>
 <p class="muted">Шаблон запоминает фильтры и группировку в этом браузере. Команды A/B обозначают стороны матча, а не названия команд. Номер партии и игрок не переносятся между матчами.</p>
 <div class="controls">
 <label>Название шаблона <input id="reportPresetName" maxlength="48" autocomplete="off"></label>
@@ -571,7 +571,7 @@ return {rows,filter,csv};
  // Converting an interchange file to a native match is a separate, optional
  // action. Restrict it to this app's explicit export profile and validate all
  // journal and on-court assertions before producing a standalone JSON.
- function toMatch(input,{encoding='utf-8'}={}){
+ async function toMatch(input,{encoding='utf-8'}={}){
   const summary=build(input,{encoding});
   const unsupported=summary.rawEvents.find(r=>r.type!=='lineup'||!/^[*a](?:P\d{2}>LUp|z[1-6](?:>LUp)?)$/.test(r.code));
   if(!summary.scoutProfile||unsupported)fail('DVW_NATIVE_UNSUPPORTED',unsupported);
@@ -656,7 +656,14 @@ return {rows,filter,csv};
   }catch{fail('DVW_NATIVE_UNSUPPORTED')}
   const original=input instanceof Uint8Array?input:new Uint8Array(input);
   if(encoding!=='utf-8'||original.length!==canonical.length||canonical.some((byte,i)=>original[i]!==byte))fail('DVW_NATIVE_UNSUPPORTED');
-  return {...match,teamNames};
+  // Same byte-identical DVW has stable IDs across reimports; different files
+  // no longer collide merely because their set and rally numbers coincide.
+  if(!globalThis.crypto?.subtle)fail('DVW_IDENTITY_UNAVAILABLE');
+  const digest=await globalThis.crypto.subtle.digest('SHA-256',canonical);
+  const sourceDvwSha256=Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('');
+  for(const set of match.sets)for(const e of set.events)if(e.type==='rally')e.id='dvw-'+sourceDvwSha256+'-'+e.id.slice(4);
+  M.validateSnapshot(match);
+  return {...match,teamNames,sourceDvwSha256};
  }
  return Object.freeze({build,toMatch,skills});
 });
@@ -700,7 +707,8 @@ return {rows,filter,csv};
   if(skill==='B'&&result==='error')fail('ошибка блока требует точного кода причины');
   if(result==='point'||result==='error'){
    const grade=result==='point'?'++':'=';
-   if(c.quality!==undefined&&c.quality!==grade)fail('оценка расходится с исходом касания');
+   if(c.quality===undefined||c.quality===null)fail('отсутствует оценка результативного касания');
+   if(c.quality!==grade)fail('оценка расходится с исходом касания');
    return analogGrades[grade];
   }
   if(!Object.hasOwn(analogGrades,c.quality))fail('неоднозначная оценка касания');
@@ -751,6 +759,7 @@ return {rows,filter,csv};
     for(const p of set.initial.rosters[side]){
      const original=byId[side].get(p.id);
      if(!original||roleOf(p)!==original.role)fail('изменение амплуа между партиями не поддерживается');
+     if(!/^\d{1,2}$/.test(String(p.number))||Number(p.number)!==original.number||field(p.name)!==original.name)fail('изменение имени или номера между партиями не поддерживается');
     }
    }
    const state=E.derive(set);
@@ -812,7 +821,7 @@ const phases=['serve','receive'];
 const rotate=value=>rotations.includes(value)?value:null;
 const skillOf=skill=>skill==='block'||skill==='Блок'?'block':skill==='dig'||skill==='Защита'?'dig':null;
 const counts=()=>({opportunities:0,wins:0,pct:null});
-const phaseRow=(ownRotation,opponentRotation)=>({ownRotation,opponentRotation,serve:counts(),receive:counts(),played:0,won:0});
+const phaseRow=(ownRotation,opponentRotation)=>({ownRotation,opponentRotation,serve:counts(),receive:counts(),played:0,won:0,clips:{serve:[],receive:[]}});
 function addPhase(row,phase,won){
  row.played++;if(won)row.won++;row[phase].opportunities++;if(won)row[phase].wins++;
 }
@@ -845,7 +854,10 @@ function analyze(match,engine,{side='a',set=null,ownRotation=null,opponentRotati
    const phase=r.before.serving===side?'serve':'receive',won=r.winner===side;
    const ownRow=getOrCreate(own,ownR,()=>phaseRow(ownR,null)),oppRow=getOrCreate(versus,oppR,()=>phaseRow(null,oppR));
    const pair=getOrCreate(matchups,JSON.stringify([ownR,oppR]),()=>phaseRow(ownR,oppR));
-   for(const row of [total,ownRow,oppRow,pair])addPhase(row,phase,won);
+   // One recorded anchor per rally; it may be a later action, not the rally start.
+   const index=r.contacts.findIndex(c=>Number.isFinite(c.videoTimeSec)&&c.videoTimeSec>=0),c=r.contacts[index];
+   const clip=c?{set:si+1,rally:ri+1,rallyId:r.id,index,side:c.side,playerId:c.playerId,skill:({serve:'Подача',receive:'Приём',set:'Передача',attack:'Атака',block:'Блок',dig:'Защита'})[c.skill]||c.skill,videoTimeSec:c.videoTimeSec}:null;
+   for(const row of [total,ownRow,oppRow,pair]){addPhase(row,phase,won);if(clip)row.clips[phase].push(clip)}
    let ambiguous=false;
    try{engine.validateTerminal(r.contacts);engine.validateContactSequence(r.contacts,r.before.onCourt)}catch{ambiguous=true}
    for(const [index,c] of r.contacts.entries()){
@@ -948,6 +960,78 @@ return {classify,entries,filter,aggregate,distribution};
 });
 
 </script>
+<script data-module="video-alignment">
+/* Two-point linear timebase calibration. Never rewrites original contact timestamps. */
+(function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.ScoutVideoAlignment=api})(typeof globalThis!=='undefined'?globalThis:this,function(){
+'use strict';
+const valid=m=>!!m&&Number.isFinite(m.offset)&&Math.abs(m.offset)<=86400&&Number.isFinite(m.scale)&&m.scale>=0.9&&m.scale<=1.1;
+function model(offset=0,scale=1){const m={offset,scale};if(!valid(m))throw Error('Недопустимая поправка или скорость (90–110%).');return m}
+function calibrate(first,second){
+ if(![first,second].every(p=>p&&Number.isFinite(p.mark)&&p.mark>=0&&Number.isFinite(p.video)&&p.video>=0)||second.mark-first.mark<1||second.video<=first.video)throw Error('Нужны две последовательные контрольные точки с разницей не менее 1 с.');
+ const scale=(second.video-first.video)/(second.mark-first.mark),offset=first.video-first.mark*scale;
+ return model(offset,scale);
+}
+// Explicit, non-overlapping intervals. Never interpolate across missing footage.
+// Both timelines must advance monotonically; adjacent boundaries may touch.
+function segments(rows){
+ if(!Array.isArray(rows)||!rows.length||rows.length>30)throw Error('Нужно от 1 до 30 интервалов.');
+ const out=rows.map((r,i)=>{
+  if(!Array.isArray(r)||r.length!==4||!r.every(x=>Number.isFinite(x)&&x>=0&&x<=86400)||r[1]-r[0]<1||r[3]<=r[2])throw Error('Некорректные границы интервала '+(i+1)+'.');
+  const scale=(r[3]-r[2])/(r[1]-r[0]);if(scale<0.9-1e-10||scale>1.1+1e-10)throw Error('Скорость интервала должна быть 90–110%.');
+  return r.slice();
+ });
+ for(let i=1;i<out.length;i++)if(out[i][0]<out[i-1][1]||out[i][2]<out[i-1][3])throw Error('Интервалы пересекаются или расположены не по порядку.');
+ return {segments:out};
+}
+// All intervals are half-open, except the final endpoint. Clip boundaries use the chosen interval.
+const find=(m,x,k)=>m.segments.find((r,i)=>x>=r[k]&&(x<r[k+1]||x===r[k+1]&&i===m.segments.length-1));
+const translate=(r,x,k)=>r[2-k]+(x-r[k])*(r[3-k]-r[2-k])/(r[k+1]-r[k]);
+const at=(m,mark)=>{if(!m.segments)return mark*m.scale+m.offset;const r=find(m,mark,0);return r?translate(r,mark,0):NaN};
+const inverse=(m,video)=>{if(!m.segments)return (video-m.offset)/m.scale;const r=find(m,video,2);return r?translate(r,video,2):NaN};
+function stamp(m,video){const mark=inverse(m,video);if(!Number.isFinite(mark)||mark<0)return null;const rounded=Math.round(mark*100)/100;if(m.segments&&find(m,mark,0)!==find(m,rounded,0))return mark;return rounded}
+function clip(m,{start,end,videoTimeSec:mark},duration=null){
+ if(![start,end,mark].every(Number.isFinite)||start<0||end<=start||mark<0)throw Error('Некорректные границы эпизода.');
+ let a,b,c,limited=false;
+ if(m.segments){
+  const r=find(m,mark,0);
+  // Only the interval containing the recorded action can be used. No silent clipping at a cut.
+  if(!r||start<r[0]||end>r[1])throw Error('Эпизод пересекает разрыв или не привязан. Уточните границы.');
+  a=translate(r,start,0);b=translate(r,end,0);c=translate(r,mark,0);
+ }else{a=at(m,start);b=at(m,end);c=at(m,mark)}
+ if(![a,b,c].every(Number.isFinite)||c<0||duration!==null&&(!Number.isFinite(duration)||duration<=0||c>=duration))throw Error('Метка за пределами выбранной записи.');
+ const x=Math.max(0,a),y=duration===null?b:Math.min(duration,b);limited=x!==a||y!==b;
+ if(y<=x)throw Error('Нет доступного отрезка.');
+ return {start:x,end:y,mark:c,limited};
+}
+// Match-time synchronized comparison only for fully covered intervals.
+function comparison(cue,rows){
+ if(!Array.isArray(rows)||rows.length!==2)throw Error('Выберите два ракурса.');
+ const duration=cue.end-cue.start;
+ if(!Number.isFinite(duration)||duration<0.25)throw Error('Слишком короткий эпизод.');
+ const spans=rows.map(row=>{
+  if(!row?.alignment||!Number.isFinite(row.duration)||row.duration<=0)throw Error('Камера не синхронизирована.');
+  const span=clip(row.alignment,cue,row.duration);
+  if(span.limited)throw Error('Эпизод не полностью доступен в обеих камерах. Уточните границы.');
+  return {...span,rate:(span.end-span.start)/duration};
+ });
+ return {duration,spans};
+}
+function fromRecord(row){
+ if(!row||typeof row!=='object')throw Error('Повреждена поправка.');
+ if(['model','offset','segments'].filter(k=>Object.hasOwn(row,k)).length!==1)throw Error('Неоднозначная версия поправки.');
+ if(Object.hasOwn(row,'segments'))return segments(row.segments);
+ return Object.hasOwn(row,'model')?model(row.model?.offset??NaN,row.model?.scale??NaN):model(row.offset??NaN,1);
+}
+function record(scope,media,m){
+ if(m?.segments)return {scope,media,segments:segments(m.segments).segments};
+ if(!valid(m))throw Error('Недопустимая поправка.');
+ return m.scale===1?{scope,media,offset:m.offset}:{scope,media,model:{offset:m.offset,scale:m.scale}};
+}
+function validRecord(row){try{return typeof row.scope==='string'&&/^[0-9a-f]{64}$/.test(row.scope)&&typeof row.media==='string'&&/^[0-9a-f]{64}$/.test(row.media)&&!!fromRecord(row)}catch{return false}}
+return {model,calibrate,segments,at,inverse,stamp,clip,comparison,fromRecord,record,validRecord};
+});
+
+</script>
 <script data-module="video-render">
 /* Local-only, bounded video rendering. No match state is read or changed. */
 (function(root){
@@ -973,9 +1057,10 @@ const maxSeconds=180,maxBytes=64*1024*1024,targetLongBytes=45*1024*1024,audioRat
 function plan(episodes,{includeAudio=false}={}){
  if(!Array.isArray(episodes)||!episodes.length||episodes.length>30)throw Error('Выберите от 1 до 30 эпизодов.');
  const clips=episodes.map(c=>{
-  const {start,end}=c||{};
+  const {start,end,source}=c||{};
   if(!Number.isFinite(start)||!Number.isFinite(end)||start<0||end-start<0.25)throw Error('Длительность эпизода должна быть не менее 0,25 с.');
-  return {start,end};
+  if(source!==undefined&&(!Number.isInteger(source)||source<0||source>3))throw Error('Некорректный индекс камеры.');
+  return {start,end,...(source===undefined?{}:{source})};
  });
  const total=clips.reduce((n,c)=>n+c.end-c.start,0);
  if(total>maxSeconds+1e-8)throw Error('Лимит экспорта — 180 с. Сократите подборку или скачайте монтажный CSV.');
@@ -987,11 +1072,17 @@ async function render(file,episodes,{signal,onProgress=()=>{},includeAudio=false
  const candidates=formats({includeAudio}),extension=format==='auto'?candidates[0]:format;
  if(!candidates.includes(extension))throw Error('Браузер не поддерживает выбранный формат экспорта'+(includeAudio?' со звуком.':'.'));
  const mime=codec(extension,includeAudio);
- if(!(file instanceof Blob)||!file.size)throw Error('Выберите исходную запись.');
+ const sources=Array.isArray(file)?file:[file];
+ if(!sources.length||sources.length>4||sources.some(f=>!(f instanceof Blob)||!f.size))throw Error('Выберите от одной до четырёх исходных записей.');
  const {clips,total,videoBitsPerSecond,audioBitsPerSecond}=plan(episodes,{includeAudio});
+ if(clips.some(c=>(c.source??0)>=sources.length))throw Error('Камера эпизода недоступна.');
+ const used=new Set(clips.map(c=>c.source??0)),multi=used.size>1;
+ if(multi&&includeAudio)throw Error('Монтаж из разных камер пока доступен только без звука.');
+
  const abort=()=>new DOMException('Экспорт отменён.','AbortError');
  if(signal?.aborted)throw abort();
- const v=document.createElement('video'),canvas=document.createElement('canvas'),url=URL.createObjectURL(file);
+ const v=document.createElement('video'),canvas=document.createElement('canvas'),urls=sources.map(f=>URL.createObjectURL(f));
+ let activeSource=-1;
  let stream,sourceAudio,checkAudio,recorder,failure=null,fault=()=>{};
  function wait(target,evt,begin,ms=12000){
   return new Promise((resolve,reject)=>{
@@ -1005,13 +1096,24 @@ async function render(file,episodes,{signal,onProgress=()=>{},includeAudio=false
  }
  try{
   v.muted=true;v.playsInline=true;v.preload='auto';
-  await wait(v,'loadeddata',()=>{v.src=url});
-  if(!v.videoWidth||!v.videoHeight)throw Error('Файл не содержит поддерживаемого видеопотока.');
-  if(v.duration===Infinity)await wait(v,'seeked',()=>{v.currentTime=1e10});
-  if(!Number.isFinite(v.duration)||clips.some(c=>c.end>v.duration))throw Error('Границы выходят за пределы записи.');
+  async function loadSource(index){
+   if(activeSource===index)return;
+   v.pause();
+   await wait(v,'loadeddata',()=>{v.src=urls[index]});
+   if(!v.videoWidth||!v.videoHeight)throw Error('Файл камеры не содержит поддерживаемого видеопотока.');
+   if(v.duration===Infinity)await wait(v,'seeked',()=>{v.currentTime=1e10});
+   if(!Number.isFinite(v.duration)||clips.some(c=>(c.source??0)===index&&c.end>v.duration))throw Error('Границы выходят за пределы записи камеры.');
+   activeSource=index;
+  }
+  await loadSource(clips[0].source??0);
   const scale=Math.min(1,1280/v.videoWidth,720/v.videoHeight);
   canvas.width=Math.max(2,Math.round(v.videoWidth*scale/2)*2);canvas.height=Math.max(2,Math.round(v.videoHeight*scale/2)*2);
-  const ctx=canvas.getContext('2d',{alpha:false}),draw=()=>ctx.drawImage(v,0,0,canvas.width,canvas.height),seek=async time=>{if(Math.abs(v.currentTime-time)>0.001||v.seeking)await wait(v,'seeked',()=>{v.currentTime=time});draw()};
+  const ctx=canvas.getContext('2d',{alpha:false});
+  const draw=()=>{if(!multi){ctx.drawImage(v,0,0,canvas.width,canvas.height);return}
+   const fit=Math.min(canvas.width/v.videoWidth,canvas.height/v.videoHeight),w=v.videoWidth*fit,h=v.videoHeight*fit;
+   ctx.fillStyle='#000';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(v,(canvas.width-w)/2,(canvas.height-h)/2,w,h)
+  };
+  const seek=async time=>{if(Math.abs(v.currentTime-time)>0.001||v.seeking)await wait(v,'seeked',()=>{v.currentTime=time});draw()};
   await seek(clips[0].start);
   stream=canvas.captureStream(30);
   if(includeAudio){
@@ -1027,7 +1129,7 @@ async function render(file,episodes,{signal,onProgress=()=>{},includeAudio=false
   recorder.onerror=e=>{failure=e.error||Error('Не удалось записать видео в выбранном формате.');fault(failure)};
   for(const [index,c] of clips.entries()){
    if(signal?.aborted)throw abort();
-   if(index)await seek(c.start);
+   if(index){await loadSource(c.source??0);await seek(c.start)}
    if(index)recorder.resume();
    else if(includeAudio)recorder.start(500);
    // Some encoders do not emit 'start' until they receive a frame.
@@ -1076,14 +1178,15 @@ async function render(file,episodes,{signal,onProgress=()=>{},includeAudio=false
   if(signal?.aborted)throw abort();
   throw e;
  }finally{
-  v.pause();
-  // Recorder errors can race with abort while shutdown is already in flight.
-  if(recorder&&recorder.state!=='inactive'){
-   recorder.ondataavailable=null;recorder.onerror=null;
-   recorder.stop();
-  }
-  for(const s of [stream,sourceAudio,checkAudio])s?.getTracks().forEach(t=>t.stop());
-  v.removeAttribute('src');v.load();URL.revokeObjectURL(url);
+  // Cleanup is best-effort per resource. A stop/decoder race must never mask
+  // the primary error, especially the explicit cancellation outcome.
+  const release=fn=>{try{fn()}catch{}};
+  release(()=>v.pause());
+  if(recorder){recorder.ondataavailable=null;recorder.onerror=null;release(()=>{if(recorder.state!=='inactive')recorder.stop()})}
+  for(const s of [stream,sourceAudio,checkAudio])for(const t of s?.getTracks()||[])release(()=>t.stop());
+  release(()=>{v.removeAttribute('src');v.load()});
+  for(const url of urls)release(()=>URL.revokeObjectURL(url));
+  if(signal?.aborted)throw abort();
  }
 }
 root.ScoutVideoRender={supported,formats,plan,render};
@@ -1195,14 +1298,24 @@ return {empty,validate,serialize,parse,addTeam,addPlayer,linkTeam,link,resolve};
 /* Season analysis from explicit identities and the recorded ledger only. */
 (function(root,factory){
  const common=typeof module==='object'&&module.exports;
- const api=common?factory(require('./engine.js'),require('./match.js'),require('./event-search.js')):
-  factory(root.ScoutEngine,root.ScoutMatch,root.ScoutEvents);
+ const api=common?factory(require('./engine.js'),require('./match.js'),require('./event-search.js'),require('./transitions.js')):
+  factory(root.ScoutEngine,root.ScoutMatch,root.ScoutEvents,root.ScoutTransitions);
  if(common)module.exports=api;else root.ScoutSeason=api;
-})(typeof globalThis!=='undefined'?globalThis:this,function(engine,matchApi,events){
+})(typeof globalThis!=='undefined'?globalThis:this,function(engine,matchApi,events,transitions){
 'use strict';
 const grades=['++','+','/','-','=','!'];
 const pct=(num,den)=>den?Math.round(num/den*1000)/10:null;
 const validId=id=>typeof id==='string'&&id.trim().length>0;
+const freshPhase=rotation=>({rotation,played:0,won:0,served:0,breakPoints:0,received:0,sideOut:0});
+const finishPhase=r=>({...r,sideOutPct:pct(r.sideOut,r.received),breakPointPct:pct(r.breakPoints,r.served)});
+function addPhase(row,r,side){row.played++;if(r.winner===side)row.won++;if(r.before.serving===side){row.served++;if(r.winner===side)row.breakPoints++}else if(['a','b'].includes(r.before.serving)){row.received++;if(r.winner===side)row.sideOut++}}
+// R1..R6 count rotations since the starting lineup; actual setter zone is a separate dimension.
+function setterZone(before,side){
+ const court=before.onCourt?.[side]||{},positions=before.positions?.[side]||{};
+ const zones=Object.entries(court).filter(([z,id])=>/^[1-6]$/.test(z)&&positions[id]==='setter').map(([z])=>Number(z));
+ return zones.length===1?zones[0]:null;
+}
+const phaseMap=()=>new Map(Array.from({length:6},(_,i)=>[i+1,freshPhase(i+1)]));
 const sorted=map=>[...map.entries()].sort(([a],[b])=>a<b?-1:a>b?1:0);
 function add(skills,row){
  let x=skills.get(row.skill);
@@ -1245,7 +1358,7 @@ function aggregate(entries){
   let source=sources.get(matchId);
   if(!source){
    const state=matchApi.validateSnapshot(match);
-   source={match,state,rows:events.rows(match,engine),rallies:match.sets.flatMap(s=>engine.derive(s).rallies)};
+   source={match,state,rows:events.rows(match,engine),rallies:match.sets.flatMap(s=>engine.derive(s).rallies),transitions:transitions.entries(match,engine)};
    sources.set(matchId,source);
   }else if(source.match!==match)throw Error('Conflicting match snapshots');
   const roster=new Set(match.rosters[side].map(p=>p.id)),links=new Map(),targets=new Set();
@@ -1256,7 +1369,7 @@ function aggregate(entries){
   let t=teams.get(teamId);
   if(!t){
    t={matches:{total:0,finished:0,partial:0},played:0,won:0,served:0,breakPoints:0,received:0,sideOut:0,
-    serviceUnknown:0,recordedContacts:0,mappedContacts:0,unmappedRosterSlots:0,skills:new Map(),players:new Map(),unmappedPlayers:new Map(),sources:[]};
+    serviceUnknown:0,recordedContacts:0,mappedContacts:0,unmappedRosterSlots:0,skills:new Map(),players:new Map(),unmappedPlayers:new Map(),sources:[],rotations:phaseMap(),opponentRotations:phaseMap(),setterZones:phaseMap(),opponentSetterZones:phaseMap(),transitions:[]};
    teams.set(teamId,t);
   }
   t.sources.push({matchId,side,finished:source.state.finished});
@@ -1265,11 +1378,15 @@ function aggregate(entries){
   for(const playerId of targets)if(!t.players.has(playerId))t.players.set(playerId,new Map());
   for(const r of source.rallies){
    if(r.reason==='penalty')continue;
+   const opponent=side==='a'?'b':'a';
+   for(const [k,map] of [[side,t.rotations],[opponent,t.opponentRotations]]){const value=r.before.rotation?.[k],rotation=Number.isInteger(value)&&value>=1&&value<=6?value:null;if(!map.has(rotation))map.set(rotation,freshPhase(rotation));addPhase(map.get(rotation),r,side)}
+   for(const [k,map] of [[side,t.setterZones],[opponent,t.opponentSetterZones]]){const zone=setterZone(r.before,k);if(!map.has(zone))map.set(zone,freshPhase(zone));addPhase(map.get(zone),r,side)}
    t.played++;if(r.winner===side)t.won++;
    if(r.before.serving===side){t.served++;if(r.winner===side)t.breakPoints++}
    else if(['a','b'].includes(r.before.serving)){t.received++;if(r.winner===side)t.sideOut++}
    else t.serviceUnknown++;
   }
+  for(const row of source.transitions)if(row.side===side)t.transitions.push({...row,side:'a'});
   for(const row of source.rows){
    if(row.side!==side)continue;
    t.recordedContacts++;add(t.skills,row);
@@ -1278,14 +1395,23 @@ function aggregate(entries){
   }
  }
  return {teams:sorted(teams).map(([teamId,t])=>{
-  const {recordedContacts,mappedContacts,unmappedRosterSlots,skills,players,unmappedPlayers,...counts}=t;
+  const {recordedContacts,mappedContacts,unmappedRosterSlots,skills,players,unmappedPlayers,rotations,opponentRotations,setterZones,opponentSetterZones,transitions:chains,...counts}=t;
   return {teamId,...counts,sideOutPct:pct(t.sideOut,t.received),breakPointPct:pct(t.breakPoints,t.served),
    playerCoverage:{recordedContacts,mappedContacts,unmappedContacts:recordedContacts-mappedContacts,unmappedRosterSlots,pct:pct(mappedContacts,recordedContacts)},
+   rotations:Array.from(rotations.values(),finishPhase),opponentRotations:Array.from(opponentRotations.values(),finishPhase),setterZones:Array.from(setterZones.values(),finishPhase),opponentSetterZones:Array.from(opponentSetterZones.values(),finishPhase),
+   receptionAttack:transitions.aggregate(chains,{group:'grade'}).map(({side,dimension,episodes,...row})=>({grade:dimension,...row})),
    skills:skillsOf(skills),players:sorted(players).map(([playerId,bySkill])=>({playerId,skills:skillsOf(bySkill)})),
    unmappedPlayers:{skills:skillsOf(unmappedPlayers)}};
  })};
 }
-return {aggregate};
+// Archive IDs alone do not identify a match after copying/importing it.
+function overlap(a,b){
+ const byId=new Map(b.map(e=>[e.matchId,e])),ids=new Set(b.flatMap(e=>e.match.sets.flatMap(s=>s.events.filter(x=>x.type==='rally').map(x=>x.id))));
+ let exact=0,possible=0;
+ for(const entry of a){if(byId.has(entry.matchId))exact++;else if(entry.match.sets.some(s=>s.events.some(x=>x.type==='rally'&&ids.has(x.id))))possible++}
+ return {exact,possible};
+}
+return {aggregate,overlap};
 });
 
 </script>
@@ -1356,8 +1482,11 @@ function validateHistoryState(s,current){if(!s.match||Object.hasOwn(s.match,'eve
 let teamNames={a:'Рубеж',b:'Соперник'},prepared=null,savedTeams=[],colorSchemes={a:{field:'#ffffff',libero:'#ffc78b'},b:{field:'#ffffff',libero:'#ffc78b'}};try{const stored=JSON.parse(localStorage.getItem(key+'-saved-teams-v1'));if(Array.isArray(stored))savedTeams=stored.filter(t=>t&&typeof t.name==='string'&&typeof t.roster==='string')}catch{}try{const stored=JSON.parse(localStorage.getItem(key+'-team-colors-v1'));for(const side of ['a','b'])if(stored?.[side]?.field&&stored?.[side]?.libero)colorSchemes[side]={...stored[side]}}catch{}const M=window.ScoutMatch,matchKey=key+'-bestof5',fresh=()=>E.newMatch({lineups:L,rosters,firstServer:'a'}),freshMatch=()=>M.startSet(M.newMatch({rosters}),{lineups:L,firstServer:'a'});const snapshotKey=matchKey+'-snapshot-v1';let snapshotRaw=null,legacyRaw=null,legacyDraftRaw=null,loadedSnapshot=null,loadError='',writerState='pending',match,m,db=null,durableRecord=null,legacyBaseline=null,legacyConflict=false,lockOwned=false,pendingCount=0,writeTail=Promise.resolve(),writeFailure=null,proposedRevision=0,lastConfirmed=null,latestProposed=null,exportedRevision=null,backupSet=null,backupFinished=false,restoringWorkspace=false;
 const proDraftStorageKey=snapshotKey+'-raw-pro-v1';
 try{legacyBaseline=D.readLegacy(localStorage);snapshotRaw=legacyBaseline.snapshot;legacyRaw=legacyBaseline.match;legacyDraftRaw=legacyBaseline.draft;db=await D.open(window.indexedDB);durableRecord=await D.read(db);const inspection=D.inspect(durableRecord,legacyBaseline);legacyConflict=inspection.conflict;loadedSnapshot=inspection.selected;match=loadedSnapshot?.match||freshMatch();M.validateSnapshot(match);m=match.sets.at(-1);if(loadedSnapshot){if(!loadedSnapshot.teamNames||typeof loadedSnapshot.teamNames.a!=='string'||typeof loadedSnapshot.teamNames.b!=='string'||!loadedSnapshot.colorSchemes?.a||!loadedSnapshot.colorSchemes?.b)throw Error('Повреждены сведения о командах');teamNames=loadedSnapshot.teamNames;colorSchemes=loadedSnapshot.colorSchemes;cloudLink=validateCloudLink(loadedSnapshot.cloud)}proposedRevision=durableRecord?.snapshot.revision??0;lastConfirmed=durableRecord?.snapshot||null;latestProposed=loadedSnapshot}catch(e){loadError=e.message;match=freshMatch();m=match.sets[0]}let pick=null,skill='Подача',quality='+',zone='',draft=[];let pointMode='target',pointDraft={origin:null,target:null};try{const d=loadedSnapshot?.draft||[];if(!Array.isArray(d))throw Error('Повреждён черновик');if(d.length)E.validateDraft(m,d);draft=d}catch(e){loadError=loadError||e.message}if(loadError)draft=[];else try{eventHistory.restore(loadedSnapshot?.eventHistory,historyState(),validateHistoryState)}catch(e){loadError='История действий повреждена: '+e.message;eventHistory.clear()}
-let localVideoUrl=null,localVideoFile=null,videoRenderJob=null,videoOffset=0,playlist=[],playlistIndex=0,playlistMatch=null,playlistStop=null;function clearVideo(){clearPlaylist();if(localVideoUrl)URL.revokeObjectURL(localVideoUrl);localVideoUrl=null;localVideoFile=null;abortVideoRender();resetVideoOffset();const v=$('videoPlayer');v.removeAttribute('src');v.load();$('videoFile').value='';$('videoInfo').textContent='Видео не выбрано'}
-function videoTimestamp(){const v=$('videoPlayer');return localVideoUrl&&v.src&&Number.isFinite(v.currentTime)&&v.currentTime>=videoOffset?Math.round((v.currentTime-videoOffset)*100)/100:null}
+const VA=window.ScoutVideoAlignment;
+let localVideoUrl=null,localVideoFile=null,videoRenderJob=null,videoOffset=0,videoScale=1,videoSegmentModel=null,videoFirstAnchor=null,videoAlignmentReady=true,cameraFiles=[],cameraSerial=0,cameraComparison=null,playlist=[],playlistIndex=0,playlistMatch=null,playlistStop=null;function clearVideo(){clearPlaylist();cameraFiles=[];cameraSerial=0;videoAlignmentReady=true;if(localVideoUrl)URL.revokeObjectURL(localVideoUrl);localVideoUrl=null;localVideoFile=null;abortVideoRender();resetVideoOffset();const v=$('videoPlayer');v.removeAttribute('src');v.load();$('videoFile').value='';$('videoInfo').textContent='Видео не выбрано';refreshVideoCameras()}
+const activeVideoAlignment=()=>videoSegmentModel||VA.model(videoOffset,videoScale);
+const toVideoTime=sec=>videoAlignmentReady?VA.at(activeVideoAlignment(),sec):NaN;
+function videoTimestamp(){const v=$('videoPlayer');return localVideoUrl&&v.src&&videoAlignmentReady?VA.stamp(activeVideoAlignment(),v.currentTime):null}
 function videoClock(sec){if(!Number.isFinite(sec))return '—';const n=Math.floor(sec);return Math.floor(n/3600).toString().padStart(2,'0')+':'+Math.floor(n%3600/60).toString().padStart(2,'0')+':'+(n%60).toString().padStart(2,'0')}
 function videoHasTimeline(){return draft.some(c=>Number.isFinite(c.videoTimeSec))||match.sets.some(set=>set.events.some(e=>e.type==='rally'&&e.contacts.some(c=>Number.isFinite(c.videoTimeSec))))||eventHistory.canUndo(historyState())||eventHistory.canRedo(historyState())}
 $('videoFile').onchange=()=>{
@@ -1365,16 +1494,54 @@ $('videoFile').onchange=()=>{
  // Files are local and not persisted. A legacy timeline cannot identify its source.
  input.value='';
  if((localVideoUrl||videoHasTimeline())&&!confirm('Использовать «'+file.name+'» с временной шкалой этого матча? Подтвердите только если это нужная запись с тем же началом и без обрезки. Отмена оставит текущую запись и метки без изменений.'))return;
- const nextUrl=URL.createObjectURL(file),previousUrl=localVideoUrl,v=$('videoPlayer');
- v.pause();playlistStop=null;abortVideoRender();resetVideoOffset();localVideoUrl=nextUrl;localVideoFile=file;v.src=nextUrl;
- if(previousUrl)URL.revokeObjectURL(previousUrl);
- $('videoInfo').textContent='Выбрано: '+file.name+' — временные метки будут сохранены с касаниями';
+ activateVideoFile(file,true);
 };
+function refreshVideoCameras(){
+ const select=$('videoCameraSelect'),prior=select.value;
+ options(select,[['','Выберите камеру'],...cameraFiles.map(x=>[x.id,(x.file===localVideoFile?'● ':'')+x.file.name+(x.file===localVideoFile?' · текущая':'')])]);
+ if(cameraFiles.some(x=>x.id===prior))select.value=prior;
+ else if(cameraFiles.some(x=>x.file===localVideoFile))select.value=cameraFiles.find(x=>x.file===localVideoFile).id;
+ $('videoCameraStatus').textContent=cameraFiles.length+' / 4 · '+(localVideoFile?localVideoFile.name+(videoAlignmentReady?' · привязка активна':' · нужна синхронизация'):'запись не выбрана');
+ if(localVideoFile)$('videoInfo').textContent='Выбрано: '+localVideoFile.name+(videoAlignmentReady?' — временные метки будут сохранены с касаниями':' — подтвердите таймкод или задайте привязку');
+ refreshPlaylistCamera();refreshComparisonChoices();
+}
+function rememberCurrentCamera(){
+ const current=cameraFiles.find(x=>x.file===localVideoFile);
+ if(current){current.alignment=videoAlignmentReady?activeVideoAlignment():null;const duration=$('videoPlayer').duration;current.duration=Number.isFinite(duration)&&duration>0?duration:null}
+}
+function activateVideoFile(file,ready=false,stored=null){
+ closeComparison();rememberCurrentCamera();
+ const nextUrl=URL.createObjectURL(file),previousUrl=localVideoUrl,v=$('videoPlayer');
+ v.pause();playlistStop=null;abortVideoRender();resetVideoOffset();videoAlignmentReady=ready;localVideoUrl=nextUrl;localVideoFile=file;
+ if(stored){
+  v.addEventListener('loadedmetadata',()=>{
+   if(localVideoUrl!==nextUrl||localVideoFile!==file||videoAlignmentReady)return;
+   try{if(stored.segments)setVideoSegments(stored.segments);else setVideoOffset(stored.offset,stored.scale)}
+   catch(e){videoAlignmentReady=false;$('videoOffsetStatus').textContent='Не удалось восстановить камеру: '+e.message;refreshVideoCameras()}
+  },{once:true});
+ }
+ v.src=nextUrl;if(previousUrl)URL.revokeObjectURL(previousUrl);
+ $('videoInfo').textContent='Выбрано: '+file.name+(ready?' — временные метки будут сохранены с касаниями':' — подтвердите таймкод или задайте привязку');
+ if(!ready)$('videoOffsetStatus').textContent='Камера пока не привязана к меткам матча.';
+ refreshVideoCameras();
+}
+function addVideoCameras(files){
+ if(files.length+cameraFiles.length>4)throw Error('Не более четырёх камер. Уберите лишние записи.');
+ for(const file of files)if(!file||!file.size)throw Error('Пустой видеофайл.');
+ for(const file of files)cameraFiles.push({id:String(++cameraSerial),file,alignment:null,duration:null});
+ refreshVideoCameras();
+}
+$('videoCameraPin').onclick=()=>{try{if(!localVideoFile)throw Error('Сначала откройте запись.');if(!cameraFiles.some(x=>x.file===localVideoFile))addVideoCameras([localVideoFile]);rememberCurrentCamera();refreshVideoCameras()}catch(e){$('videoCameraStatus').textContent=e.message}};
+$('videoCameraFiles').onchange=()=>{const el=$('videoCameraFiles'),files=Array.from(el.files||[]);el.value='';if(!files.length)return;try{addVideoCameras(files)}catch(e){$('videoCameraStatus').textContent=e.message}};
+$('videoCameraOpen').onclick=()=>{const row=cameraFiles.find(x=>x.id===$('videoCameraSelect').value);if(!row)return;if(row.file===localVideoFile)return;activateVideoFile(row.file,false,row.alignment)};
+$('videoCameraRemove').onclick=()=>{const id=$('videoCameraSelect').value;if(!id)return;abortVideoRender();closeComparison();cameraFiles=cameraFiles.filter(x=>x.id!==id);refreshVideoCameras()};
+$('videoCameraSameTime').onclick=()=>{if(!localVideoFile)return;if(confirm('Подтвердить, что эта запись использует тот же таймкод матча без смещения и разрывов?'))changeVideoOffset(()=>0)};
+refreshVideoCameras();
 $('videoBack').onclick=()=>{const v=$('videoPlayer');if(v.src)v.currentTime=Math.max(0,v.currentTime-5)};
 $('videoForward').onclick=()=>{const v=$('videoPlayer');if(v.src)v.currentTime=Math.min(Number.isFinite(v.duration)?v.duration:v.currentTime+5,v.currentTime+5)};
 $('videoSlow').onclick=()=>$('videoPlayer').playbackRate=.5;
 $('videoNormal').onclick=()=>$('videoPlayer').playbackRate=1;
-function seekVideoTime(sec){const v=$('videoPlayer');if(!v.src)return notify('Сначала выберите видеозапись',true);if(!Number.isFinite(sec))return notify('У этого касания нет видеометки',true);playlistStop=null;const at=sec+videoOffset;if(at<0||Number.isFinite(v.duration)&&at>=v.duration)return notify('Метка за пределами выбранной записи',true);v.currentTime=at;showScreen('live',false);$('videoSection').open=true;v.scrollIntoView({behavior:'smooth',block:'nearest'});notify('Переход к видеомоменту '+videoClock(sec))}
+function seekVideoTime(sec){const v=$('videoPlayer');if(!v.src)return notify('Сначала выберите видеозапись',true);if(!videoAlignmentReady)return notify('Сначала синхронизируйте камеру.',true);if(!Number.isFinite(sec))return notify('У этого касания нет видеометки',true);playlistStop=null;const at=toVideoTime(sec);if(!Number.isFinite(at)||at<0||Number.isFinite(v.duration)&&at>=v.duration)return notify('Метка за пределами выбранной записи',true);v.currentTime=at;showScreen('live',false);$('videoSection').open=true;v.scrollIntoView({behavior:'smooth',block:'nearest'});notify('Переход к видеомоменту '+videoClock(sec))}
 $('videoJumpLast').onclick=()=>{const all=match.sets.flatMap(set=>set.events.filter(x=>x.type==='rally').flatMap(x=>x.contacts)).filter(c=>Number.isFinite(c.videoTimeSec));if(!all.length)return notify('В журнале ещё нет видеометок',true);seekVideoTime(all.at(-1).videoTimeSec)};
 $('pointModeOrigin').onclick=()=>{pointMode='origin';render()};
 $('pointModeTarget').onclick=()=>{pointMode='target';render()};
@@ -1422,7 +1589,7 @@ function assertWriter(){if(restoringWorkspace||durableRecord?.restore)throw Erro
 function makeSnapshot(nextMatch,nextDraft,revision){return {schema:1,revision,match:nextMatch,draft:nextDraft,eventHistory:eventHistory.pack({match:nextMatch,draft:nextDraft}),cloud:cloudLink,teamNames:JSON.parse(JSON.stringify(teamNames)),colorSchemes:JSON.parse(JSON.stringify(colorSchemes))}}
 function writeSnapshot(nextMatch,nextDraft){assertWriter();const summary=nextMatch!==match||!lastConfirmed&&!pendingCount?M.validateSnapshot(nextMatch):null;if(nextDraft.length){const target=nextMatch.sets.at(-1);if(nextMatch===match&&renderedMatch===match&&renderedState)E.validateDraftAtState(target,nextDraft,renderedState);else E.validateDraft(target,nextDraft)}const previous=proposedRevision||null,next=makeSnapshot(nextMatch,nextDraft,proposedRevision+1);proposedRevision=next.revision;latestProposed=next;loadedSnapshot=next;pendingCount++;updateSaveState();writeTail=writeTail.then(async()=>{if(writeFailure)throw writeFailure;if(detectLegacyConflict())throw Error('Конфликт старой версии до подтверждения');const stored=await D.commit(db,previous,next,legacyBaseline);durableRecord=stored;lastConfirmed=next;if(activeScreen==='analysis'){if($('transitionDetails').open)queueMicrotask(()=>{try{renderTransitions()}catch{$('transitionCsv').disabled=true;$('transitionStatus').textContent='Не удалось построить сводку из подтверждённых данных.'}});if($('phaseDetails').open)queueMicrotask(()=>{try{renderPhases()}catch{$('phaseCsv').disabled=$('phaseDefenseCsv').disabled=true;$('phaseStatus').textContent='Не удалось построить сводку из подтверждённых данных.'}})}if(summary){backupSet=next.match.sets.at(-1);backupFinished=summary.sets.at(-1).finished}}).catch(e=>{if(!writeFailure)writeFailure=e;writerState='conflict';updateWriterNotice()}).finally(()=>{pendingCount--;updateSaveState();if(!pendingCount&&!writeFailure&&$('message').textContent.startsWith('Ожидает подтверждения записи · '))$('message').textContent=$('message').textContent.slice('Ожидает подтверждения записи · '.length)});}
 function saveDraft(nextDraft=draft){const before=historyState(),checkpoint=eventHistory.checkpoint();eventHistory.record(before,{match,draft:nextDraft});try{writeSnapshot(match,nextDraft)}catch(e){eventHistory.rollback(checkpoint);throw e}draft=nextDraft;updateEventHistoryControls()}
-function recoveryPayload(){return {recovery:true,build:'2026-12-12-p4.0-r19',legacy:D.readLegacy(localStorage),migrationBaseline:durableRecord?.legacy||legacyBaseline,confirmed:lastConfirmed,proposed:latestProposed,archiveRaw:localStorage.getItem(archiveKey),pendingWorkspaceRestore:durableRecord?.restore||null,workspace:D.readWorkspace(localStorage)}}
+function recoveryPayload(){return {recovery:true,build:'2026-12-12-p4.0-r33',legacy:D.readLegacy(localStorage),migrationBaseline:durableRecord?.legacy||legacyBaseline,confirmed:lastConfirmed,proposed:latestProposed,archiveRaw:localStorage.getItem(archiveKey),pendingWorkspaceRestore:durableRecord?.restore||null,workspace:D.readWorkspace(localStorage)}}
 function downloadRecoveryCopy(snapshot,name){try{const payload=D.exportCopy(snapshot);M.validateSnapshot(payload);downloadText(name,JSON.stringify(payload,null,2),'application/json')}catch(e){notify('Копия недоступна: '+e.message,true)}}
 $('exportRecovery').onclick=async()=>{try{const copies=db?await D.conflicts(db):[];downloadText('scout-recovery-versions.json',JSON.stringify({...recoveryPayload(),previousConflicts:copies},null,2),'application/json')}catch(e){notify(e.message,true)}};
 $('exportConflictHistory').onclick=async()=>{try{if(!db)throw Error('Хранилище недоступно');const copies=await D.conflicts(db);downloadText('scout-conflict-history.json',JSON.stringify(copies,null,2),'application/json');notify('Сохранённых конфликтов: '+copies.length)}catch(e){notify(e.message,true)}};
@@ -1585,7 +1752,7 @@ function validateRecoveryMaterial(key,raw){
   if(valid)window.ScoutSeasonRegistry.validate(x.registry);
  }
  if(key==='videoCollectionsRaw')valid=limited(x,collectionLimit,record=>record?.version===1&&hash(record.scope)&&bounded(record.name,80)&&['custom','player','coach'].includes(record.kind)&&Array.isArray(record.clips)&&record.clips.length>0&&limited(record.clips,collectionMax,c=>c&&bounded(c.id,512)&&finite(c.start)&&finite(c.end)&&c.start>=0&&c.end>c.start&&c.end<=86400)&&new Set(record.clips.map(c=>c.id)).size===record.clips.length);
- if(key==='videoAlignmentRaw')valid=limited(x,30,v=>v&&hash(v.scope)&&hash(v.media)&&finite(v.offset));
+ if(key==='videoAlignmentRaw')valid=limited(x,30,VA.validRecord);
  if(!valid)throw Error('Повреждены рабочие материалы: '+key);
 }
 
@@ -1604,7 +1771,7 @@ document.addEventListener('keydown',e=>{if(activeScreen!=='live'||document.query
 if(!loadedSnapshot&&!legacyConflict&&!loadError)try{teamNames=JSON.parse(localStorage.getItem(matchKey+'-teams'))||teamNames}catch{}$('teamA').value=teamNames.a;$('teamB').value=teamNames.b;$('bestOf').value=String(match.bestOf||5);$('firstServer').value=match.sets[0].initial.firstServer;for(const side of ['a','b']){const rs=match.rosters?.[side]||[];$(side==='a'?'rosterA':'rosterB').value=rs.map((p,i)=>(p.number||String(i+1))+', '+(p.name||p.id)+', '+rosterRole(p)).join('\n')}$('copyTesterFeedback').onclick=async()=>{const note=$('testerFeedback').value.trim();if(!note){$('testerFeedbackStatus').textContent='Сначала опишите проблему';return}const report=['Питерский Скаут — проверка Андрея','Страница: '+location.href,'Устройство: '+navigator.userAgent,'Дата: '+new Date().toISOString(),'Проблема: '+note].join('\n');try{await navigator.clipboard.writeText(report);$('testerFeedbackStatus').textContent='Отчёт скопирован. Отправьте его разработчику.'}catch(e){$('testerFeedback').value=report;$('testerFeedback').focus();$('testerFeedback').select();$('testerFeedbackStatus').textContent='Выделен текст отчёта. Скопируйте его вручную.'}};
 const screens={setup:['demoNotice','coachHelp','setup','sets'],live:['liveWorkspace'],analysis:['statsSection','mapSection','historySection','eventSearchSection','reportSection','transitionSection','phaseSection','compareSection','seasonSection'],library:['archiveSection','dvwSection','acceptanceSection']};let activeScreen='setup';
 const links={setup:[['setup','Заявки'],['sets','Партии'],['coachHelp','Инструкция']],live:[['courtSection','Игроки'],['touchSection','Касания'],['finishSection','Очки'],['subsSection','Замены'],['journalSection','События'],['videoSection','Видео']],analysis:[['statsSection','Статистика'],['eventSearchSection','Поиск действий'],['reportSection','Отчёты'],['transitionSection','Приём–атака'],['phaseSection','Подача и защита'],['compareSection','Сравнение'],['seasonSection','Сезон'],['mapSection','Карты'],['historySection','Журнал и экспорт']],library:[['archiveSection','Матчи'],['acceptanceSection','Проверка'],['setup','База команд']]};
-function showScreen(name,scroll=true){if(!screens[name])return;activeScreen=name;for(const [screen,ids] of Object.entries(screens))for(const id of ids)$(id).classList.toggle('screen-hidden',screen!==name);for(const [screen,id] of Object.entries({setup:'tabSetup',live:'tabLive',analysis:'tabAnalysis',library:'tabLibrary'})){$(id).classList.toggle('active',screen===name);$(id).setAttribute('aria-current',screen===name?'page':'false')}const nav=$('screenLinks');nav.replaceChildren();for(const [id,title] of links[name]){const b=document.createElement('button');b.type='button';b.textContent=title;b.onclick=()=>{if(id==='setup'&&name==='library'){showScreen('setup',false);setSetupCollapsed(false);$('openTeamLibrary').click();return}if(id==='setup')setSetupCollapsed(false);jumpToTool(id)};nav.append(b)}try{localStorage.setItem(key+'-screen',name)}catch{}if(name==='analysis')render();if(scroll)$('screenLinks').scrollIntoView({behavior:'smooth',block:'nearest'})}
+function showScreen(name,scroll=true){if(!screens[name])return;if(name!=='live'&&cameraComparison)closeComparison();activeScreen=name;for(const [screen,ids] of Object.entries(screens))for(const id of ids)$(id).classList.toggle('screen-hidden',screen!==name);for(const [screen,id] of Object.entries({setup:'tabSetup',live:'tabLive',analysis:'tabAnalysis',library:'tabLibrary'})){$(id).classList.toggle('active',screen===name);$(id).setAttribute('aria-current',screen===name?'page':'false')}const nav=$('screenLinks');nav.replaceChildren();for(const [id,title] of links[name]){const b=document.createElement('button');b.type='button';b.textContent=title;b.onclick=()=>{if(id==='setup'&&name==='library'){showScreen('setup',false);setSetupCollapsed(false);$('openTeamLibrary').click();return}if(id==='setup')setSetupCollapsed(false);jumpToTool(id)};nav.append(b)}try{localStorage.setItem(key+'-screen',name)}catch{}if(name==='analysis')render();if(scroll)$('screenLinks').scrollIntoView({behavior:'smooth',block:'nearest'})}
 for(const [name,id] of Object.entries({setup:'tabSetup',live:'tabLive',analysis:'tabAnalysis',library:'tabLibrary'}))$(id).onclick=()=>showScreen(name);
 function jumpToTool(id){
  const target=$(id),details=target.matches('details')?target:target.querySelector(':scope > details');
@@ -1980,7 +2147,7 @@ $('transitionCsv').onclick=()=>{if(transitionOutput.length)downloadText('volleys
 $('transitionDistributionCsv').onclick=()=>{if(distributionOutput.length)downloadText('volleyscout-first-set-distribution.csv',window.ScoutReports.csv(distributionOutput,distributionColumns),'text/csv;charset=utf-8')};
 let dvwPreviewFile=null,dvwPreviewRun=0,dvwImported=null,dvwBytes=null;
 const dvwDiagnostics={INVALID_ENCODING:'Файл не читается в этой кодировке. Выберите кодировку источника явно.',ENCODING_CONFLICT:'Файл помечен как UTF-8. Выберите UTF-8.',UNSUPPORTED_BOM:'Эта кодировка DVW пока не поддерживается.',FILE_TOO_LARGE:'Для проверки доступно до 4 МиБ.',MISSING_SCOUT:'Нет журнала [3SCOUT].',NO_SCOUT_SECTION:'Нет журнала [3SCOUT].',DVW_SCORE_SEQUENCE:'Маркеры очков нарушают последовательность счёта.',DVW_SET_SEQUENCE:'Границы партий противоречат журналу.',DVW_SET_SCORE:'Некорректный счёт партии для поддерживаемого формата.',DVW_MATCH_SCORE:'Не подтверждён итог матча.',DVW_NOT_INDOOR:'Пляжная игра и старый формат side-out не поддерживаются.',DVW_TEAMS:'Не удалось определить обе команды.',DVW_BAD_MARKER:'Некорректный маркер игрового счёта.',DVW_PLAYER:'Недопустимый номер игрока.',DVW_INCOMPLETE:'Матч или его последняя партия не завершены.',DVW_DECLARED_SCORE:'Не читается заявленный счёт партии.',DVW_DECLARED_MISMATCH:'Счёт в журнале не совпадает с заявленным.',INVALID_CONTROL:'В файле найдены неожиданные управляющие байты.',DVW_NATIVE_UNSUPPORTED:'Этот файл можно изучать в анализе, но нельзя безопасно преобразовать в редактируемый матч.',UNSUPPORTED_SECTION:'Раздел показан, но не интерпретируется.',PREVIEW_TRUNCATED:'Предпросмотр исходных строк ограничен.'};
-const dvwIssue=e=>(dvwDiagnostics[e.code]||'Файл не прошёл проверку DVW.')+(e.line?' Строка '+e.line+'.':'');
+const dvwIssue=e=>(e.code==='DVW_IDENTITY_UNAVAILABLE'?'Для надёжной идентификации файла откройте приложение через HTTPS или localhost.':dvwDiagnostics[e.code]||'Файл не прошёл проверку DVW.')+(e.line?' Строка '+e.line+'.':'');
 const dvwColumns=['Партия','Розыгрыш в партии','Команда','Номер','Действие','Исходная оценка DVW','Метка видео, с','Строка файла','Код DVW'];
 const dvwSets=['Партия','Розыгрыш в партии','Команда очка','До очка','После очка','Кодированных касаний','Строка файла'];
 function dvwShow(title,items,txt){
@@ -2043,14 +2210,17 @@ $('dvwPointsCsv').onclick=()=>{const r=dvwImported;if(r)downloadText('scout-dvw-
 $('dvwRawCsv').onclick=()=>{const r=dvwImported;if(r?.rawEvents.length)downloadText('scout-dvw-raw-codes.csv',window.ScoutReports.csv(r.rawEvents.map(e=>[e.set??'',e.type,e.line,e.code,e.raw]),['Партия','Категория','Строка файла','Код DVW','Исходная строка']),'text/csv;charset=utf-8')};
 $('dvwRostersCsv').onclick=()=>{const r=dvwImported;if(r)downloadText('scout-dvw-rosters.csv',window.ScoutReports.csv(['a','b'].flatMap((side,i)=>r.sourceRosters[side].map(p=>[r.teams[i],p.number,p.label,p.role,...Array.from({length:5},(_,j)=>p.firstZones[j]||''),p.line])),['Команда','Номер','Имя из файла','Код амплуа DVW','Зона 1-й партии','Зона 2-й партии','Зона 3-й партии','Зона 4-й партии','Зона 5-й партии','Строка файла']),'text/csv;charset=utf-8')};
 $('dvwOriginal').onclick=()=>{if(dvwPreviewFile&&!$('dvwOriginal').disabled)downloadBlob('scout-original.dvw',dvwPreviewFile)};
-$('dvwNative').onclick=()=>{
- const status=$('dvwNativeStatus');
- if(!dvwImported?.scoutProfile||!dvwBytes)return;
+$('dvwNative').onclick=async()=>{
+ const status=$('dvwNativeStatus'),bytes=dvwBytes,imported=dvwImported,button=$('dvwNative');
+ if(!imported?.scoutProfile||!bytes||button.disabled)return;
+ button.disabled=true;
  try{
-  const match=window.ScoutDvwAnalysis.toMatch(dvwBytes,{encoding:dvwImported.encoding});
+  const match=await window.ScoutDvwAnalysis.toMatch(bytes,{encoding:imported.encoding});
+  if(bytes!==dvwBytes||imported!==dvwImported)return;
   downloadText('volley-scout-from-dvw.json',JSON.stringify(match,null,2),'application/json');
   status.textContent='JSON скачан отдельно. Для открытия воспользуйтесь импортом JSON; текущий матч не менялся.';
- }catch(e){status.textContent=dvwIssue(e)}
+ }catch(e){if(bytes===dvwBytes&&imported===dvwImported)status.textContent=dvwIssue(e)}
+ finally{if(bytes===dvwBytes&&imported===dvwImported)button.disabled=false}
 };
 $('dvwWrite').onclick=()=>{
  const status=$('dvwWriteStatus');
@@ -2087,10 +2257,16 @@ function renderPhases(){
  if(order)rotateRows.sort((a,b)=>(b[order].opportunities>=limit?b[order].pct:-1)-(a[order].opportunities>=limit?a[order].pct:-1));
  const all=phaseData.total,floor=x=>x.opportunities>=limit;
  phaseOutput=rotateRows.map(r=>[show(r.ownRotation),show(r.opponentRotation),r.receive.opportunities,r.receive.wins,pctText(r.receive.pct),r.serve.opportunities,r.serve.wins,pctText(r.serve.pct),r.played,r.won,(order?floor(r[order]):floor(r.receive)||floor(r.serve))?'достаточный для порога':'ниже порога']);
- const head=$('phaseHead'),body=$('phaseRows');head.replaceChildren();body.replaceChildren();
- for(const h of phaseColumns){const th=document.createElement('th');th.scope='col';th.textContent=h;head.append(th)}
- if(phaseOutput.length)phaseOutput.forEach(r=>appendTableRow(body,r));else appendTableRow(body,['Нет данных']);
- $('phaseStatus').textContent='Снятие '+all.receive.wins+'/'+all.receive.opportunities+' · брейки '+all.serve.wins+'/'+all.serve.opportunities+' · штрафы исключены.';
+ transitionTable($('phaseHead'),$('phaseRows'),phaseColumns,phaseOutput,i=>{
+  const r=rotateRows[i],box=document.createElement('div');
+  for(const [key,label] of [['serve','На подаче'],['receive','На приёме']]){
+   const clips=r.clips[key].map(c=>({...c,attacker:c.playerId,attackIndex:c.index}));
+   const button=transitionVideoButton(source,clips,label+' · '+show(r.ownRotation)+' / '+show(r.opponentRotation));
+   if(button){button.textContent=label+' ('+clips.length+')';box.append(button)}
+  }
+  return box.childNodes.length?box:null;
+ });
+ $('phaseStatus').textContent='Снятие '+all.receive.wins+'/'+all.receive.opportunities+' · брейки '+all.serve.wins+'/'+all.serve.opportunities+' · штрафы исключены. Видео: первая записанная метка розыгрыша.';
  $('phaseCsv').disabled=!phaseOutput.length;
  const kind=$('phaseDefenseSkill').value,group=$('phaseDefenseGroup').value,ranges=phaseData[group].filter(x=>!kind||x.skill===kind);
  const desc=r=>r.playerId?playerLabel(side,r.playerId):show(r.rotation),skill=r=>r.skill==='block'?'Блок':'Защита';
@@ -2213,7 +2389,7 @@ async function aggregateSavedSeason(s){
   const playerIds=src.match.rosters[r.side].map(p=>({rosterId:p.id,playerId:linked?linked.links.get(linked.keyFor(p)):(manual.get(r.side+':'+p.id)||'').trim().normalize('NFC')})).filter(x=>x.playerId);
   return {matchId:src.id,match:src.match,side:r.side,playerIds,teamId};
  }));
- return {teamName,result:window.ScoutSeason.aggregate(entries).teams[0],registered:!!s.teamId,ids:new Set(entries.map(x=>x.matchId))};
+ return {teamName,result:window.ScoutSeason.aggregate(entries).teams[0],registered:!!s.teamId,entries};
 }
 async function renderSeasonComparison(){
  if(!$('seasonCompareDetails').open)return;
@@ -2241,7 +2417,22 @@ async function renderSeasonComparison(){
    ['Матчей в выборке',...result.map(x=>x.result.matches.total)],
    ['Завершённых матчей',...result.map(x=>x.result.matches.finished)],
   ];
-  if(!person)data.push(['Снятие',...target.map(x=>metric(x.sideOut,x.received,x.sideOutPct))],['Брейки',...target.map(x=>metric(x.breakPoints,x.served,x.breakPointPct))]);
+  if(!person){
+   data.push(['Снятие',...target.map(x=>metric(x.sideOut,x.received,x.sideOutPct))],['Брейки',...target.map(x=>metric(x.breakPoints,x.served,x.breakPointPct))]);
+   for(const [key,prefix] of [['rotations','Своя R'],['opponentRotations','Соперник R']])for(let n=1;n<=6;n++){
+    const rows=target.map(x=>x[key].find(r=>r.rotation===n));data.push([prefix+n+' · снятие',...rows.map(r=>metric(r.sideOut,r.received,r.sideOutPct))],[prefix+n+' · брейки',...rows.map(r=>metric(r.breakPoints,r.served,r.breakPointPct))]);
+   }
+   for(const [key,prefix] of [['setterZones','Свой связующий · зона '],['opponentSetterZones','Связующий соперника · зона ']])for(const n of [1,2,3,4,5,6,null]){
+    const rows=target.map(x=>x[key].find(r=>r.rotation===n));if(rows.every(r=>!r||!r.played))continue;
+    const label=prefix+(n??'неизв.');
+    data.push([label+' · снятие',...rows.map(r=>r?metric(r.sideOut,r.received,r.sideOutPct):'—')],[label+' · брейки',...rows.map(r=>r?metric(r.breakPoints,r.served,r.breakPointPct):'—')]);
+   }
+   for(const grade of ['++','+','/','-','=','!',null]){
+    const rows=target.map(x=>x.receptionAttack.find(r=>r.grade===grade));if(rows.every(r=>!r))continue;
+    const label='Первая атака · приём '+(grade??'без оценки');
+    data.push([label+' · связки',...rows.map(r=>r?metric(r.linked,r.opportunities,r.linkPct):'—')],[label+' · покрытие исходов',...rows.map(r=>r?metric(r.classified,r.linked,r.coveragePct):'—')],[label+' · эффективность',...rows.map(r=>r?pctText(r.efficiencyPct):'—')]);
+   }
+  }
   const skills=[...new Set(target.flatMap(x=>x.skills.map(row=>row.skill)))].sort((a,b)=>a.localeCompare(b,'ru'));
   for(const skill of skills){
    const rows=target.map(x=>x.skills.find(r=>r.skill===skill));
@@ -2250,7 +2441,8 @@ async function renderSeasonComparison(){
   }
   $('seasonCompareHeadA').textContent=labels[0];$('seasonCompareHeadB').textContent=labels[1];
   data.forEach(row=>appendTableRow($('seasonCompareRows'),row));seasonCompareData=data;seasonCompareHeaders=['Показатель',...labels];$('seasonCompareCsv').disabled=false;
-  const overlap=[...result[0].ids].filter(id=>result[1].ids.has(id)).length;status.textContent=overlap?'Есть общие архивные матчи: '+overlap+'. Срезы не независимы.':'Общих архивных матчей нет.';
+  const overlap=window.ScoutSeason.overlap(result[0].entries,result[1].entries);
+  status.textContent=(overlap.exact?'Есть общие архивные матчи: '+overlap.exact+'. Срезы не независимы.':'Общих архивных ID нет.')+(overlap.possible?' Возможные копии матчей с другими ID: '+overlap.possible+' (совпадают ID розыгрышей). Проверьте происхождение.':'');
  }catch(e){if(seasonCompareEpoch===generation)$('seasonCompareStatus').textContent=e.message}
 }
 for(const id of ['seasonCompareA','seasonCompareB','seasonCompareMode','seasonComparePersonA','seasonComparePersonB'])$(id).onchange=renderSeasonComparison;
@@ -2382,6 +2574,15 @@ $('seasonRun').onclick=()=>{
        [teamLabel,'Break Point',format(result.breakPoints,result.served,result.breakPointPct),'—','—','—','—'],
        [teamLabel,'Касания привязанных игроков',format(result.playerCoverage.mappedContacts,result.playerCoverage.recordedContacts,result.playerCoverage.pct),'—','—','—','—'],
   ];
+  for(const [key,prefix] of [['rotations','Своя R'],['opponentRotations','Соперник R']])for(const r of result[key]){
+   const label=prefix+(r.rotation??'неизв.');
+   data.push([teamLabel,label+' · снятие',format(r.sideOut,r.received,r.sideOutPct),'—','—','—','—'],[teamLabel,label+' · брейки',format(r.breakPoints,r.served,r.breakPointPct),'—','—','—','—']);
+  }
+  for(const [key,prefix] of [['setterZones','Свой связующий · зона '],['opponentSetterZones','Связующий соперника · зона ']])for(const r of result[key].filter(r=>r.played)){
+   const label=prefix+(r.rotation??'неизв.');
+   data.push([teamLabel,label+' · снятие',format(r.sideOut,r.received,r.sideOutPct),'—','—','—','—'],[teamLabel,label+' · брейки',format(r.breakPoints,r.served,r.breakPointPct),'—','—','—','—']);
+  }
+  for(const r of result.receptionAttack)data.push([teamLabel,'Первая атака · приём '+(r.grade??'без оценки'),r.linked+'/'+r.opportunities,r.classified+'/'+r.linked,r.points,r.errors,pctText(r.efficiencyPct)]);
   const bySkill=(label,skills)=>{for(const r of skills)data.push([label,r.skill,r.total,r.graded+'/'+r.total+'; исходы '+r.tagged+'/'+r.total,r.points,r.errors,pctText(r.efficiencyPct)])};
      bySkill(teamLabel,result.skills);
      for(const entry of result.players){const player=registryTeam&&seasonLocal.registry.players.find(p=>p.id===entry.playerId);bySkill(player?player.label+' · '+player.id.slice(0,8):entry.playerId,entry.skills)}
@@ -2393,18 +2594,142 @@ $('seasonRun').onclick=()=>{
 };
 $('seasonCsv').onclick=()=>{if(seasonData.length)downloadText('volleyscout-season.csv',window.ScoutReports.csv(seasonData,seasonHeaders),'text/csv;charset=utf-8')};
 
-function clearPlaylist(){abortVideoRender();if(playlistStop!==null)$('videoPlayer').pause();playlist=[];playlistIndex=0;playlistMatch=null;playlistStop=null;$('playlistPanel').hidden=true}
-function updatePlaylist(){if(playlistMatch&&playlistMatch!==match){clearPlaylist();return}if(!playlist.length)return;$('playlistPanel').hidden=false;$('playlistUp').disabled=playlistIndex===0;$('playlistDown').disabled=playlistIndex===playlist.length-1;$('playlistRemove').disabled=playlist.length===1;const cue=playlist[playlistIndex];$('playlistSelect').value=String(playlistIndex);$('playlistStart').value=cue.start;$('playlistEnd').value=cue.end;$('playlistTrimStatus').textContent='';$('playlistPrev').disabled=playlistIndex===0;$('playlistNext').disabled=playlistIndex===playlist.length-1;$('playlistStatus').textContent=(playlistIndex+1)+' / '+playlist.length+' · '+videoClock(cue.start)+' — '+videoClock(cue.end)+' · '+playerLabel(cue.side,cue.playerId)+' · '+cue.skill}
-function resetVideoOffset(){videoOffset=0;$('videoOffset').value='0';$('videoOffsetStatus').textContent='Поправка: 0 с.'}
-function setVideoOffset(seconds){
+function refreshPlaylistCamera(){
+ const sel=$('playlistCamera'),cue=playlist[playlistIndex],chosen=cue?.cameraId||'';
+ const rows=[['','Текущая камера'],...cameraFiles.map(x=>[x.id,x.file.name])];
+ if(chosen&&!rows.some(x=>x[0]===chosen))rows.push([chosen,'Удалённая камера · переназначьте']);
+ options(sel,rows);sel.value=chosen;sel.disabled=!cue;
+ $('playlistCameraStatus').textContent=cue?(chosen?'Назначена: '+(cameraFiles.find(x=>x.id===chosen)?.file.name||'недоступная камера'):'Используется текущая камера.') : '';
+}
+$('playlistCamera').onchange=()=>{if(playlistMatch!==match||!playlist.length)return;abortVideoRender();playlist[playlistIndex].cameraId=$('playlistCamera').value;refreshPlaylistCamera()};
+function cameraForCue(cue){
+ if(cue.cameraId){const row=cameraFiles.find(x=>x.id===cue.cameraId);if(!row)throw Error('Назначенная камера удалена. Переназначьте эпизод.');if(row.file!==localVideoFile){if(!row.alignment||!Number.isFinite(row.duration)||row.duration<=0)throw Error('Назначенная камера не синхронизирована.');return row}}
+ const v=$('videoPlayer');if(!localVideoFile)throw Error('Сначала откройте запись.');if(!videoAlignmentReady)throw Error('Сначала синхронизируйте камеру.');
+ if(!Number.isFinite(v.duration)||v.duration<=0)throw Error('Дождитесь загрузки записи.');return {file:localVideoFile,alignment:activeVideoAlignment(),duration:v.duration};
+}
+function refreshComparisonChoices(){
+ const sel=$('cameraCompareSelect'),prior=sel.value,rows=[['','Выберите другую камеру'],...cameraFiles.filter(x=>x.file!==localVideoFile).map(x=>[x.id,x.file.name+(x.alignment?'':' · нужна привязка')])];
+ options(sel,rows);if(rows.some(r=>r[0]===prior))sel.value=prior;
+}
+function pauseComparison(state=cameraComparison){
+ if(!state)return;state.playing=false;state.generation++;if(state.frame)cancelAnimationFrame(state.frame);state.frame=null;
+ for(const v of state.players)v.pause();
+}
+function closeComparison(){
+ const state=cameraComparison;cameraComparison=null;
+ if(state){pauseComparison(state);state.controller.abort();for(const v of state.players){v.removeAttribute('src');v.load()}for(const url of state.urls)URL.revokeObjectURL(url)}
+ $('cameraComparePanel').hidden=true;$('cameraCompareStatus').textContent='';
+}
+function compareWait(state,v,event,begin){
+ return new Promise((resolve,reject)=>{
+  const signal=state.controller.signal;
+  const clean=()=>{clearTimeout(timer);v.removeEventListener(event,ok);v.removeEventListener('error',bad);signal.removeEventListener('abort',cancel)};
+  const ok=()=>{clean();resolve()},bad=()=>{clean();reject(Error('Камера не загружается.'))},cancel=()=>{clean();reject(new DOMException('Сравнение закрыто','AbortError'))};
+  const timer=setTimeout(()=>{clean();reject(Error('Камера не ответила вовремя.'))},8000);
+  v.addEventListener(event,ok,{once:true});v.addEventListener('error',bad,{once:true});signal.addEventListener('abort',cancel,{once:true});
+  if(signal.aborted)return cancel();try{begin()}catch(e){clean();reject(e)}
+ });
+}
+async function seekComparison(state,time){
+ pauseComparison(state);const generation=state.generation,t=Math.max(0,Math.min(state.plan.duration,time));
+ await Promise.all(state.players.map((v,i)=>{const s=state.plan.spans[i],at=s.start+t*s.rate;if(Math.abs(v.currentTime-at)<0.005&&!v.seeking)return;return compareWait(state,v,'seeked',()=>{v.currentTime=at})}));
+ if(cameraComparison!==state||generation!==state.generation)return false;
+ state.time=t;$('cameraCompareTime').value=String(t);return true;
+}
+async function openComparison(){
+ closeComparison();const status=$('cameraCompareStatus');let state;
+ try{
+  if(playlistMatch!==match||!playlist.length)throw Error('Выберите эпизод.');
+  const cue=playlist[playlistIndex],second=$('cameraCompareSelect').value;if(!second)throw Error('Выберите другую камеру.');
+  const rows=[cameraForCue({}),cameraForCue({cameraId:second})];if(rows[0].file===rows[1].file)throw Error('Выберите разные записи.');
+  const plan=VA.comparison(cue,rows),players=[$('cameraCompareA'),$('cameraCompareB')];
+  state={plan,players,urls:rows.map(r=>URL.createObjectURL(r.file)),controller:new AbortController(),time:0,generation:0,playing:false,frame:null,ready:false};
+  cameraComparison=state;$('videoPlayer').pause();playlistStop=null;
+  $('cameraCompareNameA').textContent=rows[0].file.name;$('cameraCompareNameB').textContent=rows[1].file.name;
+  $('cameraComparePanel').hidden=false;$('cameraCompareTime').max=String(plan.duration);$('cameraCompareTime').value='0';
+  $('cameraComparePlay').disabled=true;$('cameraCompareTime').disabled=true;
+  status.textContent='Загрузка двух камер…';
+  await Promise.all(players.map((v,i)=>compareWait(state,v,'loadeddata',()=>{v.muted=true;v.src=state.urls[i]})));
+  if(cameraComparison!==state)return;
+  if(players.some(v=>!v.videoWidth||!v.videoHeight))throw Error('Одна из записей не содержит видео.');
+  if(!await seekComparison(state,0))return;
+  state.ready=true;$('cameraComparePlay').disabled=false;$('cameraCompareTime').disabled=false;status.textContent='Два ракурса готовы.';
+ }catch(e){if(!state||cameraComparison===state){closeComparison();status.textContent=e.message}}
+}
+async function playComparison(){
+ const state=cameraComparison;if(!state?.ready||state.playing)return;
+ const status=$('cameraCompareStatus'),{players,plan}=state;
+ try{
+  if(!await seekComparison(state,state.time>=plan.duration-.02?0:state.time))return;
+  const generation=state.generation;
+  for(let i=0;i<2;i++)players[i].playbackRate=plan.spans[i].rate;
+  state.playing=true;await Promise.all(players.map(v=>v.play()));
+  if(cameraComparison!==state||state.generation!==generation)return;
+  status.textContent='Синхронный просмотр · без звука';
+  let lastTime=state.time,lastMove=performance.now(),followerTime=players[1].currentTime,followerMove=lastMove;
+  function tick(){
+   if(cameraComparison!==state||!state.playing||state.generation!==generation)return;
+   try{
+    const t=Math.max(0,(players[0].currentTime-plan.spans[0].start)/plan.spans[0].rate);
+    if(t>=plan.duration-.015||players[0].ended){pauseComparison(state);state.time=plan.duration;$('cameraCompareTime').value=String(plan.duration);status.textContent='Эпизод завершён.';return}
+    if(t>lastTime+.01){lastTime=t;lastMove=performance.now()}
+    if(Math.abs(players[1].currentTime-followerTime)>.01&&!players[1].seeking){followerTime=players[1].currentTime;followerMove=performance.now()}
+    if(performance.now()-lastMove>2500||performance.now()-followerMove>2500||players[1].ended||players.some(v=>v.error)){pauseComparison(state);status.textContent='Просмотр остановлен: одна камера не успевает. Повторите запуск.';return}
+    const expected=plan.spans[1].start+t*plan.spans[1].rate;
+    if(!players[1].seeking&&Math.abs(players[1].currentTime-expected)>.15)players[1].currentTime=expected;
+    state.time=Math.min(t,plan.duration);$('cameraCompareTime').value=String(state.time);state.frame=requestAnimationFrame(tick);
+   }catch(e){pauseComparison(state);status.textContent=e.message}
+  }
+  state.frame=requestAnimationFrame(tick);
+ }catch(e){if(cameraComparison===state){pauseComparison(state);status.textContent=e.message}}
+}
+$('cameraCompareOpen').onclick=openComparison;
+$('cameraCompareClose').onclick=closeComparison;
+$('cameraCompareSelect').onchange=closeComparison;
+$('cameraComparePlay').onclick=playComparison;
+$('cameraComparePause').onclick=()=>{pauseComparison();if(cameraComparison)$('cameraCompareStatus').textContent='Пауза.'};
+$('cameraCompareTime').onchange=()=>{const state=cameraComparison;if(state?.ready)seekComparison(state,$('cameraCompareTime').valueAsNumber).catch(e=>{if(cameraComparison===state)$('cameraCompareStatus').textContent=e.message})};
+$('cameraCompare').ontoggle=()=>{if(!$('cameraCompare').open)closeComparison()};
+$('playlistMedia').addEventListener('toggle',()=>{if(!$('playlistMedia').open)closeComparison()});
+$('videoSection').addEventListener('toggle',()=>{if(!$('videoSection').open)closeComparison()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&cameraComparison){pauseComparison();$('cameraCompareStatus').textContent='Пауза: вкладка скрыта.'}});
+function clearPlaylist(){closeComparison();abortVideoRender();if(playlistStop!==null)$('videoPlayer').pause();playlist=[];playlistIndex=0;playlistMatch=null;playlistStop=null;$('playlistPanel').hidden=true;refreshPlaylistCamera()}
+function updatePlaylist(){if(playlistMatch&&playlistMatch!==match){clearPlaylist();return}if(!playlist.length)return;$('playlistPanel').hidden=false;$('playlistUp').disabled=playlistIndex===0;$('playlistDown').disabled=playlistIndex===playlist.length-1;$('playlistRemove').disabled=playlist.length===1;const cue=playlist[playlistIndex];$('playlistSelect').value=String(playlistIndex);refreshPlaylistCamera();$('playlistStart').value=cue.start;$('playlistEnd').value=cue.end;$('playlistTrimStatus').textContent='';$('playlistPrev').disabled=playlistIndex===0;$('playlistNext').disabled=playlistIndex===playlist.length-1;$('playlistStatus').textContent=(playlistIndex+1)+' / '+playlist.length+' · '+videoClock(cue.start)+' — '+videoClock(cue.end)+' · '+playerLabel(cue.side,cue.playerId)+' · '+cue.skill}
+function resetVideoOffset(){videoOffset=0;videoScale=1;videoSegmentModel=null;videoFirstAnchor=null;$('videoSegmentRows').value='';$('videoSegmentStatus').textContent='';$('videoOffset').value='0';$('videoOffsetStatus').textContent='Поправка: 0 с.'}
+function setVideoOffset(seconds,scale=1){
  const v=$('videoPlayer');if(!localVideoUrl||!Number.isFinite(v.duration)||v.duration<=0)throw Error('Загрузите видеозапись.');
- if(!Number.isFinite(seconds)||Math.abs(Math.round(seconds*100)/100)>=v.duration)throw Error('Поправка должна быть меньше длительности записи.');
- abortVideoRender();v.pause();playlistStop=null;videoOffset=Math.round(seconds*100)/100;$('videoOffset').value=String(videoOffset);$('videoOffsetStatus').textContent='Поправка: '+videoOffset+' с. Исходные метки не изменены.';
+ const model=VA.model(scale===1?Math.round(seconds*100)/100:seconds,scale);
+ if(Math.abs(model.offset)>=v.duration)throw Error('Поправка должна быть меньше длительности записи.');
+ closeComparison();abortVideoRender();v.pause();playlistStop=null;videoOffset=model.offset;videoScale=model.scale;videoSegmentModel=null;videoFirstAnchor=null;videoAlignmentReady=true;refreshVideoCameras();$('videoSegmentRows').value='';$('videoSegmentStatus').textContent='';
+ $('videoOffset').value=String(Math.round(videoOffset*10000)/10000);
+ $('videoOffsetStatus').textContent='Поправка: '+(Math.round(videoOffset*10000)/10000)+' с.'+(videoScale===1?'':' Масштаб времени: '+(Math.round(videoScale*1000000)/10000)+'%.')+' Исходные метки не изменены.';
 }
 function changeVideoOffset(work){try{setVideoOffset(work())}catch(e){$('videoOffsetStatus').textContent=e.message}}
 $('videoOffsetApply').onclick=()=>changeVideoOffset(()=>$('videoOffset').valueAsNumber);
 $('videoOffsetAnchor').onclick=()=>changeVideoOffset(()=>{if(playlistMatch!==match||!playlist.length)throw Error('Сначала выберите эпизод.');return $('videoPlayer').currentTime-playlist[playlistIndex].videoTimeSec});
 $('videoOffsetReset').onclick=()=>changeVideoOffset(()=>0);
+function currentVideoAnchor(){
+ const v=$('videoPlayer');
+ if(!localVideoFile||!Number.isFinite(v.duration)||v.duration<=0||playlistMatch!==match||!playlist.length||v.seeking)throw Error('Выберите эпизод, загрузите запись и дождитесь точного перехода.');
+ v.pause();playlistStop=null;
+ return {mark:playlist[playlistIndex].videoTimeSec,video:v.currentTime,source:match,file:localVideoFile};
+}
+$('videoAnchorFirst').onclick=()=>{try{videoFirstAnchor=currentVideoAnchor();$('videoOffsetStatus').textContent='Точка 1: метка '+videoFirstAnchor.mark+' → '+videoFirstAnchor.video.toFixed(2)+' с. Выберите более позднее касание.'}catch(e){$('videoOffsetStatus').textContent=e.message}};
+$('videoAnchorSecond').onclick=()=>{try{const second=currentVideoAnchor(),first=videoFirstAnchor;if(!first||first.source!==second.source||first.file!==second.file)throw Error('Сначала поставьте точку 1 на этой версии матча и записи.');const model=VA.calibrate(first,second);setVideoOffset(model.offset,model.scale)}catch(e){$('videoOffsetStatus').textContent=e.message}};
+function setVideoSegments(rows){
+ const v=$('videoPlayer'),m=VA.segments(rows);
+ if(!localVideoFile||!Number.isFinite(v.duration)||v.duration<=0)throw Error('Сначала загрузите запись с известной длительностью.');
+ if(m.segments.some(r=>r[3]>v.duration))throw Error('Интервал выходит за длительность записи.');
+ closeComparison();abortVideoRender();v.pause();playlistStop=null;videoOffset=0;videoScale=1;videoFirstAnchor=null;videoSegmentModel=m;videoAlignmentReady=true;refreshVideoCameras();
+ $('videoOffset').value='0';$('videoSegmentRows').value=m.segments.map(r=>r.join(' ')).join('\n');
+ $('videoOffsetStatus').textContent='Активно интервалов: '+m.segments.length+'. Исходные метки не изменены.';
+ $('videoSegmentStatus').textContent='Интервалы применены. Пропуски не воспроизводятся.';
+}
+$('videoSegmentApply').onclick=()=>{try{
+ const raw=$('videoSegmentRows').value.trim();if(!raw)throw Error('Введите интервалы.');
+ const rows=raw.split(/\r?\n/).filter(s=>s.trim()).map(s=>s.trim().split(/\s+/).map(v=>/^\d+(?:[.,]\d+)?$/.test(v)?Number(v.replace(',','.')):NaN));
+ setVideoSegments(rows);
+}catch(e){$('videoSegmentStatus').textContent=e.message+' Действующая синхронизация не изменена.'}};
 const videoAlignmentKey='volley-scout-video-alignment-v1';
 async function mediaFingerprint(file){
  if(!crypto.subtle)throw Error('Для сохранения синхронизации нужен HTTPS или localhost.');
@@ -2415,24 +2740,25 @@ async function mediaFingerprint(file){
  return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
 }
 async function rememberAlignment(action){
- const f=localVideoFile,source=match,v=$('videoPlayer'),status=$('videoOffsetStatus'),storedOffset=videoOffset;
+ const f=localVideoFile,source=match,v=$('videoPlayer'),status=$('videoOffsetStatus'),storedOffset=videoOffset,storedScale=videoScale,storedSegments=videoSegmentModel,storedReady=videoAlignmentReady;
  if(!f||!Number.isFinite(v.duration)||v.duration<=0){status.textContent='Сначала загрузите запись с известной длительностью.';return}
+ if(action==='save'&&!storedReady){status.textContent='Сначала синхронизируйте камеру.';return}
  try{
   const [scope,media]=await Promise.all([videoMatchScope(source),mediaFingerprint(f)]);
-  if(f!==localVideoFile||source!==match||storedOffset!==videoOffset)throw Error('Запись, матч или поправка изменились. Повторите действие.');
+  if(f!==localVideoFile||source!==match||storedOffset!==videoOffset||storedScale!==videoScale||storedSegments!==videoSegmentModel||storedReady!==videoAlignmentReady)throw Error('Запись, матч или поправка изменились. Повторите действие.');
   const raw=JSON.parse(localStorage.getItem(videoAlignmentKey)||'[]');
-  if(!Array.isArray(raw)||raw.length>30||raw.some(x=>!x||!Number.isFinite(x.offset)||typeof x.scope!=='string'||typeof x.media!=='string'))throw Error('Хранилище поправок повреждено.');
+  if(!Array.isArray(raw)||raw.length>30||raw.some(x=>!VA.validRecord(x)))throw Error('Хранилище поправок повреждено.');
   const row=raw.find(x=>x.scope===scope&&x.media===media);
   if(action==='restore'){
    if(!row)throw Error('Сохранённой поправки для этой записи и версии матча нет.');
-   if(confirm('Восстановить поправку '+row.offset+' с? Сверьте начало и конец записи.'))setVideoOffset(row.offset);
+   const model=VA.fromRecord(row);if(confirm('Восстановить сохранённую синхронизацию? Сверьте начало и конец записи.')){if(model.segments)setVideoSegments(model.segments);else setVideoOffset(model.offset,model.scale)}
   }else if(action==='forget'){
    if(!row)throw Error('Для этой записи нечего удалять.');
    if(confirm('Удалить сохранённую поправку? Текущая поправка не изменится.')){assertWriter();localStorage.setItem(videoAlignmentKey,JSON.stringify(raw.filter(x=>x!==row)));status.textContent='Сохранённая поправка удалена.'}
   }else{
    if(!row&&raw.length>=30)throw Error('Доступно 30 записей синхронизации; удалите неиспользуемую.');
-   const next={scope,media,offset:storedOffset};
-   assertWriter();localStorage.setItem(videoAlignmentKey,JSON.stringify(row?raw.map(x=>x===row?next:x):[...raw,next]));status.textContent='Поправка '+storedOffset+' с сохранена для этой записи.';
+   const next=VA.record(scope,media,storedSegments||VA.model(storedOffset,storedScale));
+   assertWriter();localStorage.setItem(videoAlignmentKey,JSON.stringify(row?raw.map(x=>x===row?next:x):[...raw,next]));status.textContent=(storedSegments?'Синхронизация интервалов':'Поправка '+(Math.round(storedOffset*10000)/10000)+' с')+' сохранена для этой записи.';
   }
  }catch(e){status.textContent=e.message}
 }
@@ -2466,7 +2792,7 @@ async function refreshVideoCollections(){
 function moveVideoCues(step){
  if(playlistMatch!==match||!playlist.length)return;
  const next=playlistIndex+step;if(next<0||next>=playlist.length)return;
- $('videoPlayer').pause();playlistStop=null;
+ closeComparison();abortVideoRender();$('videoPlayer').pause();playlistStop=null;
  [playlist[playlistIndex],playlist[next]]=[playlist[next],playlist[playlistIndex]];playlistIndex=next;renderPlaylistOptions();updatePlaylist();
 }
 function renderPlaylistOptions(){
@@ -2474,12 +2800,12 @@ function renderPlaylistOptions(){
 }
 function openVideoPlaylist(cues,name='',kind='custom'){
  if(!cues.length)return;
- abortVideoRender();$('videoPlayer').pause();playlistStop=null;playlist=cues;playlistIndex=0;playlistMatch=match;
+ closeComparison();abortVideoRender();$('videoPlayer').pause();playlistStop=null;playlist=cues;playlistIndex=0;playlistMatch=match;
  $('playlistName').value=name;$('playlistKind').value=kind;renderPlaylistOptions();
  showScreen('live',false);$('videoSection').open=true;updatePlaylist();$('playlistPanel').scrollIntoView({block:'nearest'});
 }
 $('playlistUp').onclick=()=>moveVideoCues(-1);$('playlistDown').onclick=()=>moveVideoCues(1);
-$('playlistRemove').onclick=()=>{if(playlistMatch!==match||playlist.length<=1)return;$('videoPlayer').pause();playlistStop=null;playlist.splice(playlistIndex,1);playlistIndex=Math.min(playlistIndex,playlist.length-1);renderPlaylistOptions();updatePlaylist()};
+$('playlistRemove').onclick=()=>{if(playlistMatch!==match||playlist.length<=1)return;closeComparison();abortVideoRender();$('videoPlayer').pause();playlistStop=null;playlist.splice(playlistIndex,1);playlistIndex=Math.min(playlistIndex,playlist.length-1);renderPlaylistOptions();updatePlaylist()};
 $('eventBuildPlaylist').onclick=()=>{
  const player=$('eventPlayer').value,skill=$('eventSkill').value,rotation=$('eventRotation').value;
  const label=$('eventPlayer').selectedOptions[0]?.textContent||'';
@@ -2523,23 +2849,32 @@ $('videoCollectionsLoad').onclick=async()=>{try{const source=match,scope=await v
 $('videoCollectionsDelete').onclick=async()=>{try{const value=$('videoCollectionsSelect').value;if(!value)return;const [scope,name]=JSON.parse(value);if(!confirm('Удалить подборку «'+name+'»?'))return;assertWriter();localStorage.setItem(collectionKey,JSON.stringify(readVideoCollections().filter(x=>x.scope!==scope||x.name!==name)));await refreshVideoCollections();$('videoCollectionsStatus').textContent='Подборка удалена.'}catch(e){$('videoCollectionsStatus').textContent=e.message}};
 $('videoCollectionsImport').onclick=()=>$('videoCollectionsFile').click();
 $('videoCollectionsFile').onchange=async()=>{const input=$('videoCollectionsFile'),f=input.files?.[0],source=match;input.value='';if(!f)return;try{if(f.size>500000)throw Error('Файл подборки слишком большой.');const record=JSON.parse(await f.text());if(source!==match)throw Error('Матч изменился.');await restoreVideoCollection(record);$('videoCollectionsStatus').textContent='JSON открыт. Чтобы оставить подборку на устройстве, сохраните её.'}catch(e){$('videoCollectionsStatus').textContent=e.message}};
-function selectPlaylist(index){if(!playlist.length)return;playlistStop=null;$('videoPlayer').pause();playlistIndex=Math.max(0,Math.min(index,playlist.length-1));updatePlaylist()}
+function selectPlaylist(index){if(!playlist.length)return;closeComparison();abortVideoRender();playlistStop=null;$('videoPlayer').pause();playlistIndex=Math.max(0,Math.min(index,playlist.length-1));updatePlaylist()}
 $('playlistSelect').onchange=()=>selectPlaylist(Number($('playlistSelect').value));$('playlistPrev').onclick=()=>selectPlaylist(playlistIndex-1);$('playlistNext').onclick=()=>selectPlaylist(playlistIndex+1);$('playlistClear').onclick=()=>{$('videoPlayer').pause();clearPlaylist()};
 function setPlaylistBounds(reset){
  if(playlistMatch!==match||!playlist.length)return;
  const cue=playlist[playlistIndex],v=$('videoPlayer'),status=$('playlistTrimStatus');
  const start=reset?cue.defaultStart:$('playlistStart').valueAsNumber,end=reset?cue.defaultEnd:$('playlistEnd').valueAsNumber;
  if(!Number.isFinite(start)||!Number.isFinite(end)||start<0||end<=start||end>86400){status.textContent='Начало должно быть неотрицательным и раньше конца (до 24 часов).';return}
- if(!reset&&localVideoUrl&&Number.isFinite(v.duration)&&end+videoOffset>v.duration){status.textContent='Конец превышает длительность видеозаписи.';return}
- v.pause();playlistStop=null;cue.start=start;cue.end=end;updatePlaylist();status.textContent=reset?'Восстановлены исходные границы.':'Границы применены.';
+ if(!reset&&videoSegmentModel){try{VA.clip(videoSegmentModel,{start,end,videoTimeSec:cue.videoTimeSec},v.duration)}catch(e){status.textContent=e.message;return}}
+ if(!reset&&!videoSegmentModel&&localVideoUrl&&Number.isFinite(v.duration)&&toVideoTime(end)>v.duration){status.textContent='Конец превышает длительность видеозаписи.';return}
+ closeComparison();abortVideoRender();v.pause();playlistStop=null;cue.start=start;cue.end=end;updatePlaylist();status.textContent=reset?'Восстановлены исходные границы.':'Границы применены.';
 }
 $('playlistApply').onclick=()=>setPlaylistBounds(false);
 $('playlistReset').onclick=()=>setPlaylistBounds(true);
 $('playlistCsv').onclick=()=>{
  if(playlistMatch!==match||!playlist.length)return;
  const v=$('videoPlayer'),duration=localVideoUrl&&Number.isFinite(v.duration)?v.duration:null;
- const rows=playlist.map((c,i)=>[c.set,c.rally,c.index+1,playerLabel(c.side,c.playerId),c.skill,c.videoTimeSec,c.start,c.end,duration===null?'Нужна запись':c.videoTimeSec+videoOffset>=duration||c.videoTimeSec+videoOffset<0||c.start+videoOffset>=duration?'Вне записи':c.end+videoOffset>duration||c.start+videoOffset<0?'Границы будут ограничены':'Готов',i+1,team(c.side),c.rotation??'',c.quality,c.result,c.score,videoOffset,Math.max(0,c.start+videoOffset),duration===null?c.end+videoOffset:Math.min(duration,c.end+videoOffset),$('playlistName').value.trim(),$('playlistKind').selectedOptions[0].textContent]);
- downloadText('volley-scout-edit-list.csv',window.ScoutReports.csv(rows,['Партия','Розыгрыш','Касание','Игрок','Элемент','Метка, с','Начало, с','Конец, с','Проверка по записи','Порядок','Команда','Расстановка','Оценка','Исход','Счёт до','Поправка, с','Начало видео, с','Конец видео, с','Подборка','Вид отчёта']),'text/csv;charset=utf-8');
+ const rows=playlist.map((c,i)=>{
+  let state='Нужна запись',start='',end='',offset='',scale='',camera='';
+  try{
+   const row=c.cameraId||localVideoFile?cameraForCue(c):{alignment:activeVideoAlignment(),duration:null,file:null};
+   const m=row.alignment;camera=row.file?.name||'';offset=m.segments?'':m.offset;scale=m.segments?'':m.scale;
+   const span=VA.clip(m,c,row.duration);start=span.start;end=span.end;if(row.duration!==null)state=span.limited?'Границы будут ограничены':'Готов';
+  }catch(e){state=e.message}
+  return [c.set,c.rally,c.index+1,playerLabel(c.side,c.playerId),c.skill,c.videoTimeSec,c.start,c.end,state,i+1,team(c.side),c.rotation??'',c.quality,c.result,c.score,offset,start,end,$('playlistName').value.trim(),$('playlistKind').selectedOptions[0].textContent,scale,camera];
+ });
+ downloadText('volley-scout-edit-list.csv',window.ScoutReports.csv(rows,['Партия','Розыгрыш','Касание','Игрок','Элемент','Метка, с','Начало, с','Конец, с','Проверка по записи','Порядок','Команда','Расстановка','Оценка','Исход','Счёт до','Поправка, с','Начало видео, с','Конец видео, с','Подборка','Вид отчёта','Масштаб времени','Камера']),'text/csv;charset=utf-8');
 };
 function abortVideoRender(){videoRenderJob?.abort()}
 function setVideoRenderControls(){
@@ -2552,24 +2887,21 @@ function setVideoRenderControls(){
  if(!ready)$('playlistRenderStatus').textContent='Выбранный способ экспорта в этом браузере недоступен. Попробуйте без звука или используйте монтажный CSV.';
 }
 async function renderVideoSelection(montage){
- if(videoRenderJob)return;
- const status=$('playlistRenderStatus'),progress=$('playlistRenderProgress'),v=$('videoPlayer'),source=match,file=localVideoFile,offset=videoOffset;
+ if(videoRenderJob)return;closeComparison();
+ const status=$('playlistRenderStatus'),progress=$('playlistRenderProgress'),v=$('videoPlayer'),source=match,file=localVideoFile,offset=videoOffset,scale=videoScale,segments=videoSegmentModel,alignment=activeVideoAlignment();
  let job;
  try{
-  if(!file||Number.isNaN(v.duration)||v.duration<=0)throw Error('Сначала откройте исходную запись и дождитесь её загрузки.');
   if(playlistMatch!==source||!playlist.length)throw Error('Список устарел.');
   const selection=montage?playlist:[playlist[playlistIndex]],includeAudio=$('playlistAudio').checked,format=$('playlistFormat').value;
-  const episodes=selection.map(c=>{
-   const start=Math.max(0,c.start+offset),end=Math.min(v.duration,c.end+offset),mark=c.videoTimeSec+offset;
-   if(mark<0||mark>=v.duration||end<=start)throw Error('В подборке есть эпизод вне записи. Проверьте синхронизацию.');
-   return {start,end};
-  });
+  const sources=[];
+  const episodes=selection.map(c=>{const row=cameraForCue(c),{start,end}=VA.clip(row.alignment,c,row.duration);let index=sources.indexOf(row.file);if(index<0){index=sources.length;sources.push(row.file)}return {start,end,source:index}});
+  if(sources.length>1&&includeAudio)throw Error('Монтаж из разных камер пока доступен только без звука.');
   const plan=window.ScoutVideoRender.plan(episodes,{includeAudio});
   const title=$('playlistName').value.trim().replace(/[^\p{L}\p{N} _.-]/gu,'_').slice(0,60)||'volley-scout';
   job=new AbortController();videoRenderJob=job;setVideoRenderControls();
   v.pause();playlistStop=null;progress.value=0;progress.hidden=false;status.textContent='Экспорт '+Math.ceil(plan.total)+' с, ориентир '+Math.ceil(plan.targetBytes/1048576)+' МиБ без накладных данных. Оставьте вкладку открытой.';
-  const result=await window.ScoutVideoRender.render(file,episodes,{signal:job.signal,includeAudio,format,onProgress:f=>{progress.value=f}});
-  if(job.signal.aborted||source!==match||file!==localVideoFile||offset!==videoOffset)throw new DOMException('Экспорт отменён','AbortError');
+  const result=await window.ScoutVideoRender.render(sources,episodes,{signal:job.signal,includeAudio,format,onProgress:f=>{progress.value=f}});
+  if(job.signal.aborted||source!==match||file!==localVideoFile||(offset!==videoOffset||scale!==videoScale||segments!==videoSegmentModel))throw new DOMException('Экспорт отменён','AbortError');
   downloadBlob(title+(montage?'-montage':'-clip')+'.'+result.extension,result.blob);
   progress.value=1;status.textContent='Видеофайл подготовлен'+(result.audio?'.':' без звука.');
  }catch(e){status.textContent=e.name==='AbortError'?'Экспорт отменён.':e.message}
@@ -2579,9 +2911,11 @@ function downloadBlob(name,blob){const url=URL.createObjectURL(blob),a=document.
 $('playlistClip').onclick=()=>renderVideoSelection(false);
 $('playlistMontage').onclick=()=>renderVideoSelection(true);
 $('playlistCancelRender').onclick=abortVideoRender;
+$('playlistName').addEventListener('input',abortVideoRender);
+$('playlistKind').addEventListener('change',abortVideoRender);
 $('playlistAudio').onchange=()=>{$('playlistRenderStatus').textContent='';setVideoRenderControls()};
 setVideoRenderControls();
-$('playlistPlay').onclick=async()=>{try{if(playlistMatch!==match||!playlist.length)throw Error('Список устарел');const v=$('videoPlayer'),cue=playlist[playlistIndex];if(!localVideoUrl||!Number.isFinite(v.duration)||v.duration<=0)throw Error('Сначала выберите видео и дождитесь загрузки');if(cue.videoTimeSec+videoOffset>=v.duration||cue.videoTimeSec+videoOffset<0)throw Error('Метка за пределами выбранной записи');const start=Math.max(0,Math.min(cue.start+videoOffset,v.duration)),end=Math.min(cue.end+videoOffset,v.duration);if(end<=start)throw Error('Нет доступного отрезка');v.pause();v.currentTime=start;playlistStop=end;await v.play()}catch(e){playlistStop=null;$('playlistStatus').textContent=e.message}};
+$('playlistPlay').onclick=async()=>{closeComparison();try{if(playlistMatch!==match||!playlist.length)throw Error('Список устарел');const v=$('videoPlayer'),cue=playlist[playlistIndex];if(!localVideoUrl||!Number.isFinite(v.duration)||v.duration<=0)throw Error('Сначала выберите видео и дождитесь загрузки');if(!videoAlignmentReady)throw Error('Сначала синхронизируйте камеру.');const {start,end}=VA.clip(activeVideoAlignment(),cue,v.duration);v.pause();v.currentTime=start;playlistStop=end;await v.play()}catch(e){playlistStop=null;$('playlistStatus').textContent=e.message}};
 $('videoPlayer').addEventListener('timeupdate',()=>{const v=$('videoPlayer');if(playlistStop!==null&&v.currentTime>=playlistStop){v.pause();playlistStop=null;$('playlistStatus').textContent='Эпизод завершён. Выберите следующий.'}});
 
 options($('livePosition'),fieldRoleOptions());options($('subPosition'),fieldRoleOptions());restoreSetupDraft();updateRosterCounts();render();let initialScreen='setup';try{initialScreen=localStorage.getItem(key+'-screen')||(match.rosters?.a?.[0]?.id==='A1'?'setup':'live')}catch{}showScreen(screens[initialScreen]?initialScreen:'setup',false);

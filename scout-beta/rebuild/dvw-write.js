@@ -35,7 +35,8 @@
   if(skill==='B'&&result==='error')fail('ошибка блока требует точного кода причины');
   if(result==='point'||result==='error'){
    const grade=result==='point'?'++':'=';
-   if(c.quality!==undefined&&c.quality!==grade)fail('оценка расходится с исходом касания');
+   if(c.quality===undefined||c.quality===null)fail('отсутствует оценка результативного касания');
+   if(c.quality!==grade)fail('оценка расходится с исходом касания');
    return analogGrades[grade];
   }
   if(!Object.hasOwn(analogGrades,c.quality))fail('неоднозначная оценка касания');
@@ -86,6 +87,7 @@
     for(const p of set.initial.rosters[side]){
      const original=byId[side].get(p.id);
      if(!original||roleOf(p)!==original.role)fail('изменение амплуа между партиями не поддерживается');
+     if(!/^\d{1,2}$/.test(String(p.number))||Number(p.number)!==original.number||field(p.name)!==original.name)fail('изменение имени или номера между партиями не поддерживается');
     }
    }
    const state=E.derive(set);

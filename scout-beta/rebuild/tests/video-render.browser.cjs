@@ -37,8 +37,8 @@ test('real local clip and ordered montage decode in Chromium',{timeout:60000},as
    try{await ScoutVideoRender.render(source,[{start:1,end:.5}])}catch(e){invalid=e.message}
    const ac=new AbortController();ac.abort();
    try{await ScoutVideoRender.render(source,[{start:0,end:.5}],{signal:ac.signal})}catch(e){aborted=e.name}
-   const during=new AbortController();
-   try{await ScoutVideoRender.render(source,[{start:0,end:1}],{signal:during.signal,onProgress:()=>during.abort()})}catch(e){activeAbort=e.name}
+   const during=new AbortController();let activeAbortMessage,activeAbortProgress=0;
+   try{await ScoutVideoRender.render(source,[{start:0,end:1}],{signal:during.signal,onProgress:()=>{activeAbortProgress++;during.abort()}})}catch(e){activeAbort=e.name;activeAbortMessage=e.message}
    // A recorder may wait for its first canvas frame before emitting "start".
    // Force that ordering so the old "await start; draw" deadlock fails deterministically.
    const NativeRecorder=window.MediaRecorder,nativeDraw=CanvasRenderingContext2D.prototype.drawImage;
@@ -56,6 +56,14 @@ test('real local clip and ordered montage decode in Chromium',{timeout:60000},as
    try{await ScoutVideoRender.render(source,[{start:.2,end:1.2}],{signal:gated.signal,onProgress:f=>{if(f>0)gated.abort()}})}
    catch(e){paintGateAbort=e.name}
    finally{clearTimeout(deadline);window.MediaRecorder=NativeRecorder;CanvasRenderingContext2D.prototype.drawImage=nativeDraw;}
+   const stopRace=new AbortController();let stopRaceAbort,stopRaceReached=false,cleanupThrew=false;
+   class StopRaceRecorder extends NativeRecorder {
+    stop(){const value=super.stop();if(stopRace.signal.aborted){cleanupThrew=true;throw Error('simulated cleanup race')}return value}
+   }
+   window.MediaRecorder=StopRaceRecorder;
+   try{await ScoutVideoRender.render(source,[{start:.2,end:1.2}],{signal:stopRace.signal,onProgress:()=>{stopRaceReached=true;stopRace.abort()}})}
+   catch(e){stopRaceAbort=e.name}
+   finally{window.MediaRecorder=NativeRecorder}
    const atFinish=new AbortController();let finishAbort;
    try{await ScoutVideoRender.render(source,[{start:.2,end:.65}],{signal:atFinish.signal,onProgress:f=>{if(f===1)atFinish.abort()}})}
    catch(e){finishAbort=e.name}
@@ -87,17 +95,19 @@ test('real local clip and ordered montage decode in Chromium',{timeout:60000},as
     const out=await ScoutVideoRender.render(avSource,[{start:.2,end:1.35}],{includeAudio:true,format});
     encoded[format]={type:out.blob.type,audio:out.audio,...await decodeAudio(out.blob)};
    }
+   const cameras=await ScoutVideoRender.render([source,avSource],[{source:0,start:.2,end:.7},{source:1,start:.2,end:.7},{source:0,start:.3,end:.8}]);
+   let mixedAudio;try{await ScoutVideoRender.render([source,avSource],[{source:0,start:.2,end:.7},{source:1,start:.2,end:.7}],{includeAudio:true})}catch(e){mixedAudio=e.message}
    let noAudio,unsupported;
    try{await ScoutVideoRender.render(source,[{start:.2,end:.9}],{format:'mov'})}catch(e){unsupported=e.message}
    try{await ScoutVideoRender.render(source,[{start:.2,end:.9}],{includeAudio:true,format:'webm'})}catch(e){noAudio=e.message}
    await acx.close();
-   return {one:await colors(one.blob),multi:await colors(multi.blob),audio:multi.audio,progress,invalid,aborted,activeAbort,paintGateAbort,paintAfterStart,finishAbort,formats,encoded,noAudio,unsupported};
+   return {one:await colors(one.blob),multi:await colors(multi.blob),cameras:await colors(cameras.blob),mixedAudio,audio:multi.audio,progress,invalid,aborted,activeAbort,activeAbortMessage,activeAbortProgress,paintGateAbort,paintAfterStart,stopRaceAbort,stopRaceReached,cleanupThrew,finishAbort,formats,encoded,noAudio,unsupported};
   });
-  console.log(JSON.stringify(result));assert.deepEqual(result.one.found,[0]);assert.deepEqual(result.multi.found,[2,0]);
+  console.log(JSON.stringify(result));assert.deepEqual(result.one.found,[0]);assert.deepEqual(result.multi.found,[2,0]);assert.deepEqual(result.cameras.found,[0,2,0]);assert.match(result.mixedAudio,/только без звука/);
   assert.ok(result.one.duration>.25&&result.one.duration<.85,JSON.stringify(result.one));
   assert.ok(result.multi.duration>.75&&result.multi.duration<1.6,JSON.stringify(result.multi));
   assert.ok(result.formats.includes('webm'));assert.match(result.noAudio,/звуковая дорожка/);assert.match(result.unsupported,/не поддерживает/);
   for(const [format,track] of Object.entries(result.encoded)){assert.equal(track.audio,true);assert.equal(track.type,'video/'+format);assert.ok(Math.abs(track.duration-1.15)<.2,JSON.stringify(track));assert.ok(track.peak>-55,JSON.stringify(track));assert.ok(Math.abs(track.maxTone-440)<30,JSON.stringify(track))}
-  assert.equal(result.audio,false);assert.equal(result.progress.at(-1),1);assert.match(result.invalid,/0,25/);assert.equal(result.aborted,'AbortError');assert.equal(result.activeAbort,'AbortError');assert.equal(result.paintAfterStart,true);assert.equal(result.paintGateAbort,'AbortError');assert.equal(result.finishAbort,'AbortError');
+  assert.equal(result.audio,false);assert.equal(result.progress.at(-1),1);assert.match(result.invalid,/0,25/);assert.equal(result.aborted,'AbortError');assert.ok(result.activeAbortProgress>0,JSON.stringify(result));assert.equal(result.activeAbort,'AbortError',JSON.stringify(result));assert.equal(result.paintAfterStart,true);assert.equal(result.paintGateAbort,'AbortError');assert.equal(result.finishAbort,'AbortError');assert.equal(result.stopRaceReached,true);assert.equal(result.cleanupThrew,true);assert.equal(result.stopRaceAbort,'AbortError');
  }finally{await browser.close();server.close()}
 });

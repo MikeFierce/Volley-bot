@@ -28,7 +28,7 @@ const upload=(p,id,data)=>p.locator('#'+id).setInputFiles({name:'fixture.json',m
  await a.waitForFunction(()=>document.querySelector('#seasonSelectionList').value==='Сезон теста');
  await click(a,'eventBuildPlaylist');await a.locator('#playlistName').fill('QA видеоподборка');await click(a,'playlistSave');
  await a.waitForFunction(()=>document.querySelector('#playlistTrimStatus').textContent.includes('сохранена'));
- await a.evaluate(key=>localStorage.setItem(key,JSON.stringify([{scope:'1'.repeat(64),media:'2'.repeat(64),offset:1.75}])),D.materialKeys.videoAlignmentRaw);
+ await a.evaluate(key=>localStorage.setItem(key,JSON.stringify([{scope:'1'.repeat(64),media:'2'.repeat(64),offset:1.75},{scope:'3'.repeat(64),media:'4'.repeat(64),model:{offset:0.75,scale:1.05}},{scope:'5'.repeat(64),media:'6'.repeat(64),segments:[[0,5,0,5],[6,11,5,10]]}])),D.materialKeys.videoAlignmentRaw);
  await a.locator('#backupPanel').evaluate(e=>e.open=true);
  const [download]=await Promise.all([a.waitForEvent('download'),click(a,'backupAll')]);
  const pack=JSON.parse(fs.readFileSync(await download.path(),'utf8'));assert.equal(pack.version,2);assert.equal(Object.keys(pack.materials).length,4);

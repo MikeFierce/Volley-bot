@@ -7,7 +7,7 @@ const phases=['serve','receive'];
 const rotate=value=>rotations.includes(value)?value:null;
 const skillOf=skill=>skill==='block'||skill==='Блок'?'block':skill==='dig'||skill==='Защита'?'dig':null;
 const counts=()=>({opportunities:0,wins:0,pct:null});
-const phaseRow=(ownRotation,opponentRotation)=>({ownRotation,opponentRotation,serve:counts(),receive:counts(),played:0,won:0});
+const phaseRow=(ownRotation,opponentRotation)=>({ownRotation,opponentRotation,serve:counts(),receive:counts(),played:0,won:0,clips:{serve:[],receive:[]}});
 function addPhase(row,phase,won){
  row.played++;if(won)row.won++;row[phase].opportunities++;if(won)row[phase].wins++;
 }
@@ -40,7 +40,10 @@ function analyze(match,engine,{side='a',set=null,ownRotation=null,opponentRotati
    const phase=r.before.serving===side?'serve':'receive',won=r.winner===side;
    const ownRow=getOrCreate(own,ownR,()=>phaseRow(ownR,null)),oppRow=getOrCreate(versus,oppR,()=>phaseRow(null,oppR));
    const pair=getOrCreate(matchups,JSON.stringify([ownR,oppR]),()=>phaseRow(ownR,oppR));
-   for(const row of [total,ownRow,oppRow,pair])addPhase(row,phase,won);
+   // One recorded anchor per rally; it may be a later action, not the rally start.
+   const index=r.contacts.findIndex(c=>Number.isFinite(c.videoTimeSec)&&c.videoTimeSec>=0),c=r.contacts[index];
+   const clip=c?{set:si+1,rally:ri+1,rallyId:r.id,index,side:c.side,playerId:c.playerId,skill:({serve:'Подача',receive:'Приём',set:'Передача',attack:'Атака',block:'Блок',dig:'Защита'})[c.skill]||c.skill,videoTimeSec:c.videoTimeSec}:null;
+   for(const row of [total,ownRow,oppRow,pair]){addPhase(row,phase,won);if(clip)row.clips[phase].push(clip)}
    let ambiguous=false;
    try{engine.validateTerminal(r.contacts);engine.validateContactSequence(r.contacts,r.before.onCourt)}catch{ambiguous=true}
    for(const [index,c] of r.contacts.entries()){

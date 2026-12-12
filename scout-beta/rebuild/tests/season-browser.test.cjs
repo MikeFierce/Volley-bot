@@ -38,9 +38,11 @@ function fixture(key,name){
  assert.match(await p.locator('#seasonStatus').innerText(),/2 матча/);
  const values=await p.locator('#seasonRows tr').allTextContents();
  assert.ok(values.some(t=>t.includes('qa-server')&&t.includes('2')));
+ assert.ok(values.some(t=>t.includes('Своя R1 · брейки')&&t.includes('2/2 (100%')));
+ assert.ok(values.some(t=>t.includes('Соперник R1 · брейки')&&t.includes('2/2 (100%')));
  const [d]=await Promise.all([p.waitForEvent('download'),p.locator('#seasonCsv').click()]);
  assert.equal(d.suggestedFilename(),'volleyscout-season.csv');
- const csv=fs.readFileSync(await d.path(),'utf8');assert.match(csv,/"qa-server";/);assert.match(csv,/"Сезон QA";/);
+ const csv=fs.readFileSync(await d.path(),'utf8');assert.match(csv,/"qa-server";/);assert.match(csv,/"Сезон QA";/);assert.match(csv,/Своя R1 · брейки/);
  const dup=list.filter({has:p.getByText('Версия первого матча — Соперник',{exact:false})}).first();
  await dup.locator('select').selectOption('a');assert.ok(await p.locator('#seasonCsv').isDisabled());
  await p.locator('#seasonRun').click();assert.match(await p.locator('#seasonStatus').innerText(),/версии|дубликат/i);assert.ok(await p.locator('#seasonCsv').isDisabled());
