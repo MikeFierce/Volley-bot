@@ -91,3 +91,10 @@ test('native DVW does not silently drop a tactical system or noncanonical conten
  const extra=raw.replace('GENERATOR-REL: P4','GENERATOR-REL: P4\r\nUPSTREAM: keep');
  assert.throws(()=>A.toMatch(new TextEncoder().encode(extra)),{code:'DVW_NATIVE_UNSUPPORTED'});
 });
+
+test('native DVW rejects missing grades and roster identity changes without altering the ledger',()=>{
+ function bad(mut,re){const m=fixture();mut(m);M.validateSnapshot(m);const before=JSON.stringify(m);assert.throws(()=>W.write(m,{teamNames:names}),re);assert.equal(JSON.stringify(m),before)}
+ bad(m=>{delete m.sets[0].events.flatMap(e=>e.contacts).find(c=>c.result==='point').quality},/отсутствует оценка/);
+ bad(m=>{m.sets[0].initial.rosters.a[0].number=77},/имени или номера/);
+ bad(m=>{m.sets[0].initial.rosters.a[0].name='Different name'},/имени или номера/);
+});
