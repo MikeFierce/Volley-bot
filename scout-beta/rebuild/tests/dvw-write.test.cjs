@@ -69,3 +69,25 @@ test('exports and independently rebuilds ordinary and decisive matches, but reje
   assert.throws(()=>A.toMatch(bytes(serialized.replace('GENERATOR-PRG: VolleyScout','GENERATOR-PRG: External'))),{code:'DVW_NATIVE_UNSUPPORTED'});
  }
 });
+
+test('native conversion rejects discordant regulation, metadata, setter and vendor sections',()=>{
+ const A=require('../dvw-analysis.js'),raw=W.write(fixture(true),{teamNames:names});
+ for(const input of [
+  raw.replace(';UTF-8;1;Z;',';UTF-8;9;Z;'),
+  raw.replace('H;Рубеж;2;','H;Рубеж;0;'),
+  raw.replace('*P03>LUp','*P09>LUp'),
+  raw.replace('[3SCOUT]','[3VIDEO]\r\nCamera0=example-file.mp4\r\n[3SCOUT]')
+ ]){
+  assert.notEqual(input,raw);assert.throws(()=>A.toMatch(new TextEncoder().encode(input)),{code:'DVW_NATIVE_UNSUPPORTED'});
+ }
+});
+
+test('native DVW does not silently drop a tactical system or noncanonical content',()=>{
+ const A=require('../dvw-analysis.js'),source=fixture(true);
+ source.sets[0].initial.systems={a:'5-1',b:'5-1'};
+ assert.throws(()=>W.write(source,{teamNames:names}),/5-1/);
+ const raw=W.write(fixture(true),{teamNames:names,date:'2026-02-28',time:'19:30:45'});
+ assert.equal(A.toMatch(new TextEncoder().encode(raw)).sets.length,3);
+ const extra=raw.replace('GENERATOR-REL: P4','GENERATOR-REL: P4\r\nUPSTREAM: keep');
+ assert.throws(()=>A.toMatch(new TextEncoder().encode(extra)),{code:'DVW_NATIVE_UNSUPPORTED'});
+});

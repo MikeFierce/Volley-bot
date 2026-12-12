@@ -82,7 +82,7 @@
   for(const [si,set] of match.sets.entries()){
    const n=si+1;
    for(const side of sides){
-    if(set.initial.systems?.[side]==='4-2')fail('расстановка 4–2 не поддерживается');
+    if(set.initial.systems?.[side]&&set.initial.systems[side]!=='free')fail('система расстановки '+set.initial.systems[side]+' не сохраняется в этом профиле DVW');
     for(const p of set.initial.rosters[side]){
      const original=byId[side].get(p.id);
      if(!original||roleOf(p)!==original.role)fail('изменение амплуа между партиями не поддерживается');

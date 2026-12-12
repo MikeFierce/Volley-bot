@@ -4,9 +4,9 @@
  */
 (function(root,factory){
  'use strict';
- if(typeof module==='object'&&module.exports)module.exports=factory(require('./dvw-preview.js'),require('./match.js'),require('./engine.js'));
- else root.ScoutDvwAnalysis=factory(root.ScoutDvwPreview,root.ScoutMatch,root.ScoutEngine);
-})(globalThis,function(D,M,E){
+ if(typeof module==='object'&&module.exports)module.exports=factory(require('./dvw-preview.js'),require('./match.js'),require('./engine.js'),()=>require('./dvw-write.js'));
+ else root.ScoutDvwAnalysis=factory(root.ScoutDvwPreview,root.ScoutMatch,root.ScoutEngine,()=>root.ScoutDvwWrite);
+})(globalThis,function(D,M,E,writer){
  'use strict';
  const skills=Object.freeze({S:'Подача',R:'Приём',E:'Передача',A:'Атака',B:'Блок',D:'Защита',F:'Свободный мяч'});
  const scoreCode=/^([*a])p(\d{2}):(\d{2})$/;
@@ -87,6 +87,19 @@
   const unsupported=summary.rawEvents.find(r=>r.type!=='lineup'||!/^[*a](?:P\d{2}>LUp|z[1-6](?:>LUp)?)$/.test(r.code));
   if(!summary.scoutProfile||unsupported)fail('DVW_NATIVE_UNSUPPORTED',unsupported);
   const {records}=D.scan(input,{encoding,allowTrailingNul:true});
+  // A generator label never authorizes dropping other vendor data.
+  const allowedSections=new Set(['3DATAVOLLEYSCOUT','3MATCH','3TEAMS','3MORE','3COMMENTS','3SET','3PLAYERS-H','3PLAYERS-V','3ATTACKCOMBINATION','3SETTERCALL','3WINNINGSYMBOLS','3RESERVE','3SCOUT']);
+  for(const [key,rows] of records){
+   if(!allowedSections.has(key)||(['3COMMENTS','3ATTACKCOMBINATION','3SETTERCALL','3WINNINGSYMBOLS','3RESERVE'].includes(key)&&rows.length))fail('DVW_NATIVE_UNSUPPORTED',rows[0]);
+  }
+  const header=records.get('3MATCH'),matchFields=header[0]?.text.split(';')||[];
+  if(header.length!==1||matchFields[9]!=='1'||matchFields[10]!=='Z')fail('DVW_NATIVE_UNSUPPORTED',header[0]);
+  const teamRows=records.get('3TEAMS');
+  if(teamRows.length!==2)fail('DVW_NATIVE_UNSUPPORTED',teamRows[2]);
+  for(const [i,row] of teamRows.entries()){
+   const f=row.text.split(';');
+   if(f[0]!==['H','V'][i]||f[2]!==String(summary.won[i])||f.slice(3).some(Boolean))fail('DVW_NATIVE_UNSUPPORTED',row);
+  }
   const nativeSkills={S:'serve',R:'receive',E:'set',A:'attack',B:'block',D:'dig'};
   const positions={'':'player','1':'libero','2':'outside','3':'opposite','4':'middle','5':'setter'};
   const qualities={'#':'++','+':'+','-':'-','=':'='};
@@ -107,6 +120,13 @@
    });
   }
   const lookup=new Map(records.get('3SCOUT').map(r=>[r.line,r.text.split(';')]));
+  for(const row of summary.rawEvents){
+   const f=lookup.get(row.line),side=row.code[0]==='*'?'a':'b',zoneText=f[side==='a'?9:10];
+   const num=Number(f[(side==='a'?14:20)+Number(zoneText)-1]);
+   const setter=rosters[side].find(p=>p.position==='setter');
+   if(!setter||!(/^[1-6]$/).test(zoneText)||num!==setter.number)fail('DVW_NATIVE_UNSUPPORTED',row);
+   if(row.code[1]==='P'?Number(row.code.slice(2,4))!==setter.number:row.code[2]!==zoneText)fail('DVW_NATIVE_UNSUPPORTED',row);
+  }
   let match=M.newMatch({rosters,bestOf:Math.max(...summary.won)===3?5:3});
   for(const entry of summary.scores){
    const points=summary.points.filter(p=>p.set===entry.set),opening=points[0]?.contacts[0],court=lineups[entry.set-1];
@@ -126,7 +146,7 @@
      const onCourt=Object.fromEntries(sides.map(side=>[side,E.onCourt(state,side)]));
      for(const line of [...p.contacts.map(c=>c.line),p.line]){
       const raw=lookup.get(line);
-      if(!raw||raw.slice(4,7).some(Boolean)||raw[11]||raw[12]||raw[13])throw Error();
+      if(!raw||raw.slice(3,8).some(Boolean)||raw[11]||raw[12]||raw[13]||raw.slice(26).some(Boolean))throw Error();
       const names=sides.flatMap(k=>['1','2','3','4','5','6'].map(z=>Number(onCourt[k][z]?.split('-').at(-1))));
       if(names.some((v,i)=>!v||v!==Number(raw[14+i])))throw Error();
      }
@@ -137,7 +157,17 @@
   }
   try{const state=M.validateSnapshot(match);if(!state.finished||state.won.a!==summary.won[0]||state.won.b!==summary.won[1])throw Error()}
   catch{fail('DVW_NATIVE_UNSUPPORTED')}
-  return {...match,teamNames:{a:summary.teams[0],b:summary.teams[1]}};
+  const teamNames={a:summary.teams[0],b:summary.teams[1]};
+  // The profile is safe only when every byte can be produced from retained
+  // match data and permitted date/time. Unrecognized metadata stays in the
+  // original file and may be analyzed, but never silently removed by JSON.
+  let canonical;
+  try{
+   canonical=new TextEncoder().encode(writer().write(match,{teamNames,date:matchFields[0],time:matchFields[1].replaceAll('.',':')}));
+  }catch{fail('DVW_NATIVE_UNSUPPORTED')}
+  const original=input instanceof Uint8Array?input:new Uint8Array(input);
+  if(encoding!=='utf-8'||original.length!==canonical.length||canonical.some((byte,i)=>original[i]!==byte))fail('DVW_NATIVE_UNSUPPORTED');
+  return {...match,teamNames};
  }
  return Object.freeze({build,toMatch,skills});
 });
