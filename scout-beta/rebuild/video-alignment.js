@@ -40,6 +40,19 @@ function clip(m,{start,end,videoTimeSec:mark},duration=null){
  if(y<=x)throw Error('Нет доступного отрезка.');
  return {start:x,end:y,mark:c,limited};
 }
+// Match-time synchronized comparison only for fully covered intervals.
+function comparison(cue,rows){
+ if(!Array.isArray(rows)||rows.length!==2)throw Error('Выберите два ракурса.');
+ const duration=cue.end-cue.start;
+ if(!Number.isFinite(duration)||duration<0.25)throw Error('Слишком короткий эпизод.');
+ const spans=rows.map(row=>{
+  if(!row?.alignment||!Number.isFinite(row.duration)||row.duration<=0)throw Error('Камера не синхронизирована.');
+  const span=clip(row.alignment,cue,row.duration);
+  if(span.limited)throw Error('Эпизод не полностью доступен в обеих камерах. Уточните границы.');
+  return {...span,rate:(span.end-span.start)/duration};
+ });
+ return {duration,spans};
+}
 function fromRecord(row){
  if(!row||typeof row!=='object')throw Error('Повреждена поправка.');
  if(['model','offset','segments'].filter(k=>Object.hasOwn(row,k)).length!==1)throw Error('Неоднозначная версия поправки.');
@@ -52,5 +65,5 @@ function record(scope,media,m){
  return m.scale===1?{scope,media,offset:m.offset}:{scope,media,model:{offset:m.offset,scale:m.scale}};
 }
 function validRecord(row){try{return typeof row.scope==='string'&&/^[0-9a-f]{64}$/.test(row.scope)&&typeof row.media==='string'&&/^[0-9a-f]{64}$/.test(row.media)&&!!fromRecord(row)}catch{return false}}
-return {model,calibrate,segments,at,inverse,stamp,clip,fromRecord,record,validRecord};
+return {model,calibrate,segments,at,inverse,stamp,clip,comparison,fromRecord,record,validRecord};
 });

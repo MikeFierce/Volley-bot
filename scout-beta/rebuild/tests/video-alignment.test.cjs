@@ -49,3 +49,13 @@ test('half-open cuts cannot assign two match instants to the same video instant'
  assert.equal(A.stamp(A.model(1),0.5),null);assert.equal(A.stamp(A.model(1),1.234),0.23);
  assert.equal(A.stamp(A.segments([[0,5,0,5],[5,10,7,12]]),6),null);
 });
+
+test('two camera comparison matches the full interval and independent playback rates',()=>{
+ const cue={start:5,end:7,videoTimeSec:6};
+ const rows=[{alignment:A.model(1),duration:10},{alignment:A.model(0,1.05),duration:10}];
+ const p=A.comparison(cue,rows);
+ assert.equal(p.duration,2);assert.equal(p.spans[0].start,6);assert.equal(p.spans[0].end,8);
+ assert.ok(Math.abs(p.spans[1].rate-1.05)<1e-8);
+ assert.throws(()=>A.comparison(cue,[rows[0],{...rows[1],duration:6.5}]),/не полностью/);
+ assert.throws(()=>A.comparison(cue,[rows[0],{alignment:A.segments([[0,5,0,5],[6,9,5,8]]),duration:10}]),/разрыв/);
+});
