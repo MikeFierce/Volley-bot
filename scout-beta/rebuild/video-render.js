@@ -77,7 +77,11 @@ async function render(file,episodes,{signal,onProgress=()=>{},includeAudio=false
   for(const [index,c] of clips.entries()){
    if(signal?.aborted)throw abort();
    if(index)await seek(c.start);
-   if(index)recorder.resume();else if(includeAudio)recorder.start(500);else await wait(recorder,'start',()=>recorder.start(500)); draw();
+   if(index)recorder.resume();
+   else if(includeAudio)recorder.start(500);
+   // Some encoders do not emit 'start' until they receive a frame.
+   else await wait(recorder,'start',()=>{recorder.start(500);draw()});
+   draw();
    await v.play();
    if(signal?.aborted)throw abort();
    await new Promise((resolve,reject)=>{
@@ -113,10 +117,20 @@ async function render(file,episodes,{signal,onProgress=()=>{},includeAudio=false
    const measured=Number.isFinite(verify.duration)?verify.duration:verify.currentTime;
    if(!Number.isFinite(measured)||Math.abs(measured-total)>Math.max(.18,total*.03))throw Error('Экспорт не прошёл проверку длительности: '+measured+' с вместо '+total.toFixed(2)+' с. Повторите в активной вкладке.');
   }finally{verify.pause();verify.removeAttribute('src');verify.load();URL.revokeObjectURL(output)}
+  if(signal?.aborted)throw abort();
   onProgress(1);
+  if(signal?.aborted)throw abort();
   return {blob,extension,audio:includeAudio};
+ }catch(e){
+  if(signal?.aborted)throw abort();
+  throw e;
  }finally{
-  v.pause();if(recorder&&recorder.state!=='inactive')recorder.stop();
+  v.pause();
+  // Recorder errors can race with abort while shutdown is already in flight.
+  if(recorder&&recorder.state!=='inactive'){
+   recorder.ondataavailable=null;recorder.onerror=null;
+   recorder.stop();
+  }
   for(const s of [stream,sourceAudio,checkAudio])s?.getTracks().forEach(t=>t.stop());
   v.removeAttribute('src');v.load();URL.revokeObjectURL(url);
  }
