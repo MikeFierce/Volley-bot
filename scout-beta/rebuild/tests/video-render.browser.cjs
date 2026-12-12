@@ -87,13 +87,15 @@ test('real local clip and ordered montage decode in Chromium',{timeout:60000},as
     const out=await ScoutVideoRender.render(avSource,[{start:.2,end:1.35}],{includeAudio:true,format});
     encoded[format]={type:out.blob.type,audio:out.audio,...await decodeAudio(out.blob)};
    }
+   const cameras=await ScoutVideoRender.render([source,avSource],[{source:0,start:.2,end:.7},{source:1,start:.2,end:.7},{source:0,start:.3,end:.8}]);
+   let mixedAudio;try{await ScoutVideoRender.render([source,avSource],[{source:0,start:.2,end:.7},{source:1,start:.2,end:.7}],{includeAudio:true})}catch(e){mixedAudio=e.message}
    let noAudio,unsupported;
    try{await ScoutVideoRender.render(source,[{start:.2,end:.9}],{format:'mov'})}catch(e){unsupported=e.message}
    try{await ScoutVideoRender.render(source,[{start:.2,end:.9}],{includeAudio:true,format:'webm'})}catch(e){noAudio=e.message}
    await acx.close();
-   return {one:await colors(one.blob),multi:await colors(multi.blob),audio:multi.audio,progress,invalid,aborted,activeAbort,paintGateAbort,paintAfterStart,finishAbort,formats,encoded,noAudio,unsupported};
+   return {one:await colors(one.blob),multi:await colors(multi.blob),cameras:await colors(cameras.blob),mixedAudio,audio:multi.audio,progress,invalid,aborted,activeAbort,paintGateAbort,paintAfterStart,finishAbort,formats,encoded,noAudio,unsupported};
   });
-  console.log(JSON.stringify(result));assert.deepEqual(result.one.found,[0]);assert.deepEqual(result.multi.found,[2,0]);
+  console.log(JSON.stringify(result));assert.deepEqual(result.one.found,[0]);assert.deepEqual(result.multi.found,[2,0]);assert.deepEqual(result.cameras.found,[0,2,0]);assert.match(result.mixedAudio,/только без звука/);
   assert.ok(result.one.duration>.25&&result.one.duration<.85,JSON.stringify(result.one));
   assert.ok(result.multi.duration>.75&&result.multi.duration<1.6,JSON.stringify(result.multi));
   assert.ok(result.formats.includes('webm'));assert.match(result.noAudio,/звуковая дорожка/);assert.match(result.unsupported,/не поддерживает/);

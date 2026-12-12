@@ -112,7 +112,7 @@ test('legacy marks and playlist never silently follow replaced local media',{tim
  assert.equal(await loc('videoOffset').inputValue(),'0.75');
  const driftCsv=page.waitForEvent('download');await loc('playlistCsv').click();
  const driftRows=fs.readFileSync(await (await driftCsv).path(),'utf8').trim().split(/\r?\n/).map(line=>line.split(';').map(s=>s.replace(/^"|"$/g,'')));
- assert.equal(driftRows[0].at(-1),'Масштаб времени');
+ assert.equal(driftRows[0][20],'Масштаб времени');assert.equal(driftRows[0][21],'Камера');
  assert.ok(Math.abs(Number(driftRows[2][16])-4.95)<1e-6);assert.ok(Math.abs(Number(driftRows[2][17])-10)<1e-6);
  await loc('playlistPlay').click();await page.waitForFunction(()=>!document.querySelector('#videoPlayer').paused && document.querySelector('#videoPlayer').currentTime>=4.94);
  await loc('videoPlayer').evaluate(v=>v.pause());
@@ -183,6 +183,11 @@ test('legacy marks and playlist never silently follow replaced local media',{tim
  await page.waitForFunction(()=>document.querySelector('#videoOffset').value==='1');
  await loc('videoCameraSelect').selectOption({label:'old.wav'});await loc('videoCameraOpen').click();
  await page.waitForFunction(()=>document.querySelector('#videoOffsetStatus').textContent.includes('Активно интервалов: 2'));
+ await loc('playlistMedia').evaluate(e=>e.open=true);await loc('playlistCamera').selectOption({label:'second.wav'});
+ const assignedCsv=page.waitForEvent('download');await loc('playlistCsv').click();
+ const assigned=fs.readFileSync(await (await assignedCsv).path(),'utf8').trim().split(/\r?\n/)[1].split(';').map(s=>s.replace(/^"|"$/g,''));
+ assert.equal(assigned[16],'6');assert.equal(assigned[17],'8');assert.equal(assigned[21],'second.wav');
+ await loc('playlistCamera').selectOption('');
  await loc('videoOffsetReset').click();
  await loc('playlistStart').fill('4.25');await loc('playlistEnd').fill('7.25');await loc('playlistApply').click();
  const setCollection=(record)=>loc('videoCollectionsFile').setInputFiles({name:'collection.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(record))});

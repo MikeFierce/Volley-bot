@@ -22,9 +22,10 @@ const maxSeconds=180,maxBytes=64*1024*1024,targetLongBytes=45*1024*1024,audioRat
 function plan(episodes,{includeAudio=false}={}){
  if(!Array.isArray(episodes)||!episodes.length||episodes.length>30)throw Error('Выберите от 1 до 30 эпизодов.');
  const clips=episodes.map(c=>{
-  const {start,end}=c||{};
+  const {start,end,source}=c||{};
   if(!Number.isFinite(start)||!Number.isFinite(end)||start<0||end-start<0.25)throw Error('Длительность эпизода должна быть не менее 0,25 с.');
-  return {start,end};
+  if(source!==undefined&&(!Number.isInteger(source)||source<0||source>3))throw Error('Некорректный индекс камеры.');
+  return {start,end,...(source===undefined?{}:{source})};
  });
  const total=clips.reduce((n,c)=>n+c.end-c.start,0);
  if(total>maxSeconds+1e-8)throw Error('Лимит экспорта — 180 с. Сократите подборку или скачайте монтажный CSV.');
@@ -36,11 +37,17 @@ async function render(file,episodes,{signal,onProgress=()=>{},includeAudio=false
  const candidates=formats({includeAudio}),extension=format==='auto'?candidates[0]:format;
  if(!candidates.includes(extension))throw Error('Браузер не поддерживает выбранный формат экспорта'+(includeAudio?' со звуком.':'.'));
  const mime=codec(extension,includeAudio);
- if(!(file instanceof Blob)||!file.size)throw Error('Выберите исходную запись.');
+ const sources=Array.isArray(file)?file:[file];
+ if(!sources.length||sources.length>4||sources.some(f=>!(f instanceof Blob)||!f.size))throw Error('Выберите от одной до четырёх исходных записей.');
  const {clips,total,videoBitsPerSecond,audioBitsPerSecond}=plan(episodes,{includeAudio});
+ if(clips.some(c=>(c.source??0)>=sources.length))throw Error('Камера эпизода недоступна.');
+ const used=new Set(clips.map(c=>c.source??0)),multi=used.size>1;
+ if(multi&&includeAudio)throw Error('Монтаж из разных камер пока доступен только без звука.');
+
  const abort=()=>new DOMException('Экспорт отменён.','AbortError');
  if(signal?.aborted)throw abort();
- const v=document.createElement('video'),canvas=document.createElement('canvas'),url=URL.createObjectURL(file);
+ const v=document.createElement('video'),canvas=document.createElement('canvas'),urls=sources.map(f=>URL.createObjectURL(f));
+ let activeSource=-1;
  let stream,sourceAudio,checkAudio,recorder,failure=null,fault=()=>{};
  function wait(target,evt,begin,ms=12000){
   return new Promise((resolve,reject)=>{
@@ -54,13 +61,24 @@ async function render(file,episodes,{signal,onProgress=()=>{},includeAudio=false
  }
  try{
   v.muted=true;v.playsInline=true;v.preload='auto';
-  await wait(v,'loadeddata',()=>{v.src=url});
-  if(!v.videoWidth||!v.videoHeight)throw Error('Файл не содержит поддерживаемого видеопотока.');
-  if(v.duration===Infinity)await wait(v,'seeked',()=>{v.currentTime=1e10});
-  if(!Number.isFinite(v.duration)||clips.some(c=>c.end>v.duration))throw Error('Границы выходят за пределы записи.');
+  async function loadSource(index){
+   if(activeSource===index)return;
+   v.pause();
+   await wait(v,'loadeddata',()=>{v.src=urls[index]});
+   if(!v.videoWidth||!v.videoHeight)throw Error('Файл камеры не содержит поддерживаемого видеопотока.');
+   if(v.duration===Infinity)await wait(v,'seeked',()=>{v.currentTime=1e10});
+   if(!Number.isFinite(v.duration)||clips.some(c=>(c.source??0)===index&&c.end>v.duration))throw Error('Границы выходят за пределы записи камеры.');
+   activeSource=index;
+  }
+  await loadSource(clips[0].source??0);
   const scale=Math.min(1,1280/v.videoWidth,720/v.videoHeight);
   canvas.width=Math.max(2,Math.round(v.videoWidth*scale/2)*2);canvas.height=Math.max(2,Math.round(v.videoHeight*scale/2)*2);
-  const ctx=canvas.getContext('2d',{alpha:false}),draw=()=>ctx.drawImage(v,0,0,canvas.width,canvas.height),seek=async time=>{if(Math.abs(v.currentTime-time)>0.001||v.seeking)await wait(v,'seeked',()=>{v.currentTime=time});draw()};
+  const ctx=canvas.getContext('2d',{alpha:false});
+  const draw=()=>{if(!multi){ctx.drawImage(v,0,0,canvas.width,canvas.height);return}
+   const fit=Math.min(canvas.width/v.videoWidth,canvas.height/v.videoHeight),w=v.videoWidth*fit,h=v.videoHeight*fit;
+   ctx.fillStyle='#000';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(v,(canvas.width-w)/2,(canvas.height-h)/2,w,h)
+  };
+  const seek=async time=>{if(Math.abs(v.currentTime-time)>0.001||v.seeking)await wait(v,'seeked',()=>{v.currentTime=time});draw()};
   await seek(clips[0].start);
   stream=canvas.captureStream(30);
   if(includeAudio){
@@ -76,7 +94,7 @@ async function render(file,episodes,{signal,onProgress=()=>{},includeAudio=false
   recorder.onerror=e=>{failure=e.error||Error('Не удалось записать видео в выбранном формате.');fault(failure)};
   for(const [index,c] of clips.entries()){
    if(signal?.aborted)throw abort();
-   if(index)await seek(c.start);
+   if(index){await loadSource(c.source??0);await seek(c.start)}
    if(index)recorder.resume();
    else if(includeAudio)recorder.start(500);
    // Some encoders do not emit 'start' until they receive a frame.
@@ -132,7 +150,7 @@ async function render(file,episodes,{signal,onProgress=()=>{},includeAudio=false
    recorder.stop();
   }
   for(const s of [stream,sourceAudio,checkAudio])s?.getTracks().forEach(t=>t.stop());
-  v.removeAttribute('src');v.load();URL.revokeObjectURL(url);
+  v.removeAttribute('src');v.load();for(const url of urls)URL.revokeObjectURL(url);
  }
 }
 root.ScoutVideoRender={supported,formats,plan,render};
