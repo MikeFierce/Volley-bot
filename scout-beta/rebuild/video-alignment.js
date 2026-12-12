@@ -20,10 +20,12 @@ function segments(rows){
  for(let i=1;i<out.length;i++)if(out[i][0]<out[i-1][1]||out[i][2]<out[i-1][3])throw Error('Интервалы пересекаются или расположены не по порядку.');
  return {segments:out};
 }
-const find=(m,x,k)=>m.segments.find((r,i)=>x>=r[k]&&(x<r[k+1]||x===r[k+1]&&(i===m.segments.length-1||m.segments[i+1][k]>x)));
+// All intervals are half-open, except the final endpoint. Clip boundaries use the chosen interval.
+const find=(m,x,k)=>m.segments.find((r,i)=>x>=r[k]&&(x<r[k+1]||x===r[k+1]&&i===m.segments.length-1));
 const translate=(r,x,k)=>r[2-k]+(x-r[k])*(r[3-k]-r[2-k])/(r[k+1]-r[k]);
 const at=(m,mark)=>{if(!m.segments)return mark*m.scale+m.offset;const r=find(m,mark,0);return r?translate(r,mark,0):NaN};
 const inverse=(m,video)=>{if(!m.segments)return (video-m.offset)/m.scale;const r=find(m,video,2);return r?translate(r,video,2):NaN};
+function stamp(m,video){const mark=inverse(m,video);if(!Number.isFinite(mark)||mark<0)return null;const rounded=Math.round(mark*100)/100;if(m.segments&&find(m,mark,0)!==find(m,rounded,0))return mark;return rounded}
 function clip(m,{start,end,videoTimeSec:mark},duration=null){
  if(![start,end,mark].every(Number.isFinite)||start<0||end<=start||mark<0)throw Error('Некорректные границы эпизода.');
  let a,b,c,limited=false;
@@ -50,5 +52,5 @@ function record(scope,media,m){
  return m.scale===1?{scope,media,offset:m.offset}:{scope,media,model:{offset:m.offset,scale:m.scale}};
 }
 function validRecord(row){try{return typeof row.scope==='string'&&/^[0-9a-f]{64}$/.test(row.scope)&&typeof row.media==='string'&&/^[0-9a-f]{64}$/.test(row.media)&&!!fromRecord(row)}catch{return false}}
-return {model,calibrate,segments,at,inverse,clip,fromRecord,record,validRecord};
+return {model,calibrate,segments,at,inverse,stamp,clip,fromRecord,record,validRecord};
 });

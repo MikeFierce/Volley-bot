@@ -21,11 +21,11 @@ test('explicit segments correct cuts and reject unmapped intervals without guess
  const m=A.segments([[0,6,0,6],[8,12,6,10],[14,20,12,18]]);
  assert.equal(A.at(m,5),5);assert.equal(A.at(m,9),7);assert.equal(A.inverse(m,7),9);
  assert.ok(Number.isNaN(A.at(m,7)));assert.ok(Number.isNaN(A.inverse(m,11)));
- assert.equal(A.inverse(m,6),8);assert.equal(A.at(m,6),6);
+ assert.equal(A.inverse(m,6),8);assert.ok(Number.isNaN(A.at(m,6)));
  assert.deepEqual(A.clip(m,{start:8,end:10,videoTimeSec:9},18),{start:6,end:8,mark:7,limited:false});
  assert.throws(()=>A.clip(m,{start:5,end:9,videoTimeSec:9},18),/разрыв/);
  assert.throws(()=>A.clip(m,{start:6,end:8,videoTimeSec:7},18),/разрыв/);
- assert.throws(()=>A.clip(m,{start:10,end:12,videoTimeSec:12},10),/пределами/);
+ assert.throws(()=>A.clip(m,{start:10,end:12,videoTimeSec:11},9),/пределами/);
 });
 test('segment boundaries touching on the match timeline choose the later interval',()=>{
  const m=A.segments([[0,5,0,5],[5,10,7,12]]);
@@ -40,4 +40,12 @@ test('segmented records round trip, reject overlaps, invalid scale and mixed ver
 });
 test('legacy clip keeps safe duration clipping',()=>{
  assert.deepEqual(A.clip(A.model(1),{start:2,end:12,videoTimeSec:5},10),{start:3,end:10,mark:6,limited:true});
+});
+
+test('half-open cuts cannot assign two match instants to the same video instant',()=>{
+ const m=A.segments([[0,6,0,6],[8,12,6,10]]);
+ assert.ok(Number.isNaN(A.at(m,6)));assert.equal(A.inverse(m,6),8);assert.equal(A.at(m,8),6);
+ assert.equal(A.stamp(m,5.999),5.999);assert.equal(A.stamp(m,6),8);
+ assert.equal(A.stamp(A.model(1),0.5),null);assert.equal(A.stamp(A.model(1),1.234),0.23);
+ assert.equal(A.stamp(A.segments([[0,5,0,5],[5,10,7,12]]),6),null);
 });
