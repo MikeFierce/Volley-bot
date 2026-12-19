@@ -28,6 +28,14 @@ async function exercise(engine,viewport){
   if(!(await page.locator('#proPanel').isVisible()))await page.locator('#proMode').click();
   assert.equal(await page.locator('#proSmartMode').isChecked(),true);
   await page.locator('#proProfileOpen').click();assert.match(await page.locator('#proSkillAliases').inputValue(),/h=s/);assert.match(await page.locator('#proAttackCatalog').inputValue(),/X5 Быстрая атака/);await page.locator('#proProfileCancel').click();
+  // The actual full-court control must save explicit coordinates and render the trajectory.
+  await page.locator('#courts .court.team-b button').filter({hasText:'Зона 1'}).first().click();
+  await page.locator('#proTouchDetails summary').click();await page.locator('#proServeType').selectOption('M');await page.locator('#proStartZone').selectOption('1');
+  for(const [id,v] of [['proOriginX','0.9'],['proOriginY','0.7'],['proTargetX','0.2'],['proTargetY','0.3']])await page.locator('#'+id).fill(v);
+  await page.locator('#proPointApply').click();await page.locator('#add').click();await saved(page);await page.locator('#mobileWinB').click();await saved(page);
+  const served=(await lastRally(page)).contacts[0];assert.equal(served.serveType,'M');assert.deepEqual(served.courtOrigin,{x:.9,y:.7});assert.deepEqual(served.courtTarget,{x:.2,y:.3});
+  await page.locator('#tabAnalysis').click();await page.locator('#proFullMap summary').click();await page.locator('#mapSide').selectOption('b');await page.locator('#mapSkill').selectOption('Подача');
+  await page.waitForFunction(()=>document.querySelector('#proMapStatus')?.textContent.includes('полные траектории: 1'));
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
   assert.deepEqual(errors,[]);await context.close();
   console.log('PASS professional SMART score, metadata persistence, attack report and local profile '+engine.name()+' '+viewport.width);

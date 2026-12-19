@@ -402,7 +402,7 @@ test('real x/y court positions are stored and map shows only actual measured mar
  await newCoachMatch(page);
  await page.locator('#courts .court').first().locator('.player').first().click();
  await page.getByRole('button',{name:'4. Атака'}).click();
- await disclose(page,'#touchSection > details');
+ await disclose(page,'#touchSection > details.mapInput');
  const svg=page.locator('#coordCourt'),rect=await svg.boundingBox();
  expect(rect).toBeTruthy();
  await page.locator('#pointModeOrigin').click();
