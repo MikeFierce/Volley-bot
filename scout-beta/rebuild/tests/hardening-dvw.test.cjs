@@ -101,5 +101,12 @@ test('triple-block identities roundtrip; double-block ambiguity is disclosed and
  const match=realisticMatch({seed:7,junctions:false}),set=match.sets[0],r=E.derive(set).rallies.find(x=>x.contacts.some(c=>['block','Блок'].includes(c.skill)&&c.result==='point'));
  const c=set.events.find(e=>e.id===r.id).contacts.find(c=>['block','Блок'].includes(c.skill)&&c.result==='point');c.blockPartners=['2','3','4'].map(z=>r.before.onCourt[c.side][z]).filter(x=>x!==c.playerId);
  const full=W.writeWithReport(match,opts),restored=await A.toMatch(bytes(full.text));assert.equal(W.write(restored,opts),full.text);assert.equal(restored.sets[0].events.flatMap(e=>e.contacts||[]).filter(x=>x.blockPartners?.length===2).length,1);
- c.blockPartners.pop();const partial=W.writeWithReport(match,opts);assert.ok(partial.omitted.some(x=>x.key==='blockPartners'));await assert.rejects(()=>A.toMatch(bytes(partial.text)),{code:'DVW_NATIVE_UNSUPPORTED'});
+ c.blockPartners.pop();const partial=W.writeWithReport(match,opts);assert.ok(partial.omitted.some(x=>x.key==='blockPartners'));const native=await A.toMatch(bytes(partial.text));const block=native.sets[0].events.flatMap(e=>e.contacts||[]).find(x=>x.blockCount===2);assert.ok(block);assert.equal(block.blockPartners,undefined);assert.equal(W.write(native,opts),partial.text);for(const side of ['a','b'])assert.deepEqual(E.statistics(native.sets[0]).teams[side].blockGroups,E.statistics(set).teams[side].blockGroups);assert.equal(Object.values(E.statistics(native.sets[0]).players).reduce((n,p)=>n+p.blockAssists,0),0);
+ const invalid=structuredClone(native);invalid.sets[0].events.flatMap(e=>e.contacts||[]).find(x=>x.blockCount===2).blockCount=4;assert.throws(()=>M.validateSnapshot(invalid),/block count/i);
+});
+
+test('DVW warns about fractional video time rounding; JSON remains exact',async()=>{
+ const match=realisticMatch({seed:7,junctions:false});const contact=match.sets[0].events.find(e=>e.type==='rally').contacts[0];contact.videoTimeSec=12.4;
+ const report=W.writeWithReport(match,opts);assert.ok(report.omitted.some(x=>x.key==='videoPrecision'&&x.count===1));assert.equal(contact.videoTimeSec,12.4);
+ const restored=await A.toMatch(bytes(report.text));assert.equal(restored.sets[0].events.find(e=>e.type==='rally').contacts[0].videoTimeSec,12);assert.equal(W.write(restored,opts),report.text);
 });

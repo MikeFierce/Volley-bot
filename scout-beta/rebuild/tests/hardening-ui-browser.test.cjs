@@ -32,6 +32,12 @@ const active=p=>p.evaluate(async()=>{const db=await ScoutDurable.open(indexedDB)
   assert.ok(set);
   // Import a realistic match with designated setters: P1–P6 by default, R1–R6 on request.
   const match=realisticMatch({seed:7});
+  // Verify the visible statistics, not just the engine. First set oracle:
+  // A 8 kills / 0 errors / 1 stuff / 10 attempts; B 7 / 5 / 8 / 23.
+  const one={...match,sets:[match.sets[0]],teamNames:{a:'Рубеж',b:'Гости'}};
+  await page.locator('#file').setInputFiles({name:'one-set.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(one))});await page.waitForFunction(()=>/Матч импортирован|отклонён/.test(document.querySelector('#message')?.textContent||''));assert.match(await page.locator('#message').innerText(),/Матч импортирован/);await saved(page);await page.locator('#tabAnalysis').click();
+  for(const all of [false,true]){await page.locator('#allSetsStats').setChecked(all);await page.waitForFunction(()=>document.querySelector('#teamStats')?.textContent.includes('эффективность: 70%')&&document.querySelector('#teamStats')?.textContent.includes('эффективность: -26.1%'));assert.match(await page.locator('#stats').innerText(),/Рубеж[^\n]*Атака: 2[^|\n]*эффективность 0%/)}
+  await page.locator('#tabLibrary').click();
   await page.locator('#file').setInputFiles({name:'real.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({...match,teamNames:{a:'Рубеж',b:'Гости'}}))});
   await page.waitForFunction(()=>/Матч импортирован|отклонён/.test(document.querySelector('#message')?.textContent||''));assert.match(await page.locator('#message').innerText(),/Матч импортирован/);await saved(page);
   await page.locator('#tabAnalysis').click();await page.locator('#allSetsStats').check();

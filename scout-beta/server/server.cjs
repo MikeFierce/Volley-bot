@@ -12,18 +12,20 @@ const error=(status,message)=>Object.assign(Error(message),{status});
 const STATIC=/^(?:index\.html|manifest\.webmanifest|icon\.svg|apple-touch-icon\.png|icon-(?:192|512)\.png|sw(?:-[a-z0-9.-]+)?\.js)$/;
 const TYPES={'.html':'text/html; charset=utf-8','.js':'application/javascript','.svg':'image/svg+xml','.png':'image/png','.webmanifest':'application/manifest+json'};
 function columns(db,table){return new Set(db.prepare('PRAGMA table_info('+table+')').all().map(c=>c.name))}
+function transaction(db,fn){db.exec('BEGIN IMMEDIATE');try{const result=fn();db.exec('COMMIT');return result}catch(e){try{db.exec('ROLLBACK')}catch{}throw e}}
 function openStore(filename){
  const db=new DatabaseSync(filename);db.exec('PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL; PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000;');
  db.exec(`CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY, login TEXT NOT NULL UNIQUE, salt TEXT NOT NULL, password_hash TEXT NOT NULL);
  CREATE TABLE IF NOT EXISTS sessions(token_hash TEXT PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, expires INTEGER NOT NULL);
  CREATE TABLE IF NOT EXISTS matches(user_id INTEGER NOT NULL REFERENCES users(id), id TEXT NOT NULL, revision INTEGER NOT NULL, payload TEXT NOT NULL, digest TEXT NOT NULL, request_id TEXT NOT NULL, updated INTEGER NOT NULL, PRIMARY KEY(user_id,id));`);
  // Additive migrations: older databases keep working and gain the new columns.
- const users=columns(db,'users'),matches=columns(db,'matches');
+ transaction(db,()=>{const users=columns(db,'users'),matches=columns(db,'matches');
  if(!users.has('disabled'))db.exec('ALTER TABLE users ADD COLUMN disabled INTEGER NOT NULL DEFAULT 0');
  if(!users.has('created'))db.exec('ALTER TABLE users ADD COLUMN created INTEGER');
  if(!users.has('password_changed'))db.exec('ALTER TABLE users ADD COLUMN password_changed INTEGER');
+ if(!users.has('auth_epoch'))db.exec('ALTER TABLE users ADD COLUMN auth_epoch INTEGER NOT NULL DEFAULT 0');
  if(!matches.has('team_names'))db.exec('ALTER TABLE matches ADD COLUMN team_names TEXT');
- db.exec('CREATE INDEX IF NOT EXISTS sessions_user ON sessions(user_id); CREATE INDEX IF NOT EXISTS matches_updated ON matches(user_id,updated)');
+ db.exec('CREATE INDEX IF NOT EXISTS sessions_user ON sessions(user_id); CREATE INDEX IF NOT EXISTS matches_updated ON matches(user_id,updated)')});
  return db;
 }
 function checkPassword(password){if(typeof password!=='string'||password.length<12||password.length>128)throw error(400,'weak_password')}
@@ -43,20 +45,20 @@ async function authenticate(db,login,password){
  return await verify(u,password)&&!u.disabled?u:null;
 }
 const userByLogin=(db,login)=>{const u=typeof login==='string'&&LOGIN.test(login)?db.prepare('SELECT id,login,disabled FROM users WHERE login=?').get(login):null;if(!u)throw Error('Unknown login');return u};
-function transaction(db,fn){db.exec('BEGIN IMMEDIATE');try{const result=fn();db.exec('COMMIT');return result}catch(e){db.exec('ROLLBACK');throw e}}
-function currentCredential(db,record){return !!db.prepare('SELECT 1 FROM users WHERE id=? AND disabled=0 AND salt=? AND password_hash=?').get(record.id,record.salt,record.password_hash)}
-async function setPassword(db,login,password,{record=null,sessionToken=null,issueToken=null}={}){
- checkPassword(password);const u=userByLogin(db,login),{salt,digest}=await digestPassword(password);
- return transaction(db,()=>{
-  // Recheck the verified credential AND the initiating session after asynchronous hashing.
-  // Password resets, concurrent changes and revocations must not revive obsolete sessions.
-  if(record&&(!currentCredential(db,record)||!db.prepare('SELECT 1 FROM sessions WHERE token_hash=? AND user_id=? AND expires>?').get(sessionToken,u.id,Date.now())))throw error(401,'unauthorized');
-  db.prepare('UPDATE users SET salt=?,password_hash=?,password_changed=? WHERE id=?').run(salt,digest,Date.now(),u.id);
-  db.prepare('DELETE FROM sessions WHERE user_id=?').run(u.id);return issueToken?issueToken(u.id):null;
- });
+// A credential read before an asynchronous scrypt is only a snapshot. All
+// issue/reset/revoke/disable operations must serialize in SQLite, including CLI
+// calls on another connection, and reject snapshots invalidated in the meantime.
+function assertCurrentAccount(db,u){
+ const current=db.prepare('SELECT auth_epoch,disabled,password_hash,salt FROM users WHERE id=?').get(u.id);
+ if(!current||current.disabled||current.auth_epoch!==u.auth_epoch||current.password_hash!==u.password_hash||current.salt!==u.salt)throw error(401,'invalid_credentials');
 }
-function setDisabled(db,login,disabled){const u=userByLogin(db,login);db.prepare('UPDATE users SET disabled=? WHERE id=?').run(disabled?1:0,u.id);if(disabled)db.prepare('DELETE FROM sessions WHERE user_id=?').run(u.id)}
-function revokeSessions(db,login){const u=userByLogin(db,login);return Number(db.prepare('DELETE FROM sessions WHERE user_id=?').run(u.id).changes)}
+function eraseSessions(db,userId){return Number(db.prepare('DELETE FROM sessions WHERE user_id=?').run(userId).changes)}
+function replacePassword(db,userId,{salt,digest}){db.prepare('UPDATE users SET salt=?,password_hash=?,password_changed=?,auth_epoch=auth_epoch+1 WHERE id=?').run(salt,digest,Date.now(),userId);eraseSessions(db,userId)}
+function newSession(db,userId){const token=crypto.randomBytes(32).toString('hex');db.prepare('INSERT INTO sessions VALUES(?,?,?)').run(hash(token),userId,Date.now()+SESSION_MS);return token}
+async function setPassword(db,login,password){checkPassword(password);const u=userByLogin(db,login),credentials=await digestPassword(password);transaction(db,()=>replacePassword(db,u.id,credentials))}
+function setDisabled(db,login,disabled){const u=userByLogin(db,login);transaction(db,()=>{const changed=db.prepare('UPDATE users SET disabled=?,auth_epoch=auth_epoch+1 WHERE id=? AND disabled<>?').run(disabled?1:0,u.id,disabled?1:0).changes;if(disabled||changed)eraseSessions(db,u.id)})}
+function revokeUserSessions(db,userId){return transaction(db,()=>{db.prepare('UPDATE users SET auth_epoch=auth_epoch+1 WHERE id=?').run(userId);return eraseSessions(db,userId)})}
+function revokeSessions(db,login){return revokeUserSessions(db,userByLogin(db,login).id)}
 function listUsers(db){return db.prepare('SELECT u.login,u.disabled,u.created,u.password_changed,(SELECT COUNT(*) FROM matches m WHERE m.user_id=u.id) AS matches,(SELECT COUNT(*) FROM sessions s WHERE s.user_id=u.id AND s.expires>?) AS sessions FROM users u ORDER BY u.login').all(Date.now())}
 function backup(db,destination){const target=path.resolve(destination);if(fs.existsSync(target))throw Error('Backup target exists');db.exec('VACUUM INTO '+"'"+target.replaceAll("'","''")+"'");return target}
 function validateSnapshot(s){
@@ -103,8 +105,7 @@ function createServer({db,origin,root=path.resolve(__dirname,'../rebuild'),trust
  const json=(res,status,value)=>{res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});res.end(JSON.stringify(value))};
  const readToken=req=>{const value=(req.headers.cookie||'').split(';').map(x=>x.trim()).find(x=>x.startsWith(cookieName+'='))?.slice(cookieName.length+1);return /^[a-f0-9]{64}$/.test(value||'')?hash(value):null};
  const session=req=>{const t=readToken(req);return t?db.prepare('SELECT s.user_id,u.login FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=? AND s.expires>? AND u.disabled=0').get(t,Date.now()):null};
- const issueToken=userId=>{const token=crypto.randomBytes(32).toString('hex');db.prepare('INSERT INTO sessions VALUES(?,?,?)').run(hash(token),userId,Date.now()+SESSION_MS);return token};
- const setCookie=(res,token)=>res.setHeader('Set-Cookie',cookieName+'='+token+cookieAttrs+'; Max-Age='+SESSION_MS/1000);
+ const issue=(res,token)=>res.setHeader('Set-Cookie',cookieName+'='+token+cookieAttrs+'; Max-Age='+SESSION_MS/1000);
  const reserveLogin=()=>{if(concurrentLogins>=4)throw error(429,'try_later');concurrentLogins++};
  return http.createServer({maxHeaderSize:8192,requestTimeout:30000,headersTimeout:10000},async(req,res)=>{
   res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Referrer-Policy','no-referrer');res.setHeader('X-Frame-Options','DENY');
@@ -118,20 +119,22 @@ function createServer({db,origin,root=path.resolve(__dirname,'../rebuild'),trust
      rate(req);const b=await jsonBody(req);if(loginLocked(b?.login))throw error(429,'try_later');
      reserveLogin();let u;try{u=await authenticate(db,b?.login,b?.password)}finally{concurrentLogins--}
      if(!u){loginFailed(b?.login);throw error(401,'invalid_credentials')}
-     const token=transaction(db,()=>{if(!currentCredential(db,u))throw error(401,'invalid_credentials');db.prepare('DELETE FROM sessions WHERE expires<=?').run(Date.now());const prior=readToken(req);if(prior)db.prepare('DELETE FROM sessions WHERE token_hash=?').run(prior);return issueToken(u.id)});
-     failures.delete(u.login);setCookie(res,token);return json(res,200,{login:u.login});
+     const token=transaction(db,()=>{assertCurrentAccount(db,u);db.prepare('DELETE FROM sessions WHERE expires<=?').run(Date.now());const prior=readToken(req);if(prior)db.prepare('DELETE FROM sessions WHERE token_hash=?').run(prior);return newSession(db,u.id)});
+     failures.delete(u.login);issue(res,token);return json(res,200,{login:u.login});
     }
     const u=session(req);if(!u)throw error(401,'unauthorized');
     if(p==='/api/session'&&method==='GET')return json(res,200,{login:u.login});
     if(p==='/api/session'&&method==='DELETE'){db.prepare('DELETE FROM sessions WHERE token_hash=?').run(readToken(req));res.setHeader('Set-Cookie',cookieName+'='+cookieAttrs+'; Max-Age=0');return json(res,200,{ok:true})}
-    if(p==='/api/sessions'&&method==='DELETE'){db.prepare('DELETE FROM sessions WHERE user_id=?').run(u.user_id);res.setHeader('Set-Cookie',cookieName+'='+cookieAttrs+'; Max-Age=0');return json(res,200,{ok:true})}
+    if(p==='/api/sessions'&&method==='DELETE'){revokeUserSessions(db,u.user_id);res.setHeader('Set-Cookie',cookieName+'='+cookieAttrs+'; Max-Age=0');return json(res,200,{ok:true})}
     if(p==='/api/password'&&method==='POST'){
      rate(req);const b=await jsonBody(req);if(loginLocked(u.login))throw error(429,'try_later');
      const record=db.prepare('SELECT * FROM users WHERE id=?').get(u.user_id);
      reserveLogin();try{
       const ok=await verify(record,b?.currentPassword);if(!ok){loginFailed(u.login);throw error(401,'invalid_credentials')}
       checkPassword(b?.newPassword);if(b.newPassword===b.currentPassword)throw error(400,'same_password');
-      const token=await setPassword(db,u.login,b.newPassword,{record,sessionToken:readToken(req),issueToken});failures.delete(u.login);setCookie(res,token);return json(res,200,{ok:true,login:u.login});
+      const credentials=await digestPassword(b.newPassword);
+      const token=transaction(db,()=>{assertCurrentAccount(db,record);if(session(req)?.user_id!==u.user_id)throw error(401,'unauthorized');replacePassword(db,u.user_id,credentials);return newSession(db,u.user_id)});
+      failures.delete(u.login);issue(res,token);return json(res,200,{ok:true,login:u.login});
      }finally{concurrentLogins--}
     }
     if(p==='/api/matches'&&method==='GET'){const rows=db.prepare('SELECT id,revision,updated,team_names,CASE WHEN team_names IS NULL THEN payload END AS payload FROM matches WHERE user_id=? ORDER BY updated DESC').all(u.user_id);return json(res,200,{matches:rows.map(({payload,team_names,...r})=>({...r,teamNames:team_names?JSON.parse(team_names):JSON.parse(payload).teamNames}))})}

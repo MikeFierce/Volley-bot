@@ -1,6 +1,6 @@
 # VolleyScout — серверное развёртывание
 
-Выпускаемая сборка — **`scout-beta/rebuild`** (PWA, сборка `2026-12-19-p5.0-r1`) и **`scout-beta/server/server.cjs`** (API облачных копий). Остальные каталоги `scout-beta/*` — ранние прототипы, они не разворачиваются. Telegram-бот (корень репозитория) этим комплектом не затрагивается.
+Выпускаемая сборка — **`scout-beta/rebuild`** (PWA, сборка `2026-12-19-p5.1-r1`) и **`scout-beta/server/server.cjs`** (API облачных копий). Остальные каталоги `scout-beta/*` — ранние прототипы, они не разворачиваются. Telegram-бот (корень репозитория) этим комплектом не затрагивается.
 
 ## Варианты
 
@@ -17,7 +17,7 @@
 1. Node.js 22.13+ (`node --version`). Пользователь без прав: `useradd --system --home /opt/volleyscout volleyscout`.
 2. Код: `git clone … /opt/volleyscout && cd /opt/volleyscout && git checkout <релизный тег>`.
 3. Unit-файл: `cp scout-beta/deploy/volleyscout.service /etc/systemd/system/`, в нём указать `SCOUT_PUBLIC_ORIGIN=https://<ваш домен>` (точно, без завершающего `/`).
-4. nginx: `cp scout-beta/deploy/volleyscout-proxy.conf /etc/nginx/snippets/`, `cp scout-beta/deploy/nginx-volleyscout.conf /etc/nginx/sites-available/volleyscout`, заменить `scout.example.ru`, выпустить сертификат (`certbot --nginx -d …`), `nginx -t && systemctl reload nginx`.
+4. nginx: `cp scout-beta/deploy/volleyscout-proxy.conf /etc/nginx/snippets/`, `cp scout-beta/deploy/nginx-volleyscout.conf /etc/nginx/sites-available/volleyscout`, заменить `scout.example.ru`, выпустить сертификат (`certbot --nginx -d …`), `ln -s /etc/nginx/sites-available/volleyscout /etc/nginx/sites-enabled/volleyscout && nginx -t && systemctl reload nginx`.
 5. Запуск: `systemctl daemon-reload && systemctl enable --now volleyscout`, проверка: `curl -s https://<домен>/api/health` → `{"ok":true}`.
 6. Аккаунты (пароль вводится в стандартный ввод, не в аргументы):
    ```sh
@@ -25,7 +25,7 @@
    sudo -u volleyscout env SCOUT_DB=/var/lib/volleyscout/scout.sqlite node scout-beta/server/server.cjs create-user andrey
    ```
    Остальные команды: `list-users`, `reset-password <login>` (пароль из stdin; все сессии пользователя закрываются), `disable-user <login>`, `enable-user <login>`, `revoke-sessions <login>`, `backup <файл>`.
-7. Резервные копии: `cp scout-beta/deploy/backup.sh` в cron (пример в файле). Восстановление: остановить сервис, заменить `scout.sqlite` копией, удалить `scout.sqlite-wal` и `scout.sqlite-shm`, запустить.
+7. Резервные копии: сначала `install -d -o volleyscout -g volleyscout -m 0700 /var/backups/volleyscout` от root; затем настроить cron для выполнения `/opt/volleyscout/scout-beta/deploy/backup.sh` от пользователя `volleyscout` (пример в файле). Восстановление: остановить сервис, заменить `scout.sqlite` копией, удалить `scout.sqlite-wal` и `scout.sqlite-shm`, запустить.
 
 `SCOUT_TRUST_PROXY=1` включает учёт адреса клиента из `X-Forwarded-For` только для запросов, пришедших от локального прокси. Без него все пользователи за nginx делили бы один лимит попыток входа. Дополнительно действует блокировка логина после 10 неудачных попыток на 15 минут.
 

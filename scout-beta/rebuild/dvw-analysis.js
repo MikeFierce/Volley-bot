@@ -202,11 +202,11 @@
      if(m[5]&&m[5]!=='~')c.zone=m[5];
      if(m[6]&&m[6]!=='~'){if(skill!=='attack')throw Error('subtype');c.attackType=subtypes[m[6]]}
      if(raw[12])c.videoTimeSec=Number(raw[12]);
-     // Exact player identities are not encoded for double blocks. Never guess.
-     // For a triple block all three front-row players are uniquely determined.
+     // A double block has an unknown partner; preserve the count without
+     // inventing assists. In a triple block all front-row players are known.
      if(skill==='block'&&m[7]&&m[7]!=='~'){
       const count=Number(m[7]);if(count===3){const state=E.derive(match.sets.at(-1)),court=E.onCourt(state,side);c.blockPartners=['2','3','4'].map(z=>court[z]).filter(id=>id!==c.playerId)}
-      else if(count!==1)throw Error('block partner identities unavailable');
+      else if(count===2)c.blockCount=2;else if(count!==1)throw Error('block count');
      }
      pending.push(c);continue;
     }
