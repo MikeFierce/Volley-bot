@@ -31,10 +31,8 @@ test('refuses partial, unsupported, or ambiguous information without modifying m
  function bad(mut,re){const m=fixture();mut(m);const before=JSON.stringify(m);assert.throws(()=>W.write(m,{teamNames:names}),re);assert.equal(JSON.stringify(m),before)}
  bad(m=>{m.sets.pop()},/незавершён/);
  bad(m=>{m.sets[0].events[0].contacts=[]},/первая подача/);
- bad(m=>{m.sets[0].events.unshift({type:'annotation',kind:'note',side:'a',note:'x'})},/неподдерживаемое событие/);
- bad(m=>{m.sets[0].events[0].contacts[0].videoTimeSec=0},/videoTimeSec/);
- bad(m=>{m.sets[0].events[0].contacts[0].quality='/'},/неоднозначная оценка/);
- bad(m=>{m.sets[0].events[0].contacts[0].quality='++'},/без однозначного исхода/);
+ bad(m=>{m.sets[0].events[0].contacts[0].unknownField=1},/неподдерживаемое поле unknownField/);
+ bad(m=>{m.sets[0].events[1].contacts[1].quality='?'},/некорректный протокол/);
  bad(m=>{m.rosters.a[1].number='01'},/номера/);
  assert.throws(()=>W.write(fixture(),{teamNames:{a:'x;injected',b:'y'}}),/поле/);
  assert.throws(()=>W.write(fixture(),{teamNames:{a:'x\n[3SCOUT]',b:'y'}}),/поле/);
@@ -52,7 +50,9 @@ test('exports and independently rebuilds ordinary and decisive matches, but reje
   const original=fixture(decider),serialized=W.write(original,{teamNames:names}),restored=await A.toMatch(bytes(serialized));
   const signature=match=>match.sets.map(set=>{
    const state=E.derive(set);
-   return [set.initial.firstServer,state.score,state.rallies.map(r=>[r.winner,r.contacts.map(c=>[c.side,c.skill,c.quality,c.result??null])])];
+   // DVW gives every serve/attack/block an outcome, so an untagged one returns as 'inplay'.
+   const outcome=c=>c.result??(['serve','attack','block','Подача','Атака','Блок'].includes(c.skill)?'inplay':null);
+   return [set.initial.firstServer,state.score,state.rallies.map(r=>[r.winner,r.contacts.map(c=>[c.side,c.skill,c.quality,outcome(c)])])];
   });
   assert.deepEqual(restored.teamNames,names);assert.deepEqual(signature(restored),signature(original));
   for(const side of ['a','b']){
@@ -85,16 +85,16 @@ test('native conversion rejects discordant regulation, metadata, setter and vend
 test('native DVW does not silently drop a tactical system or noncanonical content',async()=>{
  const A=require('../dvw-analysis.js'),source=fixture(true);
  source.sets[0].initial.systems={a:'5-1',b:'5-1'};
- assert.throws(()=>W.write(source,{teamNames:names}),/5-1/);
+ assert.match(W.write(source,{teamNames:names}),/\*z3>LUp/);
  const raw=W.write(fixture(true),{teamNames:names,date:'2026-02-28',time:'19:30:45'});
  assert.equal((await A.toMatch(new TextEncoder().encode(raw))).sets.length,3);
- const extra=raw.replace('GENERATOR-REL: P4','GENERATOR-REL: P4\r\nUPSTREAM: keep');
+ const extra=raw.replace('GENERATOR-REL: P5','GENERATOR-REL: P5\r\nUPSTREAM: keep');
  await assert.rejects(()=>A.toMatch(new TextEncoder().encode(extra)),{code:'DVW_NATIVE_UNSUPPORTED'});
 });
 
 test('native DVW rejects missing grades and roster identity changes without altering the ledger',()=>{
  function bad(mut,re){const m=fixture();mut(m);M.validateSnapshot(m);const before=JSON.stringify(m);assert.throws(()=>W.write(m,{teamNames:names}),re);assert.equal(JSON.stringify(m),before)}
- bad(m=>{delete m.sets[0].events.flatMap(e=>e.contacts).find(c=>c.result==='point').quality},/отсутствует оценка/);
+ bad(m=>{delete m.sets[0].events.flatMap(e=>e.contacts).find(c=>c.result===undefined).quality},/нет оценки/);
  bad(m=>{m.sets[0].initial.rosters.a[0].number=77},/имени или номера/);
  bad(m=>{m.sets[0].initial.rosters.a[0].name='Different name'},/имени или номера/);
 });

@@ -4,9 +4,9 @@
  */
 (function(root,factory){
  'use strict';
- if(typeof module==='object'&&module.exports)module.exports=factory(require('./dvw-preview.js'),require('./match.js'),require('./engine.js'),()=>require('./dvw-write.js'));
- else root.ScoutDvwAnalysis=factory(root.ScoutDvwPreview,root.ScoutMatch,root.ScoutEngine,()=>root.ScoutDvwWrite);
-})(globalThis,function(D,M,E,writer){
+ if(typeof module==='object'&&module.exports)module.exports=factory(require('./dvw-preview.js'),require('./match.js'),require('./engine.js'),()=>require('./dvw-write.js'),()=>require('./dvw-legacy-p4.js'));
+ else root.ScoutDvwAnalysis=factory(root.ScoutDvwPreview,root.ScoutMatch,root.ScoutEngine,()=>root.ScoutDvwWrite,()=>root.ScoutDvwWriteP4);
+})(globalThis,function(D,M,E,writer,legacyWriter){
  'use strict';
  const skills=Object.freeze({S:'Подача',R:'Приём',E:'Передача',A:'Атака',B:'Блок',D:'Защита',F:'Свободный мяч'});
  const scoreCode=/^([*a])p(\d{2}):(\d{2})$/;
@@ -84,7 +84,7 @@
  // journal and on-court assertions before producing a standalone JSON.
  async function toMatch(input,{encoding='utf-8'}={}){
   const summary=build(input,{encoding});
-  const unsupported=summary.rawEvents.find(r=>r.type!=='lineup'||!/^[*a](?:P\d{2}>LUp|z[1-6](?:>LUp)?)$/.test(r.code));
+  const unsupported=summary.rawEvents.find(r=>!(r.type==='lineup'&&/^[*a](?:P\d{2}>LUp|z[1-6](?:>LUp)?)$/.test(r.code)||r.type==='substitution'&&/^[*a]c\d{2}:\d{2}$/.test(r.code)||r.type==='timeout'&&/^[*a]T$/.test(r.code)));
   if(!summary.scoutProfile||unsupported)fail('DVW_NATIVE_UNSUPPORTED',unsupported);
   const {records}=D.scan(input,{encoding,allowTrailingNul:true});
   // A generator label never authorizes dropping other vendor data.
@@ -93,6 +93,7 @@
    if(!allowedSections.has(key)||(['3COMMENTS','3ATTACKCOMBINATION','3SETTERCALL','3WINNINGSYMBOLS','3RESERVE'].includes(key)&&rows.length))fail('DVW_NATIVE_UNSUPPORTED',rows[0]);
   }
   const header=records.get('3MATCH'),matchFields=header[0]?.text.split(';')||[];
+  const legacy=records.get('3DATAVOLLEYSCOUT').some(x=>x.text==='GENERATOR-REL: P4');
   if(header.length!==1||matchFields[9]!=='1'||matchFields[10]!=='Z')fail('DVW_NATIVE_UNSUPPORTED',header[0]);
   const teamRows=records.get('3TEAMS');
   if(teamRows.length!==2)fail('DVW_NATIVE_UNSUPPORTED',teamRows[2]);
@@ -114,59 +115,116 @@
     ids.add(n);const id=side.toUpperCase()+'-'+n;
     for(let i=0;i<summary.scores.length;i++){
      if(!lineups[i])lineups[i]={a:{},b:{}};
-     const z=v[3+i];if(z){if(!/^[1-6]$/.test(z)||lineups[i][side][z])fail('DVW_NATIVE_UNSUPPORTED',row);lineups[i][side][z]=id}
+     const z=v[3+i];if(z&&z!=='*'){if(!/^[1-6]$/.test(z)||lineups[i][side][z])fail('DVW_NATIVE_UNSUPPORTED',row);lineups[i][side][z]=id}
     }
     return {id,number:n,name,role:role==='libero'?'libero':'field',position:role==='libero'?'player':role};
    });
   }
   const lookup=new Map(records.get('3SCOUT').map(r=>[r.line,r.text.split(';')]));
-  for(const row of summary.rawEvents){
+  for(const row of summary.rawEvents.filter(r=>r.type==='lineup')){
    const f=lookup.get(row.line),side=row.code[0]==='*'?'a':'b',zoneText=f[side==='a'?9:10];
    const num=Number(f[(side==='a'?14:20)+Number(zoneText)-1]);
-   const setter=rosters[side].find(p=>p.position==='setter');
-   if(!setter||!(/^[1-6]$/).test(zoneText)||num!==setter.number)fail('DVW_NATIVE_UNSUPPORTED',row);
+   const setter=rosters[side].find(p=>p.position==='setter'&&p.number===num);
+   if(!setter||!(/^[1-6]$/).test(zoneText))fail('DVW_NATIVE_UNSUPPORTED',row);
    if(row.code[1]==='P'?Number(row.code.slice(2,4))!==setter.number:row.code[2]!==zoneText)fail('DVW_NATIVE_UNSUPPORTED',row);
   }
-  let match=M.newMatch({rosters,bestOf:Math.max(...summary.won)===3?5:3});
-  for(const entry of summary.scores){
-   const points=summary.points.filter(p=>p.set===entry.set),opening=points[0]?.contacts[0],court=lineups[entry.set-1];
-   if(!opening||opening.skill!=='S'||!sides.every(k=>Object.keys(court[k]).length===6))fail('DVW_NATIVE_UNSUPPORTED',opening);
-   try{match=M.startSet(match,{lineups:court,firstServer:opening.side})}catch{fail('DVW_NATIVE_UNSUPPORTED',opening)}
-   for(const p of points){
-    const contacts=p.contacts.map((c,i)=>{
-     const skill=nativeSkills[c.skill],quality=qualities[c.evaluation];
-     if(!skill||!quality||c.type!=='~'||c.videoSeconds!==null||c.code.length!==6)fail('DVW_NATIVE_UNSUPPORTED',c);
-     const terminal=['serve','attack','block'].includes(skill),result=terminal&&c.evaluation==='#'?'point':terminal&&c.evaluation==='='?'error':undefined;
-     if(result&&(i!==p.contacts.length-1||(result==='point'?c.side!==p.side:c.side===p.side)))fail('DVW_NATIVE_UNSUPPORTED',c);
-     return {side:c.side,playerId:c.side.toUpperCase()+'-'+c.jersey,skill,quality,...(result?{result}:{})};
-    });
-    try{
-     const set=match.sets.at(-1),state=E.derive(set);
-     if(!same([state.score.a,state.score.b],p.before))throw Error();
-     const onCourt=Object.fromEntries(sides.map(side=>[side,E.onCourt(state,side)]));
-     for(const line of [...p.contacts.map(c=>c.line),p.line]){
-      const raw=lookup.get(line);
-      if(!raw||raw.slice(3,8).some(Boolean)||raw[11]||raw[12]||raw[13]||raw.slice(26).some(Boolean))throw Error();
-      const names=sides.flatMap(k=>['1','2','3','4','5','6'].map(z=>Number(onCourt[k][z]?.split('-').at(-1))));
-      if(names.some((v,i)=>!v||v!==Number(raw[14+i])))throw Error();
-     }
-     E.validateContactSequence(contacts,onCourt);
-     match=M.appendRally(match,{id:'dvw-'+p.set+'-'+p.rally,winner:p.side,contacts});
-    }catch{fail('DVW_NATIVE_UNSUPPORTED',p)}
-   }
-  }
-  try{const state=M.validateSnapshot(match);if(!state.finished||state.won.a!==summary.won[0]||state.won.b!==summary.won[1])throw Error()}
-  catch{fail('DVW_NATIVE_UNSUPPORTED')}
   const teamNames={a:summary.teams[0],b:summary.teams[1]};
-  // The profile is safe only when every byte can be produced from retained
-  // match data and permitted date/time. Unrecognized metadata stays in the
-  // original file and may be analyzed, but never silently removed by JSON.
-  let canonical;
-  try{
-   canonical=new TextEncoder().encode(writer().write(match,{teamNames,date:matchFields[0],time:matchFields[1].replaceAll('.',':')}));
-  }catch{fail('DVW_NATIVE_UNSUPPORTED')}
+  const grades={'#':'++','+':'+','/':'/','-':'-','=':'=','!':'!'},subtypes={H:'power',P:'roll',T:'tip'};
+  const contactCode=/^([*a])(\d{2})([SREABD])~([#+!\/=-])(?:~~~~([1-9~])(?:~([HPT~])([1-9~])?)?)?$/;
+  const idOf=(side,n)=>{const p=rosters[side].find(p=>p.number===Number(n));if(!p)throw Error('unknown player');return p.id};
+  const scoutLines=records.get('3SCOUT');
+  // Rebuild every set row by row: contacts, points, substitutions, timeouts and Libero
+  // presence read from the player columns. The canonical re-export below must match
+  // the input byte for byte, so any information the ledger cannot hold is refused.
+  // Systems are not stored by DVW: infer them per set from the designated setters on court
+  // and the setter-zone column of the first scout row of the set.
+  function systemsFor(setNo){
+   if(legacy)return {a:'free',b:'free'};
+   const court=lineups[setNo-1],first=scoutLines.map(r=>r.text.split(';')).find(f=>f[8]===String(setNo)&&(contactCode.test(f[0])||scoreCode.test(f[0])));
+   return Object.fromEntries(sides.map((side,k)=>{
+    const setters=Object.values(court?.[side]||{}).filter(id=>rosters[side].find(p=>p.id===id)?.position==='setter');
+    if(setters.length===1)return [side,'5-1'];
+    if(setters.length!==2)return [side,'free'];
+    const z=first?.[9+k]||'';return [side,['2','3','4'].includes(z)?'4-2':z?'6-2':'free'];
+   }));
+  }
+  function reconstruct(){
+   let match=M.newMatch({rosters,bestOf:Math.max(...summary.won)===3?5:3}),setNo=0,pending=[],rallyNo=0,started=false;
+   const columns=raw=>Object.fromEntries(sides.map((side,k)=>[side,Object.fromEntries(['1','2','3','4','5','6'].map((z,i)=>[z,Number(raw[14+k*6+i])]))]));
+   const numberOn=(side,id)=>rosters[side].find(p=>p.id===id)?.number;
+   // Libero presence is read from the player columns of a row. `state` is the court the row
+   // describes; the resulting Libero events are applied to the current match before that row.
+   function liberoEvents(raw,state){
+    const want=columns(raw),events=[];
+    for(const side of sides){
+     const court=E.onCourt(state,side),diff=['1','2','3','4','5','6'].filter(z=>numberOn(side,court[z])!==want[side][z]);
+     if(!diff.length)continue;
+     if(diff.length!==1)throw Error('court mismatch');
+     const z=diff[0],shown=rosters[side].find(p=>p.number===want[side][z]),active=state.liberos[side];
+     if(!shown)throw Error('unknown player');
+     let event;
+     if(!active&&shown.role==='libero')event={type:'libero',side,action:'enter',liberoId:shown.id,replacedId:state.lineups[side][z],zone:z};
+     else if(active&&active.zone===z&&shown.id===state.lineups[side][z])event={type:'libero',side,action:'exit',liberoId:active.id,replacedId:active.replacedId};
+     else if(active&&active.zone===z&&shown.role==='libero')event={type:'libero',side,action:'switch',outId:active.id,inId:shown.id};
+     else throw Error('court mismatch');
+     events.push(event);
+    }
+    return events;
+   }
+   function syncLibero(raw,state=E.derive(match.sets.at(-1))){for(const event of liberoEvents(raw,state))match=M.appendLineupEvent(match,event)}
+   for(const row of scoutLines){
+    const raw=row.text.split(';'),code=raw[0];
+    if(/^[*a](?:P\d{2}>LUp|z[1-6]>LUp)$/.test(code)){
+     if(!started){
+      setNo++;const court=lineups[setNo-1],opening=summary.points.find(p=>p.set===setNo&&p.contacts.length)?.contacts[0];
+      if(!court||!opening||opening.skill!=='S'||!sides.every(k=>Object.keys(court[k]).length===6))throw Error('set start');
+      match=M.startSet(match,{lineups:court,firstServer:opening.side,systems:systemsFor(setNo)});started=true;rallyNo=0;
+     }
+     continue;
+    }
+    if(/^[*a]z[1-6]$/.test(code))continue;
+    if(endCode.test(code)){started=false;continue}
+    if(!started){
+     // A set without a designated setter has no >LUp rows: open it at its first scout row.
+     setNo++;const court=lineups[setNo-1],opening=summary.points.find(p=>p.set===setNo&&p.contacts.length)?.contacts[0];
+     if(!court||!opening||opening.skill!=='S')throw Error('set start');
+     match=M.startSet(match,{lineups:court,firstServer:opening.side,systems:systemsFor(setNo)});started=true;rallyNo=0;
+    }
+    let m;
+    if((m=/^([*a])T$/.exec(code))){syncLibero(raw);match=M.appendAnnotation(match,{kind:'timeout',side:m[1]==='*'?'a':'b',note:''});continue}
+    if((m=/^([*a])c(\d{2}):(\d{2})$/.exec(code))){const side=m[1]==='*'?'a':'b',sub={type:'substitution',side,outId:idOf(side,m[2]),inId:idOf(side,m[3])};const trial=M.appendLineupEvent(match,sub);syncLibero(raw,E.derive(trial.sets.at(-1)));match=M.appendLineupEvent(match,sub);continue}
+    if((m=contactCode.exec(code))){
+     if(!pending.length)syncLibero(raw);
+     const side=m[1]==='*'?'a':'b',skill=nativeSkills[m[3]],grade=m[4],terminal=['serve','attack','block'].includes(skill);
+     const c={side,playerId:idOf(side,m[2]),skill,quality:grades[grade]};
+     // Data Volley gives every serve/attack/block an outcome: # point, = error, anything else in play.
+     if(terminal&&(grade==='#'||grade==='='||!legacy))c.result=grade==='#'?'point':grade==='='?'error':'inplay';
+     if(m[5]&&m[5]!=='~')c.zone=m[5];
+     if(m[6]&&m[6]!=='~'){if(skill!=='attack')throw Error('subtype');c.attackType=subtypes[m[6]]}
+     if(raw[12])c.videoTimeSec=Number(raw[12]);
+     // Exact player identities are not encoded for double blocks. Never guess.
+     // For a triple block all three front-row players are uniquely determined.
+     if(skill==='block'&&m[7]&&m[7]!=='~'){
+      const count=Number(m[7]);if(count===3){const state=E.derive(match.sets.at(-1)),court=E.onCourt(state,side);c.blockPartners=['2','3','4'].map(z=>court[z]).filter(id=>id!==c.playerId)}
+      else if(count!==1)throw Error('block partner identities unavailable');
+     }
+     pending.push(c);continue;
+    }
+    if((m=scoreCode.exec(code))){
+     if(!pending.length)syncLibero(raw);
+     rallyNo++;match=M.appendRally(match,{id:'dvw-'+setNo+'-'+rallyNo,winner:m[1]==='*'?'a':'b',contacts:pending});pending=[];continue;
+    }
+    throw Error('unsupported row');
+   }
+   const state=M.validateSnapshot(match);if(!state.finished||state.won.a!==summary.won[0]||state.won.b!==summary.won[1])throw Error('result');
+   return match;
+  }
   const original=input instanceof Uint8Array?input:new Uint8Array(input);
-  if(encoding!=='utf-8'||original.length!==canonical.length||canonical.some((byte,i)=>original[i]!==byte))fail('DVW_NATIVE_UNSUPPORTED');
+  const sameBytes=match=>{try{const canonical=new TextEncoder().encode((legacy?legacyWriter():writer()).write(match,{teamNames,date:matchFields[0],time:matchFields[1].replaceAll('.',':')}));return original.length===canonical.length&&canonical.every((byte,i)=>original[i]===byte)?canonical:null}catch{return null}};
+  let match=null,canonical=null;
+  if(encoding==='utf-8')try{const candidate=reconstruct();canonical=sameBytes(candidate);if(canonical)match=candidate}catch{}
+  if(!match)fail('DVW_NATIVE_UNSUPPORTED');
+
   // Same byte-identical DVW has stable IDs across reimports; different files
   // no longer collide merely because their set and rally numbers coincide.
   if(!globalThis.crypto?.subtle)fail('DVW_IDENTITY_UNAVAILABLE');

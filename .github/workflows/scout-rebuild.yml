@@ -1,10 +1,11 @@
 name: Scout rebuild regression
 on:
   push:
-    branches: [main, fix/scout-p1-8-event-history, feature/scout-p3-professional, feature/scout-p4-replica]
+    branches: [main, fix/scout-p1-8-event-history, feature/scout-p3-professional, feature/scout-p4-replica, 'release/**', 'claude/scout-release-hardening']
     paths:
       - 'scout-beta/rebuild/**'
       - 'scout-beta/server/**'
+      - 'scout-beta/deploy/**'
       - '.github/workflows/scout-rebuild.yml'
   pull_request:
     paths:
@@ -29,13 +30,22 @@ jobs:
           const scripts=[...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)];
           if(!scripts.length)throw Error('No inline scripts');
           scripts.forEach((s,i)=>new vm.Script(s[1],{filename:'inline-'+i+'.js'}));
-          for(const file of ['engine.js','match.js','sw.js','durable.js','sw-p0-2.js','sw-p0-3.js','sw-p1-1.js','sw-p1-2.js','sw-p1-3.js','sw-p1-4.js','sw-p1-5.js','sw-p1-6.js','sw-p1-7.js','sw-p1-8.js','sw-p1-9.js','sw-p2-0.js','sw-p2-1.js','sw-p2-2.js','sw-p2-3.js','sw-p3-0.js','sw-p3-1.js','sw-p4-0.js','coding.js','event-search.js','reports.js','season.js','season-registry.js','dvw-preview.js','dvw-analysis.js','dvw-write.js','phase-analysis.js','transitions.js','video-alignment.js','video-render.js'])new vm.Script(fs.readFileSync('scout-beta/rebuild/'+file,'utf8'),{filename:file});
+          for(const file of ['engine.js','match.js','sw.js','durable.js','sw-p0-2.js','sw-p0-3.js','sw-p1-1.js','sw-p1-2.js','sw-p1-3.js','sw-p1-4.js','sw-p1-5.js','sw-p1-6.js','sw-p1-7.js','sw-p1-8.js','sw-p1-9.js','sw-p2-0.js','sw-p2-1.js','sw-p2-2.js','sw-p2-3.js','sw-p3-0.js','sw-p3-1.js','sw-p4-0.js','sw-p5-0.js','coding.js','event-search.js','reports.js','season.js','season-registry.js','dvw-preview.js','dvw-legacy-p4.js','dvw-analysis.js','dvw-write.js','phase-analysis.js','transitions.js','video-alignment.js','video-render.js'])new vm.Script(fs.readFileSync('scout-beta/rebuild/'+file,'utf8'),{filename:file});
           const manifest=JSON.parse(fs.readFileSync('scout-beta/rebuild/manifest.webmanifest','utf8'));
           if(manifest.display!=='standalone')throw Error('PWA standalone not enabled');
           console.log('Production syntax and PWA PASS');
           NODE
       - name: Run engine smoke tests
         run: node scout-beta/rebuild/tests/smoke.test.cjs
+
+      - name: Inline bundle matches module sources
+        run: node scout-beta/rebuild/tools/bundle.cjs --check
+
+      - name: Release hardening — statistics conventions and DVW exchange
+        run: node --test scout-beta/rebuild/tests/hardening-stats.test.cjs scout-beta/rebuild/tests/hardening-dvw.test.cjs
+
+      - name: Release hardening — server accounts and deployment
+        run: node --test scout-beta/server/accounts.test.cjs
 
       - name: Run isolated Scout API regression
         run: node --test scout-beta/server/server.test.cjs
@@ -86,6 +96,12 @@ jobs:
           npx playwright install --with-deps chromium webkit
       - name: Responsive Chromium and WebKit acceptance
         run: node scout-beta/rebuild/tests/responsive.test.cjs
+      - name: Release hardening — rally bar, ace, rotation basis, DVW and archive in Chromium
+        run: node scout-beta/rebuild/tests/hardening-ui-browser.test.cjs
+      - name: Release hardening — cloud account management in Chromium
+        run: node scout-beta/server/accounts-browser.test.cjs
+      - name: Release hardening — installed P4.0 shell updates to P5.0 without data loss
+        run: node scout-beta/rebuild/tests/upgrade-browser.test.cjs
       - name: Browser independent audit acceptance
         run: node scout-beta/rebuild/tests/audit-p23-browser.test.cjs
       - name: Professional keyboard browser acceptance

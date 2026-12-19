@@ -16,15 +16,17 @@ function finishPhase(row){
  return row;
 }
 const contactRow=(skill,dimension)=>({skill,...dimension,total:0,graded:0,unknownQuality:0,qualities:Object.fromEntries(grades.map(quality=>[quality,0])),outcomes:{point:0,error:0,inplay:0,unknown:0,ambiguous:0},clips:[]});
-function addContact(row,contact,ambiguous,clip){
+function addContact(row,contact,ambiguous,clip,outcome=contact.result){
  row.total++;
  if(grades.includes(contact.quality)){row.graded++;row.qualities[contact.quality]++}else row.unknownQuality++;
- const result=['point','error','inplay'].includes(contact.result)?contact.result:'unknown';
+ const result=['point','error','inplay'].includes(outcome)?outcome:'unknown';
  row.outcomes[ambiguous?'ambiguous':result]++;
  if(clip)row.clips.push(clip);
 }
 function getOrCreate(map,key,make){if(!map.has(key))map.set(key,make());return map.get(key)}
-function analyze(match,engine,{side='a',set=null,ownRotation=null,opponentRotation=null}={}){
+function analyze(match,engine,{side='a',set=null,ownRotation=null,opponentRotation=null,rotationBasis='start'}={}){
+ if(!['start','setter'].includes(rotationBasis))throw Error('Unknown rotation basis');
+ const rotationOf=(r,k)=>rotationBasis==='setter'?r.before.setterRotation?.[k]:r.before.rotation?.[k];
  if(side!=='a'&&side!=='b')throw Error('Invalid team');
  if(set!==null&&(!Number.isInteger(set)||set<1||set>match.sets.length))throw Error('Invalid set');
  for(const filter of [ownRotation,opponentRotation])if(filter!==null&&!rotations.includes(filter))throw Error('Invalid rotation');
@@ -35,7 +37,7 @@ function analyze(match,engine,{side='a',set=null,ownRotation=null,opponentRotati
   if(set!==null&&set!==si+1)continue;
   for(const [ri,r] of engine.derive(data).rallies.entries()){
    if(r.reason==='penalty')continue;
-   const ownR=rotate(r.before.rotation?.[side]),oppR=rotate(r.before.rotation?.[opponent]);
+   const ownR=rotate(rotationOf(r,side)),oppR=rotate(rotationOf(r,opponent));
    if((ownRotation!==null&&ownR!==ownRotation)||(opponentRotation!==null&&oppR!==opponentRotation))continue;
    const phase=r.before.serving===side?'serve':'receive',won=r.winner===side;
    const ownRow=getOrCreate(own,ownR,()=>phaseRow(ownR,null)),oppRow=getOrCreate(versus,oppR,()=>phaseRow(null,oppR));
@@ -46,6 +48,7 @@ function analyze(match,engine,{side='a',set=null,ownRotation=null,opponentRotati
    for(const row of [total,ownRow,oppRow,pair]){addPhase(row,phase,won);if(clip)row.clips[phase].push(clip)}
    let ambiguous=false;
    try{engine.validateTerminal(r.contacts);engine.validateContactSequence(r.contacts,r.before.onCourt)}catch{ambiguous=true}
+   const outcomes=engine.contactOutcomes?engine.contactOutcomes(r.contacts):r.contacts.map(c=>c.result);
    for(const [index,c] of r.contacts.entries()){
     if(c.side!==side)continue;
     const skill=skillOf(c.skill);if(!skill)continue;
@@ -53,12 +56,13 @@ function analyze(match,engine,{side='a',set=null,ownRotation=null,opponentRotati
     const clip=Number.isFinite(c.videoTimeSec)&&c.videoTimeSec>=0?{set:si+1,rally:ri+1,rallyId:r.id,index,side,playerId,skill,videoTimeSec:c.videoTimeSec}:null;
     const rotating=getOrCreate(byRotation,JSON.stringify([ownR,skill]),()=>contactRow(skill,{rotation:ownR}));
     const player=getOrCreate(byPlayer,JSON.stringify([playerId,skill]),()=>contactRow(skill,{playerId}));
-    addContact(rotating,c,ambiguous,clip);addContact(player,c,ambiguous,clip);
+    addContact(rotating,c,ambiguous,clip,outcomes[index]);addContact(player,c,ambiguous,clip,outcomes[index]);
    }
   }
  }
  const rotationOrder=(a,b)=>(a??7)-(b??7);
  return {
+  rotationBasis,
   total:finishPhase(total),
   ownRotations:Array.from(own.values(),finishPhase),
   opponentRotations:Array.from(versus.values(),finishPhase),
