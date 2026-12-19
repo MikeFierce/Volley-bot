@@ -92,3 +92,14 @@ test('DVW export still refuses unfinished or technical results',()=>{
  const match=realisticMatch({seed:7});match.sets.pop();
  assert.throws(()=>W.write(match,opts),/незавершён/);
 });
+
+test('native P4 exports remain editable and validate their original canonical bytes',async()=>{
+ const old=require('../dvw-legacy-p4.js'),{fixture}=require('./dvw-fixture.cjs');
+ for(const decisive of [false,true]){const source=fixture(decisive),raw=old.write(source,opts),restored=await A.toMatch(bytes(raw));assert.match(raw,/GENERATOR-REL: P4/);assert.equal(old.write(restored,opts),raw);assert.deepEqual(M.derive(restored).sets.map(x=>x.score),M.derive(source).sets.map(x=>x.score));await assert.rejects(()=>A.toMatch(bytes(raw.replace('GENERATOR-REL: P4','GENERATOR-REL: P4\r\nUPSTREAM: keep'))),{code:'DVW_NATIVE_UNSUPPORTED'});}
+});
+test('triple-block identities roundtrip; double-block ambiguity is disclosed and not guessed',async()=>{
+ const match=realisticMatch({seed:7,junctions:false}),set=match.sets[0],r=E.derive(set).rallies.find(x=>x.contacts.some(c=>['block','Блок'].includes(c.skill)&&c.result==='point'));
+ const c=set.events.find(e=>e.id===r.id).contacts.find(c=>['block','Блок'].includes(c.skill)&&c.result==='point');c.blockPartners=['2','3','4'].map(z=>r.before.onCourt[c.side][z]).filter(x=>x!==c.playerId);
+ const full=W.writeWithReport(match,opts),restored=await A.toMatch(bytes(full.text));assert.equal(W.write(restored,opts),full.text);assert.equal(restored.sets[0].events.flatMap(e=>e.contacts||[]).filter(x=>x.blockPartners?.length===2).length,1);
+ c.blockPartners.pop();const partial=W.writeWithReport(match,opts);assert.ok(partial.omitted.some(x=>x.key==='blockPartners'));await assert.rejects(()=>A.toMatch(bytes(partial.text)),{code:'DVW_NATIVE_UNSUPPORTED'});
+});

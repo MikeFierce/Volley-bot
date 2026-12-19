@@ -19,7 +19,7 @@
  const grades={'++':'#','+':'+','/':'/','-':'-','=':'=','!':'!'};
  const attackSubtype={power:'H',roll:'P',tip:'T',other:'~'};
  const known=new Set(['side','playerId','skill','quality','result','zone','origin','target','passType','combination','blockPartners','attackType','videoTimeSec']);
- const omittedLabels={origin:'точки «Откуда» на схеме половины поля',target:'точки «Куда» на схеме половины поля',passType:'тип передачи',combination:'комбинация',junction:'стыки зон (выгружена первая зона стыка)',annotation:'карточки, травмы и заметки журнала',redesignation:'переназначение либеро',grade:'оценка ++ без очка у подачи/атаки/блока (выгружена как +)',quality:'оценка, расходящаяся с исходом (выгружен код исхода)'};
+ const omittedLabels={origin:'точки «Откуда» на схеме половины поля',target:'точки «Куда» на схеме половины поля',passType:'тип передачи',combination:'комбинация',junction:'стыки зон (выгружена первая зона стыка)',annotation:'карточки, травмы и заметки журнала',redesignation:'переназначение либеро',grade:'оценка ++ без очка у подачи/атаки/блока (выгружена как +)',quality:'оценка, расходящаяся с исходом (выгружен код исхода)',blockPartners:'личности партнёров двойного блока (сохранено количество; для редактирования нужен JSON)',role:'смена амплуа между партиями (сохранено первое)',videoPrecision:'дробное время видео (округлено до секунды)'};
  const pad=n=>String(n).padStart(2,'0'),pair=s=>pad(s.a)+':'+pad(s.b);
  const semi=(...parts)=>parts.join(';');
  const fail=reason=>{throw Error('Экспорт DVW недоступен: '+reason+'.')};
@@ -85,7 +85,7 @@
    if(c.zone){const z=String(c.zone),m=/^стык (\d)\/\d$/.exec(z);if(/^[1-9]$/.test(z))endZone=z;else if(m){endZone=m[1];omit('junction')}}
    const subtype=skill==='A'&&c.attackType?attackSubtype[c.attackType]||'~':'~';
    let players='~';
-   if(skill==='B')players=String(1+(Array.isArray(c.blockPartners)?c.blockPartners.length:0));
+   if(skill==='B'){players=String(1+(Array.isArray(c.blockPartners)?c.blockPartners.length:0));if(players==='2')omit('blockPartners')}
    if(skill==='A'){const next=rally.contacts[ci+1];if(next&&next.side!==c.side&&['block','Блок'].includes(next.skill))players=String(1+(Array.isArray(next.blockPartners)?next.blockPartners.length:0))}
    for(const name of ['origin','target','passType','combination'])if(c[name]!==undefined&&c[name]!==null&&c[name]!=='')omit(name);
    // combination(2) target(1) start(1) end(1) subzone(1) subtype(1) players(1)
@@ -98,6 +98,7 @@
     for(const p of set.initial.rosters[side]){
      const original=byId[side].get(p.id);
      if(!original)fail('игрок отсутствует в заявке');
+     const first=match.sets[0].initial.rosters[side].find(x=>x.id===p.id);if(first&&roleOf(first)!==roleOf(p))omit('role');
      if(!/^\d{1,2}$/.test(String(p.number))||Number(p.number)!==original.number||field(p.name)!==original.name)fail('изменение имени или номера между партиями не поддерживается');
     }
    }
@@ -122,7 +123,7 @@
      const outcomes=E.contactOutcomes(rally.contacts);
      for(const [ci,c] of rally.contacts.entries()){
       const phase=outcomes[ci]==='point'?(c.side===rally.before.serving?'p':'s'):'';
-      const video=Number.isFinite(c.videoTimeSec)&&c.videoTimeSec>=0?String(Math.round(c.videoTimeSec)):'';
+      const video=Number.isFinite(c.videoTimeSec)&&c.videoTimeSec>=0?String(Math.round(c.videoTimeSec)):'';if(video&&Number(video)!==c.videoTimeSec)omit('videoPrecision');
       row(contactCode(c,outcomes[ci],rally,ci),n,rally.before.onCourt,setter,{phase,video});
      }
      row(prefix[rally.winner]+'p'+pair(rally.after.score),n,rally.before.onCourt,setter);

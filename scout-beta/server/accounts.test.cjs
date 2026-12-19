@@ -96,3 +96,17 @@ test('command-line administration reads secrets from standard input only',()=>{
   assert.throws(()=>run(['unknown']),/Unknown command/);
  }finally{fs.rmSync(dir,{recursive:true,force:true})}
 });
+
+test('concurrent password changes accept only one verified session and revoke the other',async()=>{
+ const h=await harness();try{
+  await S.createUser(h.db,'coach','synthetic-original-password');
+  const login=await h.req('/api/session',{method:'POST',body:{login:'coach',password:'synthetic-original-password'}});
+  const next=['synthetic-replacement-one','synthetic-replacement-two'];
+  const results=await Promise.all(next.map(newPassword=>h.req('/api/password',{method:'POST',cookie:login.cookie,body:{currentPassword:'synthetic-original-password',newPassword}})));
+  assert.deepEqual(results.map(r=>r.status).sort(),[200,401]);const winner=results.findIndex(r=>r.status===200);
+  assert.equal((await h.req('/api/session',{cookie:results[winner].cookie})).status,200);
+  assert.equal((await h.req('/api/session',{cookie:login.cookie})).status,401);
+  assert.equal((await h.req('/api/session',{method:'POST',body:{login:'coach',password:next[winner]}})).status,200);
+  assert.equal((await h.req('/api/session',{method:'POST',body:{login:'coach',password:next[1-winner]}})).status,401);
+ }finally{await h.close()}
+});

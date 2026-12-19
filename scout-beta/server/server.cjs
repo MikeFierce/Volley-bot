@@ -33,8 +33,9 @@ async function createUser(db,login,password){
  const {salt,digest}=await digestPassword(password),now=Date.now();db.prepare('INSERT INTO users(login,salt,password_hash,created,password_changed) VALUES(?,?,?,?,?)').run(login,salt,digest,now,now);
 }
 async function verify(u,password){
- const computed=await scrypt(typeof password==='string'?password:'',u?.salt||'00000000000000000000000000000000',64);
- const expected=Buffer.from(u?.password_hash||'00'.repeat(64),'hex');return crypto.timingSafeEqual(computed,expected)&&!!u;
+ const valid=typeof password==='string'&&password.length<=128;
+ const computed=await scrypt(valid?password:'',u?.salt||'00000000000000000000000000000000',64);
+ const expected=Buffer.from(u?.password_hash||'00'.repeat(64),'hex');return computed.length===expected.length&&crypto.timingSafeEqual(computed,expected)&&!!u&&valid;
 }
 async function authenticate(db,login,password){
  if(typeof login!=='string'||!LOGIN.test(login)||typeof password!=='string'||password.length>128)return null;
@@ -42,7 +43,18 @@ async function authenticate(db,login,password){
  return await verify(u,password)&&!u.disabled?u:null;
 }
 const userByLogin=(db,login)=>{const u=typeof login==='string'&&LOGIN.test(login)?db.prepare('SELECT id,login,disabled FROM users WHERE login=?').get(login):null;if(!u)throw Error('Unknown login');return u};
-async function setPassword(db,login,password){checkPassword(password);const u=userByLogin(db,login),{salt,digest}=await digestPassword(password);db.exec('BEGIN IMMEDIATE');try{db.prepare('UPDATE users SET salt=?,password_hash=?,password_changed=? WHERE id=?').run(salt,digest,Date.now(),u.id);db.prepare('DELETE FROM sessions WHERE user_id=?').run(u.id);db.exec('COMMIT')}catch(e){db.exec('ROLLBACK');throw e}}
+function transaction(db,fn){db.exec('BEGIN IMMEDIATE');try{const result=fn();db.exec('COMMIT');return result}catch(e){db.exec('ROLLBACK');throw e}}
+function currentCredential(db,record){return !!db.prepare('SELECT 1 FROM users WHERE id=? AND disabled=0 AND salt=? AND password_hash=?').get(record.id,record.salt,record.password_hash)}
+async function setPassword(db,login,password,{record=null,sessionToken=null,issueToken=null}={}){
+ checkPassword(password);const u=userByLogin(db,login),{salt,digest}=await digestPassword(password);
+ return transaction(db,()=>{
+  // Recheck the verified credential AND the initiating session after asynchronous hashing.
+  // Password resets, concurrent changes and revocations must not revive obsolete sessions.
+  if(record&&(!currentCredential(db,record)||!db.prepare('SELECT 1 FROM sessions WHERE token_hash=? AND user_id=? AND expires>?').get(sessionToken,u.id,Date.now())))throw error(401,'unauthorized');
+  db.prepare('UPDATE users SET salt=?,password_hash=?,password_changed=? WHERE id=?').run(salt,digest,Date.now(),u.id);
+  db.prepare('DELETE FROM sessions WHERE user_id=?').run(u.id);return issueToken?issueToken(u.id):null;
+ });
+}
 function setDisabled(db,login,disabled){const u=userByLogin(db,login);db.prepare('UPDATE users SET disabled=? WHERE id=?').run(disabled?1:0,u.id);if(disabled)db.prepare('DELETE FROM sessions WHERE user_id=?').run(u.id)}
 function revokeSessions(db,login){const u=userByLogin(db,login);return Number(db.prepare('DELETE FROM sessions WHERE user_id=?').run(u.id).changes)}
 function listUsers(db){return db.prepare('SELECT u.login,u.disabled,u.created,u.password_changed,(SELECT COUNT(*) FROM matches m WHERE m.user_id=u.id) AS matches,(SELECT COUNT(*) FROM sessions s WHERE s.user_id=u.id AND s.expires>?) AS sessions FROM users u ORDER BY u.login').all(Date.now())}
@@ -91,7 +103,9 @@ function createServer({db,origin,root=path.resolve(__dirname,'../rebuild'),trust
  const json=(res,status,value)=>{res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});res.end(JSON.stringify(value))};
  const readToken=req=>{const value=(req.headers.cookie||'').split(';').map(x=>x.trim()).find(x=>x.startsWith(cookieName+'='))?.slice(cookieName.length+1);return /^[a-f0-9]{64}$/.test(value||'')?hash(value):null};
  const session=req=>{const t=readToken(req);return t?db.prepare('SELECT s.user_id,u.login FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=? AND s.expires>? AND u.disabled=0').get(t,Date.now()):null};
- const issue=(res,userId)=>{const token=crypto.randomBytes(32).toString('hex');db.prepare('INSERT INTO sessions VALUES(?,?,?)').run(hash(token),userId,Date.now()+SESSION_MS);res.setHeader('Set-Cookie',cookieName+'='+token+cookieAttrs+'; Max-Age='+SESSION_MS/1000)};
+ const issueToken=userId=>{const token=crypto.randomBytes(32).toString('hex');db.prepare('INSERT INTO sessions VALUES(?,?,?)').run(hash(token),userId,Date.now()+SESSION_MS);return token};
+ const setCookie=(res,token)=>res.setHeader('Set-Cookie',cookieName+'='+token+cookieAttrs+'; Max-Age='+SESSION_MS/1000);
+ const reserveLogin=()=>{if(concurrentLogins>=4)throw error(429,'try_later');concurrentLogins++};
  return http.createServer({maxHeaderSize:8192,requestTimeout:30000,headersTimeout:10000},async(req,res)=>{
   res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Referrer-Policy','no-referrer');res.setHeader('X-Frame-Options','DENY');
   try{
@@ -102,10 +116,10 @@ function createServer({db,origin,root=path.resolve(__dirname,'../rebuild'),trust
     if(p==='/api/health'&&method==='GET'){db.prepare('SELECT 1').get();return json(res,200,{ok:true})}
     if(p==='/api/session'&&method==='POST'){
      rate(req);const b=await jsonBody(req);if(loginLocked(b?.login))throw error(429,'try_later');
-     concurrentLogins++;let u;try{u=await authenticate(db,b?.login,b?.password)}finally{concurrentLogins--}
+     reserveLogin();let u;try{u=await authenticate(db,b?.login,b?.password)}finally{concurrentLogins--}
      if(!u){loginFailed(b?.login);throw error(401,'invalid_credentials')}
-     failures.delete(u.login);db.prepare('DELETE FROM sessions WHERE expires<=?').run(Date.now());const prior=readToken(req);if(prior)db.prepare('DELETE FROM sessions WHERE token_hash=?').run(prior);
-     issue(res,u.id);return json(res,200,{login:u.login});
+     const token=transaction(db,()=>{if(!currentCredential(db,u))throw error(401,'invalid_credentials');db.prepare('DELETE FROM sessions WHERE expires<=?').run(Date.now());const prior=readToken(req);if(prior)db.prepare('DELETE FROM sessions WHERE token_hash=?').run(prior);return issueToken(u.id)});
+     failures.delete(u.login);setCookie(res,token);return json(res,200,{login:u.login});
     }
     const u=session(req);if(!u)throw error(401,'unauthorized');
     if(p==='/api/session'&&method==='GET')return json(res,200,{login:u.login});
@@ -114,10 +128,11 @@ function createServer({db,origin,root=path.resolve(__dirname,'../rebuild'),trust
     if(p==='/api/password'&&method==='POST'){
      rate(req);const b=await jsonBody(req);if(loginLocked(u.login))throw error(429,'try_later');
      const record=db.prepare('SELECT * FROM users WHERE id=?').get(u.user_id);
-     concurrentLogins++;let ok;try{ok=await verify(record,b?.currentPassword)}finally{concurrentLogins--}
-     if(!ok){loginFailed(u.login);throw error(401,'invalid_credentials')}
-     checkPassword(b?.newPassword);if(b.newPassword===b.currentPassword)throw error(400,'same_password');
-     await setPassword(db,u.login,b.newPassword);issue(res,u.user_id);return json(res,200,{ok:true,login:u.login});
+     reserveLogin();try{
+      const ok=await verify(record,b?.currentPassword);if(!ok){loginFailed(u.login);throw error(401,'invalid_credentials')}
+      checkPassword(b?.newPassword);if(b.newPassword===b.currentPassword)throw error(400,'same_password');
+      const token=await setPassword(db,u.login,b.newPassword,{record,sessionToken:readToken(req),issueToken});failures.delete(u.login);setCookie(res,token);return json(res,200,{ok:true,login:u.login});
+     }finally{concurrentLogins--}
     }
     if(p==='/api/matches'&&method==='GET'){const rows=db.prepare('SELECT id,revision,updated,team_names,CASE WHEN team_names IS NULL THEN payload END AS payload FROM matches WHERE user_id=? ORDER BY updated DESC').all(u.user_id);return json(res,200,{matches:rows.map(({payload,team_names,...r})=>({...r,teamNames:team_names?JSON.parse(team_names):JSON.parse(payload).teamNames}))})}
     const id=p.match(/^\/api\/matches\/([0-9a-f-]+)$/i)?.[1];if(!id||!UUID.test(id))throw error(404,'not_found');

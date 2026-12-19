@@ -15,12 +15,12 @@ const server=http.createServer((req,res)=>{try{const file=new URL(req.url,'http:
  await page.locator('#winA').evaluate(b=>b.click());await saved();await page.locator('#winB').evaluate(b=>b.click());await saved();
  assert.equal(await page.locator('meta[name=volleyscout-build]').getAttribute('content'),'2026-12-12-p4.0-r33');
  mode='new';await page.reload();await saved();
- assert.equal(await page.locator('meta[name=volleyscout-build]').getAttribute('content'),'2026-12-19-p5.0-r1');
+ assert.equal(await page.locator('meta[name=volleyscout-build]').getAttribute('content'),'2026-12-19-p5.0-r2');
  assert.match(await page.locator('#score').innerText(),/1\s*:\s*1/);
  await page.waitForFunction(()=>navigator.serviceWorker.controller?.scriptURL.endsWith('sw-p5-0.js'),null,{timeout:20000}).catch(async()=>{await page.reload();await page.waitForFunction(()=>navigator.serviceWorker.controller?.scriptURL.endsWith('sw-p5-0.js'))});
- await page.reload();await saved();const caches=await page.evaluate(()=>caches.keys());assert.deepEqual(caches.filter(k=>k.startsWith('scout-rebuild-shell-')),['scout-rebuild-shell-2026-12-19-p5.0-r1'],'old shell caches removed');
+ await page.reload();await saved();const caches=await page.evaluate(()=>caches.keys());assert.deepEqual(caches.filter(k=>k.startsWith('scout-rebuild-shell-')),['scout-rebuild-shell-2026-12-19-p5.0-r2'],'old shell caches removed');
  await ctx.setOffline(true);await page.reload();await saved();
- assert.equal(await page.locator('meta[name=volleyscout-build]').getAttribute('content'),'2026-12-19-p5.0-r1');
+ assert.equal(await page.locator('meta[name=volleyscout-build]').getAttribute('content'),'2026-12-19-p5.0-r2');
  await page.locator('#winA').evaluate(b=>b.click());await saved();assert.match(await page.locator('#score').innerText(),/2\s*:\s*1/);
  assert.equal(await page.locator('link[rel=apple-touch-icon]').getAttribute('href'),'apple-touch-icon.png');
  assert.deepEqual(errors,[]);

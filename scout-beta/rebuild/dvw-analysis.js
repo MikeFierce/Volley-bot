@@ -4,9 +4,9 @@
  */
 (function(root,factory){
  'use strict';
- if(typeof module==='object'&&module.exports)module.exports=factory(require('./dvw-preview.js'),require('./match.js'),require('./engine.js'),()=>require('./dvw-write.js'));
- else root.ScoutDvwAnalysis=factory(root.ScoutDvwPreview,root.ScoutMatch,root.ScoutEngine,()=>root.ScoutDvwWrite);
-})(globalThis,function(D,M,E,writer){
+ if(typeof module==='object'&&module.exports)module.exports=factory(require('./dvw-preview.js'),require('./match.js'),require('./engine.js'),()=>require('./dvw-write.js'),()=>require('./dvw-legacy-p4.js'));
+ else root.ScoutDvwAnalysis=factory(root.ScoutDvwPreview,root.ScoutMatch,root.ScoutEngine,()=>root.ScoutDvwWrite,()=>root.ScoutDvwWriteP4);
+})(globalThis,function(D,M,E,writer,legacyWriter){
  'use strict';
  const skills=Object.freeze({S:'Подача',R:'Приём',E:'Передача',A:'Атака',B:'Блок',D:'Защита',F:'Свободный мяч'});
  const scoreCode=/^([*a])p(\d{2}):(\d{2})$/;
@@ -93,6 +93,7 @@
    if(!allowedSections.has(key)||(['3COMMENTS','3ATTACKCOMBINATION','3SETTERCALL','3WINNINGSYMBOLS','3RESERVE'].includes(key)&&rows.length))fail('DVW_NATIVE_UNSUPPORTED',rows[0]);
   }
   const header=records.get('3MATCH'),matchFields=header[0]?.text.split(';')||[];
+  const legacy=records.get('3DATAVOLLEYSCOUT').some(x=>x.text==='GENERATOR-REL: P4');
   if(header.length!==1||matchFields[9]!=='1'||matchFields[10]!=='Z')fail('DVW_NATIVE_UNSUPPORTED',header[0]);
   const teamRows=records.get('3TEAMS');
   if(teamRows.length!==2)fail('DVW_NATIVE_UNSUPPORTED',teamRows[2]);
@@ -138,6 +139,7 @@
   // Systems are not stored by DVW: infer them per set from the designated setters on court
   // and the setter-zone column of the first scout row of the set.
   function systemsFor(setNo){
+   if(legacy)return {a:'free',b:'free'};
    const court=lineups[setNo-1],first=scoutLines.map(r=>r.text.split(';')).find(f=>f[8]===String(setNo)&&(contactCode.test(f[0])||scoreCode.test(f[0])));
    return Object.fromEntries(sides.map((side,k)=>{
     const setters=Object.values(court?.[side]||{}).filter(id=>rosters[side].find(p=>p.id===id)?.position==='setter');
@@ -174,7 +176,7 @@
     const raw=row.text.split(';'),code=raw[0];
     if(/^[*a](?:P\d{2}>LUp|z[1-6]>LUp)$/.test(code)){
      if(!started){
-      setNo++;const court=lineups[setNo-1],opening=summary.points.find(p=>p.set===setNo)?.contacts[0];
+      setNo++;const court=lineups[setNo-1],opening=summary.points.find(p=>p.set===setNo&&p.contacts.length)?.contacts[0];
       if(!court||!opening||opening.skill!=='S'||!sides.every(k=>Object.keys(court[k]).length===6))throw Error('set start');
       match=M.startSet(match,{lineups:court,firstServer:opening.side,systems:systemsFor(setNo)});started=true;rallyNo=0;
      }
@@ -184,7 +186,7 @@
     if(endCode.test(code)){started=false;continue}
     if(!started){
      // A set without a designated setter has no >LUp rows: open it at its first scout row.
-     setNo++;const court=lineups[setNo-1],opening=summary.points.find(p=>p.set===setNo)?.contacts[0];
+     setNo++;const court=lineups[setNo-1],opening=summary.points.find(p=>p.set===setNo&&p.contacts.length)?.contacts[0];
      if(!court||!opening||opening.skill!=='S')throw Error('set start');
      match=M.startSet(match,{lineups:court,firstServer:opening.side,systems:systemsFor(setNo)});started=true;rallyNo=0;
     }
@@ -196,10 +198,16 @@
      const side=m[1]==='*'?'a':'b',skill=nativeSkills[m[3]],grade=m[4],terminal=['serve','attack','block'].includes(skill);
      const c={side,playerId:idOf(side,m[2]),skill,quality:grades[grade]};
      // Data Volley gives every serve/attack/block an outcome: # point, = error, anything else in play.
-     if(terminal)c.result=grade==='#'?'point':grade==='='?'error':'inplay';
+     if(terminal&&(grade==='#'||grade==='='||!legacy))c.result=grade==='#'?'point':grade==='='?'error':'inplay';
      if(m[5]&&m[5]!=='~')c.zone=m[5];
      if(m[6]&&m[6]!=='~'){if(skill!=='attack')throw Error('subtype');c.attackType=subtypes[m[6]]}
      if(raw[12])c.videoTimeSec=Number(raw[12]);
+     // Exact player identities are not encoded for double blocks. Never guess.
+     // For a triple block all three front-row players are uniquely determined.
+     if(skill==='block'&&m[7]&&m[7]!=='~'){
+      const count=Number(m[7]);if(count===3){const state=E.derive(match.sets.at(-1)),court=E.onCourt(state,side);c.blockPartners=['2','3','4'].map(z=>court[z]).filter(id=>id!==c.playerId)}
+      else if(count!==1)throw Error('block partner identities unavailable');
+     }
      pending.push(c);continue;
     }
     if((m=scoreCode.exec(code))){
@@ -212,7 +220,7 @@
    return match;
   }
   const original=input instanceof Uint8Array?input:new Uint8Array(input);
-  const sameBytes=match=>{try{const canonical=new TextEncoder().encode(writer().write(match,{teamNames,date:matchFields[0],time:matchFields[1].replaceAll('.',':')}));return original.length===canonical.length&&canonical.every((byte,i)=>original[i]===byte)?canonical:null}catch{return null}};
+  const sameBytes=match=>{try{const canonical=new TextEncoder().encode((legacy?legacyWriter():writer()).write(match,{teamNames,date:matchFields[0],time:matchFields[1].replaceAll('.',':')}));return original.length===canonical.length&&canonical.every((byte,i)=>original[i]===byte)?canonical:null}catch{return null}};
   let match=null,canonical=null;
   if(encoding==='utf-8')try{const candidate=reconstruct();canonical=sameBytes(candidate);if(canonical)match=candidate}catch{}
   if(!match)fail('DVW_NATIVE_UNSUPPORTED');
