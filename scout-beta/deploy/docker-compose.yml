@@ -1,0 +1,22 @@
+# docker compose -f scout-beta/deploy/docker-compose.yml up -d   (from the repository root)
+# The port is published on the host loopback only; nginx on the host terminates TLS.
+services:
+  volleyscout:
+    build:
+      context: ../..
+      dockerfile: scout-beta/deploy/Dockerfile
+    restart: unless-stopped
+    environment:
+      SCOUT_PUBLIC_ORIGIN: https://scout.example.ru
+      SCOUT_TRUST_PROXY: "1"
+      # Docker's bridge gateway is the proxy address seen by the container.
+      SCOUT_PROXY_ADDRESSES: "172.17.0.1,::ffff:172.17.0.1"
+    ports:
+      - "127.0.0.1:8787:8787"
+    volumes:
+      - volleyscout-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+volumes:
+  volleyscout-data:

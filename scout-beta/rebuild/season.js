@@ -23,20 +23,20 @@ const sorted=map=>[...map.entries()].sort(([a],[b])=>a<b?-1:a>b?1:0);
 function add(skills,row){
  let x=skills.get(row.skill);
  if(!x){
-  x={total:0,graded:0,positive:0,grades:Object.fromEntries(grades.map(g=>[g,0])),tagged:0,points:0,errors:0,ambiguous:0};
+  x={total:0,graded:0,positive:0,grades:Object.fromEntries(grades.map(g=>[g,0])),tagged:0,points:0,errors:0,blocked:0,ambiguous:0};
   skills.set(row.skill,x);
  }
  x.total++;
  if(grades.includes(row.quality)){x.graded++;x.grades[row.quality]++;if(row.quality==='++'||row.quality==='+')x.positive++}
- if(row.result==='point'||row.result==='error'||row.result==='inplay'){
-  x.tagged++;if(row.result==='point')x.points++;if(row.result==='error')x.errors++;
+ if(row.result==='point'||row.result==='error'||row.result==='inplay'||row.result==='blocked'){
+  x.tagged++;if(row.result==='point')x.points++;if(row.result==='error')x.errors++;if(row.result==='blocked')x.blocked++;
  }else if(row.result==='ambiguous')x.ambiguous++;
 }
 const skillsOf=skills=>sorted(skills).map(([skill,x])=>({
  skill,...x,gradeUnknown:x.total-x.graded,outcomeUnknown:x.total-x.tagged,
  positivePct:pct(x.positive,x.graded),gradeCoveragePct:pct(x.graded,x.total),
  outcomeCoveragePct:pct(x.tagged,x.total),
- efficiencyPct:x.tagged===x.total?pct(x.points-x.errors,x.total):null,
+ efficiencyPct:x.tagged===x.total?pct(x.points-x.errors-x.blocked,x.total):null,
 }));
 /**
  * entries: one explicitly selected side per matchId + side, mapped to teamId.

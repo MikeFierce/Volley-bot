@@ -18,7 +18,9 @@ function parse(text,rosters,courts){
   contacts.push({side,playerId,skill:skills[skill],quality:grades[grade],zone:zone||null,...(result?{result:results[result]}:{})});
  }
  if(contacts.length>64)throw Error('Не более 64 касаний за ввод');
- return {contacts,winner};
+ // Without an explicit '>a'/'>b', a single marked outcome (:p or :e) decides the rally.
+ let inferred=false;if(!winner){const terminal=contacts.filter(c=>c.result==='point'||c.result==='error');if(terminal.length===1){const c=terminal[0];winner=c.result==='point'?c.side:c.side==='a'?'b':'a';inferred=true}}
+ return {contacts,winner,inferred};
 }
 return {parse,skills,grades,results};
 });

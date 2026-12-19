@@ -1,0 +1,38 @@
+# /etc/systemd/system/volleyscout.service — VolleyScout API and PWA shell behind nginx.
+[Unit]
+Description=VolleyScout (Питерский Скаут) API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=volleyscout
+Group=volleyscout
+WorkingDirectory=/opt/volleyscout
+Environment=NODE_ENV=production
+Environment=SCOUT_DB=/var/lib/volleyscout/scout.sqlite
+Environment=SCOUT_PUBLIC_ORIGIN=https://scout.example.ru
+Environment=SCOUT_TRUST_PROXY=1
+Environment=PORT=8787
+ExecStart=/usr/bin/node --disable-warning=ExperimentalWarning /opt/volleyscout/scout-beta/server/server.cjs serve
+Restart=on-failure
+RestartSec=3
+UMask=0077
+StateDirectory=volleyscout
+StateDirectoryMode=0700
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/volleyscout
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=true
+LockPersonality=true
+MemoryMax=512M
+
+[Install]
+WantedBy=multi-user.target
