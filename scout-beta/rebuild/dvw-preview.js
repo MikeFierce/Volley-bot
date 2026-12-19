@@ -61,6 +61,25 @@
   if(!seen.has('3SCOUT'))diagnostics.push({code:'NO_SCOUT_SECTION',line:null});
   return {format:'dvw-preview-v1',encoding,hasUtf8Bom,sections,metadata,events,eventCount:sections.find(s=>s.name==='3SCOUT')?.rowCount??0,diagnostics,...(keepRecords?{records}:{})};
  }
+ // The external DVW court raster uses 100 transverse x 101 longitudinal bins including
+ // margins (OpenVolley R/plot.R dv_xy2index/dv_index2xy). DVW shot/set coordinates put
+ // the acting team at the lower end; our normalized full court always has A on the left.
+ // These converters are only used by our documented native profile for S/A/E. Reception
+ // and dig coordinates in vendor files may refer to an opponent's preceding serve/attack.
+ const pointWireIndex=(point,side)=>{
+  if(!['a','b'].includes(side)||!point||![point.x,point.y].every(n=>Number.isFinite(n)&&n>=0&&n<=1))return null;
+  const x=side==='a'?point.y:1-point.y,y=side==='a'?point.x:1-point.x;
+  // Avoid selecting a grid cell whose centre lies beyond the closed in-bounds court.
+  const xi=Math.min(90,Math.max(11,Math.floor(80*x+11))),yi=Math.min(91,Math.max(11,Math.floor(81*y+11)));
+  return String(xi+(yi-1)*100).padStart(4,'0');
+ };
+ const rawWireIndex=value=>typeof value==='string'&&/^\d{1,5}$/.test(value)&&Number(value)>=1&&Number(value)<=10100?Number(value):null;
+ function pointFromWireIndex(value,side){
+  const index=rawWireIndex(value);if(!index||!['a','b'].includes(side))return null;
+  const xi=(index-1)%100+1,yi=Math.floor((index-1)/100)+1,x=(yi-10.5)/81,y=(xi-10.5)/80;
+  if(x<0||x>1||y<0||y>1)return null;
+  return side==='a'?{x,y}:{x:1-x,y:1-y};
+ }
  const preview=(input,options={})=>scan(input,{...options,allowTrailingNul:false,keepRecords:false});
- return Object.freeze({preview,scan,LIMITS});
+ return Object.freeze({preview,scan,LIMITS,pointWireIndex,pointFromWireIndex,rawWireIndex});
 });

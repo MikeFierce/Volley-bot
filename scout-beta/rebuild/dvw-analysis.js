@@ -50,6 +50,16 @@
     if(setIndex>5)fail('DVW_SET_SEQUENCE',row);
     const video=cols[12]??'',videoSeconds=/^\d{1,5}(?:\.\d{1,3})?$/.test(video)?Number(video):null;
     const c={set:setIndex,rally:null,side:player[1]==='*'?'a':'b',jersey:Number(player[2]),skill:player[3],type:player[4],evaluation:player[5],videoSeconds,line:row.line,code};
+    // Read only documented, lexically valid portions of third-party codes. Do not assign
+    // operational meanings to unknown codebooks, suffixes, hit type conventions, or raster
+    // coordinates. The original code stays available even if a field is unrecognized.
+    if(c.skill==='S'&&['H','M','Q','T'].includes(c.type))c.serveType=c.type;
+    const combo=code.slice(6,8);if(/^[A-Z0-9]{2}$/.test(combo)){if(c.skill==='A')c.attackCode=combo;else if(c.skill==='E')c.setterCall=combo}
+    if(/^[1-9]$/.test(code[9]||''))c.startZone=code[9];
+    const cones=c.skill==='A'&&(match[10]||'').toUpperCase()==='C';
+    if(/^[1-9]$/.test(code[10]||''))c[cones?'endCone':'endZone']=code[10];
+    if(!cones&&c.endZone&&/^[ABCD]$/.test(code[11]||''))c.endSubzone=code[11];
+    for(const [key,column] of [['startCoordinate',4],['midCoordinate',5],['endCoordinate',6]]){const index=D.rawWireIndex(cols[column]);if(index!==null)c[key]=index}
     if(c.jersey===0)fail('DVW_PLAYER',row);
     pending.push(c);contacts.push(c);
    }else{
@@ -89,11 +99,11 @@
   const {records}=D.scan(input,{encoding,allowTrailingNul:true});
   // A generator label never authorizes dropping other vendor data.
   const allowedSections=new Set(['3DATAVOLLEYSCOUT','3MATCH','3TEAMS','3MORE','3COMMENTS','3SET','3PLAYERS-H','3PLAYERS-V','3ATTACKCOMBINATION','3SETTERCALL','3WINNINGSYMBOLS','3RESERVE','3SCOUT']);
+  const version=records.get('3DATAVOLLEYSCOUT'),legacy=version.some(x=>x.text==='GENERATOR-REL: P4'),pro=version.some(x=>x.text==='GENERATOR-REL: P6');
   for(const [key,rows] of records){
-   if(!allowedSections.has(key)||(['3COMMENTS','3ATTACKCOMBINATION','3SETTERCALL','3WINNINGSYMBOLS','3RESERVE'].includes(key)&&rows.length))fail('DVW_NATIVE_UNSUPPORTED',rows[0]);
+   if(!allowedSections.has(key)||(['3COMMENTS','3WINNINGSYMBOLS','3RESERVE'].includes(key)&&rows.length)||(!pro&&['3ATTACKCOMBINATION','3SETTERCALL'].includes(key)&&rows.length))fail('DVW_NATIVE_UNSUPPORTED',rows[0]);
   }
   const header=records.get('3MATCH'),matchFields=header[0]?.text.split(';')||[];
-  const legacy=records.get('3DATAVOLLEYSCOUT').some(x=>x.text==='GENERATOR-REL: P4');
   if(header.length!==1||matchFields[9]!=='1'||matchFields[10]!=='Z')fail('DVW_NATIVE_UNSUPPORTED',header[0]);
   const teamRows=records.get('3TEAMS');
   if(teamRows.length!==2)fail('DVW_NATIVE_UNSUPPORTED',teamRows[2]);
@@ -130,7 +140,7 @@
   }
   const teamNames={a:summary.teams[0],b:summary.teams[1]};
   const grades={'#':'++','+':'+','/':'/','-':'-','=':'=','!':'!'},subtypes={H:'power',P:'roll',T:'tip'};
-  const contactCode=/^([*a])(\d{2})([SREABD])~([#+!\/=-])(?:~~~~([1-9~])(?:~([HPT~])([1-9~])?)?)?$/;
+  const contactCode=/^([*a])(\d{2})([SREABD])([HMQT~])([#+!\/=-])([A-Z0-9~]{0,8})$/;
   const idOf=(side,n)=>{const p=rosters[side].find(p=>p.number===Number(n));if(!p)throw Error('unknown player');return p.id};
   const scoutLines=records.get('3SCOUT');
   // Rebuild every set row by row: contacts, points, substitutions, timeouts and Libero
@@ -195,17 +205,30 @@
     if((m=/^([*a])c(\d{2}):(\d{2})$/.exec(code))){const side=m[1]==='*'?'a':'b',sub={type:'substitution',side,outId:idOf(side,m[2]),inId:idOf(side,m[3])};const trial=M.appendLineupEvent(match,sub);syncLibero(raw,E.derive(trial.sets.at(-1)));match=M.appendLineupEvent(match,sub);continue}
     if((m=contactCode.exec(code))){
      if(!pending.length)syncLibero(raw);
-     const side=m[1]==='*'?'a':'b',skill=nativeSkills[m[3]],grade=m[4],terminal=['serve','attack','block'].includes(skill);
+     const side=m[1]==='*'?'a':'b',skill=nativeSkills[m[3]],grade=m[5],terminal=['serve','attack','block'].includes(skill);
      const c={side,playerId:idOf(side,m[2]),skill,quality:grades[grade]};
      // Data Volley gives every serve/attack/block an outcome: # point, = error, anything else in play.
      if(terminal&&(grade==='#'||grade==='='||!legacy))c.result=grade==='#'?'point':grade==='='?'error':'inplay';
-     if(m[5]&&m[5]!=='~')c.zone=m[5];
-     if(m[6]&&m[6]!=='~'){if(skill!=='attack')throw Error('subtype');c.attackType=subtypes[m[6]]}
+     const ext=m[6].padEnd(8,'~'),combo=ext.slice(0,2),start=ext[3],end=ext[4],subzone=ext[5],subtype=ext[6],players=ext[7];
+     if(ext[2]!=='~')throw Error('unsupported set target');
+     if(m[4]!=='~'){if(!pro||skill!=='serve')throw Error('unsupported type');c.serveType=m[4]}
+     if(combo!=='~~'){if(!pro||!/^[A-Z0-9]{2}$/.test(combo))throw Error('combination');if(skill==='attack')c.attackCode=combo;else if(skill==='set')c.setterCall=combo;else throw Error('combination scope')}
+     if(start!=='~'){if(!pro||!/^[1-9]$/.test(start))throw Error('start zone');c.startZone=start}
+     if(end!=='~'){if(!/^[1-9]$/.test(end))throw Error('end zone');c.zone=end}
+     if(subzone!=='~'){if(!pro||!c.zone||!/^[ABCD]$/.test(subzone))throw Error('end subzone');c.endSubzone=subzone}
+     if(subtype!=='~'){if(skill!=='attack'||!Object.hasOwn(subtypes,subtype))throw Error('subtype');c.attackType=subtypes[subtype]}
+     if(raw.slice(4,7).some(Boolean)){
+      if(!pro||!['serve','attack','set'].includes(skill)||raw[5]!=='-1-1')throw Error('coordinates');
+      for(const [key,column] of [['courtOrigin',4],['courtTarget',6]])if(raw[column]!=='-1-1'){
+       const point=D.pointFromWireIndex(raw[column],side);if(!point)throw Error('coordinate');c[key]=point;
+      }
+      if(!c.courtOrigin&&!c.courtTarget)throw Error('coordinates');
+     }
      if(raw[12])c.videoTimeSec=Number(raw[12]);
      // A double block has an unknown partner; preserve the count without
      // inventing assists. In a triple block all front-row players are known.
-     if(skill==='block'&&m[7]&&m[7]!=='~'){
-      const count=Number(m[7]);if(count===3){const state=E.derive(match.sets.at(-1)),court=E.onCourt(state,side);c.blockPartners=['2','3','4'].map(z=>court[z]).filter(id=>id!==c.playerId)}
+     if(skill==='block'&&players!=='~'){
+      const count=Number(players);if(count===3){const state=E.derive(match.sets.at(-1)),court=E.onCourt(state,side);c.blockPartners=['2','3','4'].map(z=>court[z]).filter(id=>id!==c.playerId)}
       else if(count===2)c.blockCount=2;else if(count!==1)throw Error('block count');
      }
      pending.push(c);continue;

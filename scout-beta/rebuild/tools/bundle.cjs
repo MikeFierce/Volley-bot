@@ -4,7 +4,7 @@
  *        node tools/bundle.cjs --check — exit 1 if any inline copy differs */
 const fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..'),file=path.join(root,'index.html');
-const modules=['durable','engine','match','coding','event-search','reports','season-registry','season','dvw-preview','dvw-legacy-p4','dvw-analysis','dvw-write','phase-analysis','transitions','video-alignment','video-render'];
+const modules=['durable','engine','match','coding','event-search','reports','season-registry','season','dvw-preview','dvw-legacy-p4','dvw-analysis','dvw-write','phase-analysis','transitions','video-alignment','video-render','court-geometry','pro-reports','pro-video'];
 let html=fs.readFileSync(file,'utf8');const stale=[];
 for(const name of modules){
  const source=fs.readFileSync(path.join(root,name+'.js'),'utf8').replace(/\r\n/g,'\n');

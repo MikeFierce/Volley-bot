@@ -1,25 +1,27 @@
-/* VolleyScout DVW writer (profile P5). Wire-format references, not source dependencies:
+/* VolleyScout DVW writer (profiles P5/P6). Wire-format references, not source dependencies:
  * https://datavolley.openvolley.org/reference/dv_read.html
  * https://datavolley.openvolley.org/reference/dv_write.html
  * Exports a complete indoor match: contacts with Data Volley skill codes and evaluations,
  * end zones, attack subtype, number of blockers, substitutions (c-codes), timeouts (T),
- * setter positions, penalty points and video time. Fields Data Volley cannot carry
+ * setter positions, penalty points and video time. P6 adds raw attack/call codes, serve type,
+ * start zone, end subzone, and in-bounds serve/attack/set raster coordinates. Fields Data Volley cannot carry
  * (cards, notes, schematic half-court points, local pass labels) are listed in `omitted`
- * instead of being silently dropped. Original Data Volley 4 compatibility is not certified.
+ * instead of being silently dropped. P6 reports coordinate quantization and unsupported
+ * reception/dig/block physical points. Original Data Volley 4 compatibility is not certified.
  */
 (function(root,factory){
  'use strict';
- if(typeof module==='object'&&module.exports)module.exports=factory(require('./match.js'),require('./engine.js'));
- else root.ScoutDvwWrite=factory(root.ScoutMatch,root.ScoutEngine);
-})(globalThis,function(M,E){
+ if(typeof module==='object'&&module.exports)module.exports=factory(require('./match.js'),require('./engine.js'),require('./dvw-preview.js'));
+ else root.ScoutDvwWrite=factory(root.ScoutMatch,root.ScoutEngine,root.ScoutDvwPreview);
+})(globalThis,function(M,E,D){
  'use strict';
  const sides=['a','b'],zones=['1','2','3','4','5','6'],prefix={a:'*',b:'a'};
  const roles={player:'',universal:'',libero:'1',outside:'2',opposite:'3',middle:'4',setter:'5'};
  const skillCodes={serve:'S','Подача':'S',receive:'R','Приём':'R',set:'E','Передача':'E',attack:'A','Атака':'A',block:'B','Блок':'B',dig:'D','Защита':'D'};
  const grades={'++':'#','+':'+','/':'/','-':'-','=':'=','!':'!'};
  const attackSubtype={power:'H',roll:'P',tip:'T',other:'~'};
- const known=new Set(['side','playerId','skill','quality','result','zone','origin','target','passType','combination','blockPartners','blockCount','attackType','videoTimeSec']);
- const omittedLabels={origin:'точки «Откуда» на схеме половины поля',target:'точки «Куда» на схеме половины поля',passType:'тип передачи',combination:'комбинация',junction:'стыки зон (выгружена первая зона стыка)',annotation:'карточки, травмы и заметки журнала',redesignation:'переназначение либеро',grade:'оценка ++ без очка у подачи/атаки/блока (выгружена как +)',quality:'оценка, расходящаяся с исходом (выгружен код исхода)',blockPartners:'имена партнёров двойного блока (число сохранено; личности — только в исходном JSON)',role:'смена амплуа между партиями (сохранено первое)',videoPrecision:'дробное время видео (округлено до секунды)'};
+ const known=new Set(['side','playerId','skill','quality','result','zone','origin','target','passType','combination','blockPartners','blockCount','attackType','videoTimeSec','attackCode','setterCall','serveType','startZone','endSubzone','courtOrigin','courtTarget']);
+ const omittedLabels={courtOrigin:'точка начала касания полного поля: DVW не подтверждает такую семантику для этого навыка',courtTarget:'точка окончания касания полного поля: DVW не подтверждает такую семантику для этого навыка',courtCoordinatePrecision:'точки полного поля (округлены до целочисленной сетки DVW)',origin:'точки «Откуда» на схеме половины поля',target:'точки «Куда» на схеме половины поля',passType:'тип передачи',combination:'комбинация',junction:'стыки зон (выгружена первая зона стыка)',annotation:'карточки, травмы и заметки журнала',redesignation:'переназначение либеро',grade:'оценка ++ без очка у подачи/атаки/блока (выгружена как +)',quality:'оценка, расходящаяся с исходом (выгружен код исхода)',blockPartners:'имена партнёров двойного блока (число сохранено; личности — только в исходном JSON)',role:'смена амплуа между партиями (сохранено первое)',videoPrecision:'дробное время видео (округлено до секунды)'};
  const pad=n=>String(n).padStart(2,'0'),pair=s=>pad(s.a)+':'+pad(s.b);
  const semi=(...parts)=>parts.join(';');
  const fail=reason=>{throw Error('Экспорт DVW недоступен: '+reason+'.')};
@@ -54,12 +56,12 @@
     nums.add(Number(p.number));byId[side].set(p.id,{number:Number(p.number),name:field(p.name),role:roleOf(p)});
    }
   }
-  const scoreRows=[],scoutRows=[];
+  const scoreRows=[],scoutRows=[],attackCodes=new Set(),setterCalls=new Set();let proMetadata=false;
   function jersey(side,id){const player=byId[side].get(id);if(!player)fail('игрок отсутствует в заявке');return player.number}
   const setterZoneOf=snap=>side=>{const z=snap.setterRotation?.[side];return z?String(z):''};
   // Player columns show who is actually on court, the Libero included (as in the P4 profile).
-  function row(code,n,court,setterZone,{phase='',video=''}={}){
-   scoutRows.push(semi(code,phase,'','','','','','',n,setterZone('a'),setterZone('b'),'',video,'',
+  function row(code,n,court,setterZone,{phase='',video='',coords=['','','']}={}){
+   scoutRows.push(semi(code,phase,'','',...coords,'',n,setterZone('a'),setterZone('b'),'',video,'',
     ...sides.flatMap(side=>zones.map(z=>jersey(side,court[side][z]))),''));
   }
   function announceSetter(side,n,lineups,court,setterZone,opening){
@@ -88,9 +90,23 @@
    if(skill==='B'){players=String(E.blockCount(c));if(players==='2'&&c.blockPartners?.length)omit('blockPartners')}
    if(skill==='A'){const next=rally.contacts[ci+1];if(next&&next.side!==c.side&&['block','Блок'].includes(next.skill))players=String(E.blockCount(next))}
    for(const name of ['origin','target','passType','combination'])if(c[name]!==undefined&&c[name]!==null&&c[name]!=='')omit(name);
-   // combination(2) target(1) start(1) end(1) subzone(1) subtype(1) players(1)
-   const ext=('~~'+'~'+'~'+endZone+'~'+subtype+players).replace(/~+$/,'');
-   return prefix[c.side]+pad(jersey(c.side,c.playerId))+skill+'~'+grade+ext;
+   if(c.attackCode)attackCodes.add(c.attackCode);if(c.setterCall)setterCalls.add(c.setterCall);
+   const combo=c.attackCode||c.setterCall||'~~',type=c.serveType||'~',start=c.startZone||'~',subzone=c.endSubzone||'~';
+   if(type!=='~'||combo!=='~~'||start!=='~'||subzone!=='~')proMetadata=true;
+   // combination(2) set target(1) start(1) end(1) subzone(1) subtype(1) players(1)
+   const ext=(combo+'~'+start+endZone+subzone+subtype+players).replace(/~+$/,'');
+   return prefix[c.side]+pad(jersey(c.side,c.playerId))+skill+type+grade+ext;
+  }
+  function coordinates(c){
+   const coord=key=>{
+    const point=c[key];if(!point)return '';
+    if(!['S','A','E'].includes(skillCodes[c.skill])){omit(key);return ''}
+    const wire=D.pointWireIndex(point,c.side),decoded=D.pointFromWireIndex(wire,c.side);
+    if(Math.abs(decoded.x-point.x)>1e-12||Math.abs(decoded.y-point.y)>1e-12)omit('courtCoordinatePrecision');
+    proMetadata=true;return wire;
+   };
+   const start=coord('courtOrigin'),end=coord('courtTarget');
+   return start||end?[start||'-1-1','-1-1',end||'-1-1']:['','',''];
   }
   for(const [si,set] of match.sets.entries()){
    const n=si+1;
@@ -124,7 +140,7 @@
      for(const [ci,c] of rally.contacts.entries()){
       const phase=outcomes[ci]==='point'?(c.side===rally.before.serving?'p':'s'):'';
       const video=Number.isFinite(c.videoTimeSec)&&c.videoTimeSec>=0?String(Math.round(c.videoTimeSec)):'';if(video&&Number(video)!==c.videoTimeSec)omit('videoPrecision');
-      row(contactCode(c,outcomes[ci],rally,ci),n,rally.before.onCourt,setter,{phase,video});
+      row(contactCode(c,outcomes[ci],rally,ci),n,rally.before.onCourt,setter,{phase,video,coords:coordinates(c)});
      }
      row(prefix[rally.winner]+'p'+pair(rally.after.score),n,rally.before.onCourt,setter);
      const after=setterZoneOf(rally.after);
@@ -161,11 +177,14 @@
     return semi('0',who.number,i+1,...starts,(side==='a'?'H':'V')+'-'+who.number,who.name,'','','',roles[setRole?roleOf(setRole):who.role],'False','','','','','');
    });
   }
-  const body=['[3DATAVOLLEYSCOUT]','FILEFORMAT: 2.0','GENERATOR-IDP: VolleyScout','GENERATOR-PRG: VolleyScout','GENERATOR-REL: P5',
+  const body=['[3DATAVOLLEYSCOUT]','FILEFORMAT: 2.0','GENERATOR-IDP: VolleyScout','GENERATOR-PRG: VolleyScout','GENERATOR-REL: '+(proMetadata?'P6':'P5'),
    '[3MATCH]',semi(stamp,clock,'','','','','','','UTF-8','1','Z','0',''),
    '[3TEAMS]',...sides.map(teamRow),'[3MORE]',';;;;;;',';0;0;','[3COMMENTS]',
    '[3SET]',...scoreRows,'[3PLAYERS-H]',...players('a'),'[3PLAYERS-V]',...players('b'),
-   '[3ATTACKCOMBINATION]','[3SETTERCALL]','[3WINNINGSYMBOLS]','[3RESERVE]','[3SCOUT]',...scoutRows];
+   // The codebook contains only the observed raw codes as descriptions, never fabricated
+   // tempo, attacker position, target, or setter path. This permits reference lookup.
+   '[3ATTACKCOMBINATION]',...[...attackCodes].sort().map(code=>semi(code,'','','',code,'','','','-','','')),
+   '[3SETTERCALL]',...[...setterCalls].sort().map(code=>semi(code,'',code,'','','','','','','','')),'[3WINNINGSYMBOLS]','[3RESERVE]','[3SCOUT]',...scoutRows];
   if(body.length>40000)fail('слишком много строк');
   const text=body.join('\r\n')+'\r\n';
   if(new TextEncoder().encode(text).length>4*1024*1024)fail('слишком большой файл');

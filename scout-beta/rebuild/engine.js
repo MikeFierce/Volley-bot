@@ -73,11 +73,26 @@ function validateTerminal(contacts){if(!Array.isArray(contacts))throw Error('Con
 // Effective outcome of each contact. An attack immediately stuffed by an opposing block point is 'blocked'.
 function contactOutcomes(contacts){return contacts.map((c,i)=>{if(!c)return null;const next=contacts[i+1];if(['attack','Атака'].includes(c.skill)&&c.result!=='point'&&c.result!=='error'&&next&&next.side!==c.side&&['block','Блок'].includes(next.skill)&&next.result==='point')return 'blocked';return c.result??null})}
 function validateContactSequence(contacts,courts){for(let i=0;i<contacts.length;i++){const c=contacts[i];if(!c)continue;if(['serve','Подача'].includes(c.skill)&&i!==0)throw Error('Serve must be first and unique');if(['block','Блок'].includes(c.skill)&&!['2','3','4'].some(z=>courts[c.side]?.[z]===c.playerId))throw Error('Block requires front-row player')}return true}
+// Optional professional scouting metadata. Keep it independent of the legacy schematic points.
+function validateContactMetadata(c){
+ if(!c||typeof c!=='object'||(c.attackCode==null&&c.setterCall==null&&c.serveType==null&&c.startZone==null&&c.endSubzone==null&&c.courtOrigin==null&&c.courtTarget==null))return;
+ const present=key=>c[key]!==undefined&&c[key]!==null;
+ const code=key=>typeof c[key]==='string'&&/^[A-Z0-9]{2}$/.test(c[key]);
+ if(present('attackCode')&&(!['attack','Атака'].includes(c.skill)||!code('attackCode')))throw Error('Invalid attack code');
+ if(present('setterCall')&&(!['set','Передача'].includes(c.skill)||!code('setterCall')))throw Error('Invalid setter call');
+ if(present('serveType')&&(!['serve','Подача'].includes(c.skill)||!['H','M','Q','T'].includes(c.serveType)))throw Error('Invalid serve type');
+ if(present('startZone')&&(typeof c.startZone!=='string'||!/^[1-9]$/.test(c.startZone)))throw Error('Invalid start zone');
+ if(present('endSubzone')&&(!['A','B','C','D'].includes(c.endSubzone)||typeof c.zone!=='string'||!/^[1-9]$/.test(c.zone)))throw Error('Invalid end subzone (requires a numbered end zone)');
+ for(const field of ['courtOrigin','courtTarget'])if(present(field)){
+  const pt=c[field],proto=typeof pt==='object'?Object.getPrototypeOf(pt):undefined;if(typeof pt!=='object'||Array.isArray(pt)||(proto!==null&&Object.getPrototypeOf(proto)!==null)||Object.keys(pt).length!==2||!Object.hasOwn(pt,'x')||!Object.hasOwn(pt,'y')||!Number.isFinite(pt.x)||!Number.isFinite(pt.y)||pt.x<0||pt.x>1||pt.y<0||pt.y>1)throw Error('Invalid '+field+' coordinates');
+ }
+}
+function validateMetadataBeforeCopy(contacts){if(Array.isArray(contacts))for(const c of contacts)validateContactMetadata(c)}
 function validateContacts(m,s,contacts,strict=false){
  if(strict)validateContactSequence(contacts,{a:onCourt(s,'a'),b:onCourt(s,'b')});
  const allowed=new Set(['serve','receive','set','attack','block','dig','Подача','Приём','Передача','Атака','Блок','Защита']);
  for(const c of contacts){
-  if(!c||typeof c!=='object'||!allowed.has(c.skill))throw Error('Invalid contact skill');
+  if(!c||typeof c!=='object'||!allowed.has(c.skill))throw Error('Invalid contact skill');validateContactMetadata(c);
   if(typeof c.playerId!=='string'||!c.playerId)throw Error('Contact player required');
   if(!['a','b'].includes(c.side))throw Error('Invalid contact side');
   const court=onCourt(s,c.side);
@@ -149,16 +164,16 @@ function tactics(m){
  }
  return {connections,setters};
 }
-function appendRally(m,{id,winner,contacts=[],reason=null}){validateTerminal(contacts);if(!id)throw Error('Rally ID required');if(m.events.some(e=>e.id===id))throw Error('Duplicate rally ID');const n=copy(m);n.events.push({type:'rally',id,winner,contacts:copy(contacts),contactRules:1,...(reason?{reason}:{})});derive(n);return n}
-function editRally(m,id,patch){const n=copy(m),i=n.events.findIndex(e=>e.type==='rally'&&e.id===id);if(i<0)throw Error('Rally not found');if(patch.winner!==undefined){if(n.events[i].reason==='penalty'&&patch.winner!==n.events[i].winner)throw Error('Penalty winner cannot be edited');n.events[i].winner=patch.winner}if(patch.contacts!==undefined){validateTerminal(patch.contacts);n.events[i].contacts=copy(patch.contacts)}else validateTerminal(n.events[i].contacts);n.events[i].contactRules=1;derive(n);return n}
+function appendRally(m,{id,winner,contacts=[],reason=null}){validateTerminal(contacts);validateMetadataBeforeCopy(contacts);if(!id)throw Error('Rally ID required');if(m.events.some(e=>e.id===id))throw Error('Duplicate rally ID');const n=copy(m);n.events.push({type:'rally',id,winner,contacts:copy(contacts),contactRules:1,...(reason?{reason}:{})});derive(n);return n}
+function editRally(m,id,patch){const n=copy(m),i=n.events.findIndex(e=>e.type==='rally'&&e.id===id);if(i<0)throw Error('Rally not found');if(patch.winner!==undefined){if(n.events[i].reason==='penalty'&&patch.winner!==n.events[i].winner)throw Error('Penalty winner cannot be edited');n.events[i].winner=patch.winner}if(patch.contacts!==undefined){validateTerminal(patch.contacts);validateMetadataBeforeCopy(patch.contacts);n.events[i].contacts=copy(patch.contacts)}else validateTerminal(n.events[i].contacts);n.events[i].contactRules=1;derive(n);return n}
 function removeRally(m,id){const n=copy(m),i=n.events.findIndex(e=>e.type==='rally'&&e.id===id);if(i<0)throw Error('Rally not found');if(n.events[i].reason==='penalty'&&n.events[i-1]?.type==='annotation'&&n.events[i-1].kind==='red')n.events.splice(i-1,2);else n.events.splice(i,1);derive(n);return n}
 function appendLineupEvent(m,event){if(!['libero','substitution','position','liberoRedesignation'].includes(event.type))throw Error('Unsupported lineup event');const n=copy(m);n.events.push(copy(event));derive(n);return n}
 function appendAnnotation(m,{kind,side,playerId=null,note='',enforced=false,replacementId=null,exceptional=false,incomplete=false}){const n=copy(m);n.events.push({type:'annotation',id:'a'+Date.now()+'-'+Math.random().toString(36).slice(2,7),kind,side,playerId,note,...(enforced?{enforced:true,liberoUnavailableRules:1,replacementId,...(exceptional?{exceptional:true}:{}),...(incomplete?{incomplete:true}:{})}:{})});derive(n);return n}
-function editEvent(m,eventIndex,patch){const n=copy(m);if(!Number.isInteger(eventIndex)||eventIndex<0||!n.events[eventIndex])throw Error('Event not found');if(!patch||typeof patch!=='object'||Array.isArray(patch)||'type' in patch||'id' in patch)throw Error('Event identity cannot be edited');n.events[eventIndex]={...n.events[eventIndex],...copy(patch)};if(n.events[eventIndex].type==='rally'){validateTerminal(n.events[eventIndex].contacts);n.events[eventIndex].contactRules=1;}derive(n);return n}
-function editContact(m,rallyId,index,patch){const e=m.events.find(e=>e.type==='rally'&&e.id===rallyId);if(!e)throw Error('Rally not found');if(!Number.isInteger(index)||index<0||index>=e.contacts.length)throw Error('Contact not found');const contacts=copy(e.contacts);contacts[index]={...contacts[index],...copy(patch)};return editRally(m,rallyId,{contacts})}
-function addContact(m,id,contact){const e=m.events.find(e=>e.id===id);if(!e)throw Error('Rally not found');return editRally(m,id,{contacts:[...e.contacts,copy(contact)]})}
+function editEvent(m,eventIndex,patch){const n=copy(m);if(!Number.isInteger(eventIndex)||eventIndex<0||!n.events[eventIndex])throw Error('Event not found');if(!patch||typeof patch!=='object'||Array.isArray(patch)||'type' in patch||'id' in patch)throw Error('Event identity cannot be edited');if(n.events[eventIndex].type==='rally')validateMetadataBeforeCopy(patch.contacts);n.events[eventIndex]={...n.events[eventIndex],...copy(patch)};if(n.events[eventIndex].type==='rally'){validateTerminal(n.events[eventIndex].contacts);n.events[eventIndex].contactRules=1;}derive(n);return n}
+function editContact(m,rallyId,index,patch){const e=m.events.find(e=>e.type==='rally'&&e.id===rallyId);if(!e)throw Error('Rally not found');if(!Number.isInteger(index)||index<0||index>=e.contacts.length)throw Error('Contact not found');validateContactMetadata({...e.contacts[index],...patch});const contacts=copy(e.contacts);contacts[index]={...contacts[index],...copy(patch)};return editRally(m,rallyId,{contacts})}
+function addContact(m,id,contact){const e=m.events.find(e=>e.id===id);if(!e)throw Error('Rally not found');validateContactMetadata(contact);return editRally(m,id,{contacts:[...e.contacts,copy(contact)]})}
 function validateDraft(m,contacts){return validateDraftAtState(m,contacts,derive(m))}
 // Caller may reuse state only for the identical, unchanged set object.
 function validateDraftAtState(m,contacts,state){if(state.finished)throw Error('Set already finished');if(!Array.isArray(contacts))throw Error('Contacts must be array');validateContacts(m,state,contacts,true);validateTerminal(contacts);return true}
-return {newMatch,derive,statistics,tactics,validateTerminal,contactOutcomes,setterRotation,blockCount,efficiencyPct,validateDraft,validateDraftAtState,appendRally,editRally,removeRally,addContact,editContact,appendLineupEvent,appendAnnotation,editEvent,onCourt,rotate,replacementOptions,tacticalState,liberoIds,availableLiberos,redesignationOptions,validateContactSequence};
+return {newMatch,derive,statistics,tactics,validateTerminal,contactOutcomes,setterRotation,blockCount,efficiencyPct,validateDraft,validateDraftAtState,validateContactMetadata,appendRally,editRally,removeRally,addContact,editContact,appendLineupEvent,appendAnnotation,editEvent,onCourt,rotate,replacementOptions,tacticalState,liberoIds,availableLiberos,redesignationOptions,validateContactSequence};
 });
