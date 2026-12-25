@@ -1,0 +1,134 @@
+<section id="reviewPane" class="screen-hidden" aria-labelledby="reviewHeading">
+ <div class="rv-head">
+  <div><h2 id="reviewHeading">Видеоразбор</h2><p id="rvFileName">Отмечайте эпизоды матча или тренировки без заполнения протокола</p></div>
+  <div class="rv-buttons">
+   <button type="button" id="rvFromLive" hidden>Запись из LIVE</button>
+   <button type="button" id="rvChoose" class="rv-primary" hidden>Сменить видео</button>
+   <input id="rvFile" type="file" accept="video/*,.mov,.webm,.m4v,.mkv" hidden>
+  </div>
+ </div>
+ <p id="rvNotice" role="status" aria-live="polite"></p>
+ <div id="rvWelcome">
+  <div id="rvDrop" class="rv-drop">
+   <div class="rv-mini-court" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+   <h3><span class="rv-wide">Перетащите запись сюда</span><span class="rv-narrow">Начните с записи</span></h3>
+   <p>Выберите файл с устройства. Видео остаётся у вас.</p>
+   <button type="button" id="rvPick" class="rv-primary">Открыть видео</button>
+  </div>
+  <aside class="rv-card rv-help">
+   <h3>Попробуйте на примере</h3>
+   <p>В учебном розыгрыше уже отмечены подача, приём, передача и атака. Откройте любой момент, добавьте комментарий или соберите клип.</p>
+   <button type="button" id="rvExample">Открыть учебный розыгрыш · 10 с</button>
+   <hr>
+   <h3>Есть протокол с метками?</h3>
+   <p>Откройте запись и выберите «Из протокола». Можно перенести время касаний из LIVE или загрузить файл DVW.</p>
+   <p class="rv-fine">Для работы в другом браузере понадобятся исходное видео и JSON разметки.</p>
+  </aside>
+ </div>
+ <div id="rvEditor" hidden>
+  <div class="rv-grid">
+   <div class="rv-view">
+    <div id="rvPlayerBox"><video id="rvPlayer" controls playsinline preload="metadata" aria-label="Запись для разбора"></video></div>
+    <div class="rv-transport">
+     <output id="rvClock" aria-live="off">00:00.000</output>
+     <button id="rvBack" type="button" aria-label="Назад на 5 секунд">−5 с</button><button id="rvStepBack" type="button" aria-label="Назад на 40 миллисекунд">−0,04</button>
+     <button id="rvPlay" type="button" class="rv-primary">Пуск</button>
+     <button id="rvStepNext" type="button" aria-label="Вперёд на 40 миллисекунд">+0,04</button><button id="rvNext" type="button" aria-label="Вперёд на 5 секунд">+5 с</button>
+     <select id="rvSpeed" aria-label="Скорость воспроизведения"><option value=".25">0,25×</option><option value=".5">0,5×</option><option value=".75">0,75×</option><option value="1" selected>1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option><option value="2">2×</option></select>
+    </div>
+    <div class="rv-tools rv-navigate">
+     <button id="rvPrevCue" type="button" aria-label="Предыдущая метка">← Назад</button>
+     <output id="rvCueLabel" aria-live="off">Метки</output>
+     <button id="rvNextCue" type="button" aria-label="Следующая метка">Далее →</button>
+     <button id="rvEndQueue" type="button" hidden>Стоп</button>
+    </div>
+    <div class="rv-tools">
+     <button type="button" id="rvFrame">Разобрать кадр</button>
+     <button type="button" id="rvProtocol">Из протокола</button>
+     <button type="button" id="rvToLive">Открыть в LIVE</button>
+    </div>
+    <details class="rv-keys"><summary>Управление с клавиатуры</summary><p>Пробел — пауза или пуск. Стрелки влево и вправо — 5 секунд, с Shift — 0,04 с. Клавиши J и L переходят к предыдущей и следующей меткам выборки. Клавиши 1–6 ставят метку по элементу. M — заметка. Горячие клавиши не действуют при наборе текста.</p></details>
+   </div>
+   <aside class="rv-card rv-tag">
+    <div class="rv-row"><h3>Отметить момент</h3><button type="button" id="rvUndo" disabled>Отменить</button></div>
+    <div class="rv-fields">
+     <label>Команда<input id="rvTeam" list="rvTeams" maxlength="120" placeholder="Любая" autocomplete="off"></label>
+     <label>Игрок<input id="rvPlayerName" list="rvNames" maxlength="120" placeholder="Номер или имя" autocomplete="off"></label>
+     <datalist id="rvTeams"></datalist><datalist id="rvNames"></datalist>
+     <label>Партия<select id="rvSet"><option value="0">Без партии</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+     <label>Оценка<select id="rvGrade"></select></label>
+    </div>
+    <label>Комментарий<input id="rvNote" maxlength="500" placeholder="Например, поздний выход на блок"></label>
+    <div class="rv-skill-buttons" id="rvSkills"></div>
+    <div class="rv-row"><button type="button" id="rvNoteMark">Отметить без элемента</button><label class="rv-check"><input id="rvStar" type="checkbox"> В избранное</label></div>
+    <p id="rvSave" role="status"></p>
+   </aside>
+  </div>
+  <section class="rv-card rv-ledger" id="rvLedger">
+   <div class="rv-row"><h3>Эпизоды <span id="rvCount"></span></h3>
+    <div class="rv-buttons"><button type="button" id="rvSaveJson">Скачать разметку JSON</button><button type="button" id="rvLoadJson">Добавить из JSON</button><input id="rvJsonFile" type="file" accept="application/json,.json" hidden></div>
+   </div>
+   <div class="rv-filter">
+    <input id="rvSearch" type="search" placeholder="Игрок, код или заметка" aria-label="Поиск по эпизодам">
+    <select id="rvFilterTeam" aria-label="Фильтр по команде"></select><select id="rvFilterPlayer" aria-label="Фильтр по игроку"></select>
+    <select id="rvFilterSet" aria-label="Фильтр по партии"><option value="">Все партии</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+    <select id="rvFilterSkill" aria-label="Фильтр по элементу"></select><select id="rvFilterGrade" aria-label="Фильтр по оценке"></select>
+    <label class="rv-check"><input id="rvFilterStar" type="checkbox"> Избранное</label><button id="rvResetFilters" type="button">Сбросить</button>
+   </div>
+   <div id="rvStats"></div>
+   <details id="rvSummary"><summary>Сводка оценок по выборке</summary>
+    <p class="rv-fine">Каждая метка учитывается один раз. В столбцах с оценками учитываются только оценённые действия. Звезда отмечает избранное.</p>
+    <div class="rv-breakdown"><table aria-label="Распределение оценок по элементам"><thead><tr><th>Элемент</th><th>Всего</th><th>Без оценки</th><th>#</th><th>+</th><th>!</th><th>/</th><th>−</th><th>=</th><th>★</th></tr></thead><tbody id="rvScoreRows"></tbody></table></div>
+   </details>
+   <div class="rv-strip"><canvas id="rvTimeline" height="45" width="1000" role="img" aria-label="Лента отмеченных моментов. Выбрать эпизод можно также в списке ниже."></canvas></div>
+   <div id="rvList" aria-live="off"></div>
+   <div class="rv-row" id="rvPages" hidden><button type="button" id="rvPageBack">Назад</button><span id="rvPageLabel"></span><button type="button" id="rvPageNext">Далее</button></div>
+   <div class="rv-output">
+    <div class="rv-row"><h3>Подборка по фильтрам</h3><label class="rv-check"><input type="checkbox" id="rvJoin" checked> Объединять пересечения</label></div>
+    <p id="rvPlan"></p>
+    <div class="rv-buttons"><button type="button" id="rvWatch">Посмотреть подборку</button><button type="button" id="rvStop" hidden>Остановить</button><button type="button" id="rvCsv">Монтажный CSV</button>
+     <select id="rvFormat" aria-label="Формат видео"></select><label class="rv-check"><input type="checkbox" id="rvSound"> Со звуком</label>
+     <button type="button" class="rv-primary" id="rvExport">Скачать монтаж</button><button type="button" id="rvAbort" hidden>Отменить экспорт</button></div>
+    <progress id="rvProgress" max="1" value="0" hidden></progress><p id="rvRenderStatus" role="status"></p>
+    <p class="rv-fine">JSON сохраняет все метки этой записи без видео. CSV и монтаж используют текущую выборку. Для переноса сохраните JSON и исходное видео отдельно.</p>
+   </div>
+  </section>
+ </div>
+ <dialog id="rvEditDialog" aria-labelledby="rvEditTitle">
+  <form id="rvEditForm">
+   <h3 id="rvEditTitle">Изменить эпизод</h3>
+   <div class="rv-fields">
+    <label>Элемент<select id="rvEditSkill"></select></label><label>Оценка<select id="rvEditGrade"></select></label>
+    <label>Команда<input id="rvEditTeam" list="rvTeams" maxlength="120"></label><label>Игрок<input id="rvEditPlayer" list="rvNames" maxlength="120"></label>
+    <label>Партия<select id="rvEditSet"><option value="0">Без партии</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+    <label>Код<input id="rvEditCode" maxlength="32" placeholder="X5"></label>
+   </div>
+   <div class="rv-times">
+    <label>Начало, с<input id="rvEditStart" type="number" step=".001" min="0" required></label>
+    <label>Момент, с<input id="rvEditAt" type="number" step=".001" min="0" required></label>
+    <label>Конец, с<input id="rvEditEnd" type="number" step=".001" min="0" required></label>
+   </div>
+   <label>Комментарий<textarea id="rvEditNote" rows="3" maxlength="500"></textarea></label>
+   <label class="rv-check"><input type="checkbox" id="rvEditStar"> В избранном</label><p role="alert" id="rvEditStatus"></p>
+   <div class="rv-buttons"><button class="rv-primary" type="submit">Сохранить</button><button type="button" id="rvEditCancel">Отмена</button><button type="button" class="rv-danger" id="rvRemove">Удалить метку</button></div>
+  </form>
+ </dialog>
+ <dialog id="rvImportDialog" aria-labelledby="rvImportTitle">
+  <h3 id="rvImportTitle">Метки из протокола</h3>
+  <p>Время касаний переносится в разметку записи. Счёт и протокол останутся без изменений.</p>
+  <div class="rv-fields"><label>Источник<select id="rvImportSource"><option value="live">Текущий матч LIVE</option><option value="dvw">Файл DVW</option></select></label>
+   <label>Партия<select id="rvImportSet"><option value="">Все партии</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label></div>
+  <div id="rvDvwBox" hidden><label>Протокол DVW<input type="file" id="rvDvwFile" accept=".dvw"></label><label>Кодировка<select id="rvDvwEncoding"><option value="utf-8">UTF-8</option><option value="windows-1251">Windows-1251</option><option value="windows-1250">Windows-1250</option><option value="windows-1252">Windows-1252</option></select></label><p id="rvDvwInfo"></p></div>
+  <label>Сдвиг меток, с<input id="rvShift" type="number" step=".001" min="-86400" max="86400" value="0"></label>
+  <button type="button" id="rvSync">Совместить первое касание с текущим кадром</button>
+  <p class="rv-fine" id="rvCalibration"></p><p id="rvImportStatus" role="status"></p>
+  <div class="rv-buttons"><button type="button" id="rvImportApply" class="rv-primary" disabled>Добавить эпизоды</button><button type="button" id="rvImportCancel">Отмена</button></div>
+ </dialog>
+ <dialog id="rvFrameDialog" aria-labelledby="rvFrameTitle">
+  <div class="rv-row"><h3 id="rvFrameTitle">Разбор кадра</h3><button type="button" id="rvFrameClose">Закрыть</button></div>
+  <p class="rv-fine">Проведите по кадру, чтобы показать направление. Рисунок сохранится только в PNG.</p>
+  <canvas id="rvCanvas" aria-label="Кадр для рисования стрелок"></canvas>
+  <div class="rv-buttons"><select id="rvInk" aria-label="Цвет стрелки"><option value="#ffd43b">Жёлтая стрелка</option><option value="#ffffff">Белая стрелка</option><option value="#f5525d">Красная стрелка</option></select><button type="button" id="rvArrowUndo">Убрать стрелку</button><button type="button" id="rvPng" class="rv-primary">Скачать кадр PNG</button></div>
+  <p id="rvFrameStatus" role="status"></p>
+ </dialog>
+</section>

@@ -9,8 +9,8 @@ const scrypt=promisify(crypto.scrypt),hash=x=>crypto.createHash('sha256').update
 const MAX_BODY=4*1024*1024,SESSION_MS=12*60*60*1000,UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i,LOGIN=/^[a-z0-9_.-]{3,48}$/;
 const LOGIN_FAILURES=10,LOGIN_WINDOW_MS=15*60*1000;
 const error=(status,message)=>Object.assign(Error(message),{status});
-const STATIC=/^(?:index\.html|manifest\.webmanifest|icon\.svg|apple-touch-icon\.png|icon-(?:192|512)\.png|sw(?:-[a-z0-9.-]+)?\.js)$/;
-const TYPES={'.html':'text/html; charset=utf-8','.js':'application/javascript','.svg':'image/svg+xml','.png':'image/png','.webmanifest':'application/manifest+json'};
+const STATIC=/^(?:review-demo\.(?:mp4|webm)|index\.html|manifest\.webmanifest|icon\.svg|apple-touch-icon\.png|icon-(?:192|512)\.png|sw(?:-[a-z0-9.-]+)?\.js)$/;
+const TYPES={'.mp4':'video/mp4','.webm':'video/webm','.html':'text/html; charset=utf-8','.js':'application/javascript','.svg':'image/svg+xml','.png':'image/png','.webmanifest':'application/manifest+json'};
 function columns(db,table){return new Set(db.prepare('PRAGMA table_info('+table+')').all().map(c=>c.name))}
 function transaction(db,fn){db.exec('BEGIN IMMEDIATE');try{const result=fn();db.exec('COMMIT');return result}catch(e){try{db.exec('ROLLBACK')}catch{}throw e}}
 function openStore(filename){

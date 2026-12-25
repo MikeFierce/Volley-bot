@@ -30,13 +30,13 @@ jobs:
           const scripts=[...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)];
           if(!scripts.length)throw Error('No inline scripts');
           scripts.forEach((s,i)=>new vm.Script(s[1],{filename:'inline-'+i+'.js'}));
-          for(const file of ['engine.js','match.js','sw.js','durable.js','sw-p0-2.js','sw-p0-3.js','sw-p1-1.js','sw-p1-2.js','sw-p1-3.js','sw-p1-4.js','sw-p1-5.js','sw-p1-6.js','sw-p1-7.js','sw-p1-8.js','sw-p1-9.js','sw-p2-0.js','sw-p2-1.js','sw-p2-2.js','sw-p2-3.js','sw-p3-0.js','sw-p3-1.js','sw-p4-0.js','sw-p5-0.js','sw-p5-1.js','sw-p6-0.js','coding.js','event-search.js','reports.js','season.js','season-registry.js','dvw-preview.js','dvw-legacy-p4.js','dvw-analysis.js','dvw-write.js','phase-analysis.js','transitions.js','video-alignment.js','video-render.js','court-geometry.js','pro-reports.js','pro-video.js'])new vm.Script(fs.readFileSync('scout-beta/rebuild/'+file,'utf8'),{filename:file});
+          for(const file of ['engine.js','match.js','sw.js','durable.js','sw-p0-2.js','sw-p0-3.js','sw-p1-1.js','sw-p1-2.js','sw-p1-3.js','sw-p1-4.js','sw-p1-5.js','sw-p1-6.js','sw-p1-7.js','sw-p1-8.js','sw-p1-9.js','sw-p2-0.js','sw-p2-1.js','sw-p2-2.js','sw-p2-3.js','sw-p3-0.js','sw-p3-1.js','sw-p4-0.js','sw-p5-0.js','sw-p5-1.js','sw-p6-0.js','sw-p6-1.js','video-review.js','video-workspace.js','coding.js','event-search.js','reports.js','season.js','season-registry.js','dvw-preview.js','dvw-legacy-p4.js','dvw-analysis.js','dvw-write.js','phase-analysis.js','transitions.js','video-alignment.js','video-render.js','court-geometry.js','pro-reports.js','pro-video.js'])new vm.Script(fs.readFileSync('scout-beta/rebuild/'+file,'utf8'),{filename:file});
           const manifest=JSON.parse(fs.readFileSync('scout-beta/rebuild/manifest.webmanifest','utf8'));
           if(manifest.display!=='standalone')throw Error('PWA standalone not enabled');
           console.log('Production syntax and PWA PASS');
           NODE
       - name: P6 professional contact and workflow regression
-        run: node --test scout-beta/rebuild/tests/pro-smart.test.cjs scout-beta/rebuild/tests/pro-metadata-dvw.test.cjs scout-beta/rebuild/tests/court-geometry.test.cjs scout-beta/rebuild/tests/pro-reports.test.cjs scout-beta/rebuild/tests/pro-video.test.cjs scout-beta/rebuild/tests/pro-ui-integration.test.cjs
+        run: node --test scout-beta/rebuild/tests/pro-smart.test.cjs scout-beta/rebuild/tests/pro-metadata-dvw.test.cjs scout-beta/rebuild/tests/court-geometry.test.cjs scout-beta/rebuild/tests/pro-reports.test.cjs scout-beta/rebuild/tests/pro-video.test.cjs scout-beta/rebuild/tests/pro-ui-integration.test.cjs scout-beta/rebuild/tests/video-review.test.cjs
       - name: Run engine smoke tests
         run: node scout-beta/rebuild/tests/smoke.test.cjs
 
@@ -96,6 +96,8 @@ jobs:
         run: |
           npm install --no-save --package-lock=false playwright axe-core@4.10.3
           npx playwright install --with-deps chromium webkit
+      - name: Coach video review, local recovery, DVW, frame and clip
+        run: node scout-beta/rebuild/tests/video-review.browser.cjs
       - name: Responsive Chromium and WebKit acceptance
         run: node scout-beta/rebuild/tests/responsive.test.cjs
       - name: Release hardening — rally bar, ace, rotation basis, DVW and archive in Chromium
@@ -104,7 +106,7 @@ jobs:
         run: node scout-beta/server/accounts-browser.test.cjs
       - name: P6 professional browser acceptance
         run: node scout-beta/rebuild/tests/pro-p6-browser.test.cjs
-      - name: Release hardening — upgrades from P4.0, P5.0 and P5.1 to P6.0 without data loss
+      - name: Release hardening — upgrades from P4.0, P5.0, P5.1 and P6.0 to P6.1 without data loss
         run: node scout-beta/rebuild/tests/upgrade-browser.test.cjs
       - name: Browser independent audit acceptance
         run: node scout-beta/rebuild/tests/audit-p23-browser.test.cjs

@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><head><meta name="volleyscout-build" content="2026-12-19-p6.0-r1"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10263e"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Питерский Скаут"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="manifest" href="./manifest.webmanifest"><title>Питерский Скаут — протокол и статистика</title><style>
+<!doctype html><html lang="ru"><head><meta name="volleyscout-build" content="2026-12-25-p6.1-r1"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10263e"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Питерский Скаут"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="manifest" href="./manifest.webmanifest"><title>Питерский Скаут — матч, видеоразбор и статистика</title><style>
 :root{font-family:system-ui,-apple-system,Arial;background:#eef3f9;color:#12243d}*{box-sizing:border-box}body{margin:0}main{max-width:1180px;margin:auto;padding:18px}.top{background:#10263e;color:white;padding:18px;border-radius:16px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.score{font-size:clamp(34px,6vw,60px);font-weight:850}.tag{font-size:12px;opacity:.8}.panel{background:white;padding:16px;border-radius:16px;margin-top:14px;box-shadow:0 3px 20px #17345610}h1{font-size:21px;margin:0 0 4px}h2{font-size:16px;margin:0 0 12px}.courts{display:grid;grid-template-columns:1fr 1fr;gap:12px}.court{background:#dcecf8;border:2px solid #b4d2e7;padding:10px;border-radius:12px}.court h3{margin:0 0 8px}.players{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.player{min-height:60px;background:white;border:2px solid transparent;border-radius:10px;cursor:pointer;font-size:13px}.player.libero{background:#ffe4c9;border-color:#e87d22}.player.setter{box-shadow:inset 0 0 0 2px #3975d7}.player.selected{outline:3px solid #10263e;outline-offset:2px}.player.libero.selected{background:#ffe4c9}.player.setter.selected{box-shadow:inset 0 0 0 2px #3975d7}.player small{display:block;color:inherit;opacity:.78}.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}button,select,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}.action,.choice{border:1px solid #ccd8e6;background:#f6f9fd;padding:14px 6px;border-radius:10px;font-weight:650}.action.active,.choice.active{background:#10263e;color:white}.choices{display:flex;gap:7px;flex-wrap:wrap}.choice{padding:10px 16px}.primary{background:#ff7330;color:#fff;border:0;border-radius:10px;padding:13px 16px;font-weight:700}.secondary{background:white;border:1px solid #b7c9dc;border-radius:10px;padding:12px}.history{max-height:240px;overflow:auto}.history button{width:100%;text-align:left;background:#f5f8fc;border:1px solid #e3eaf2;padding:10px;margin:3px 0;border-radius:8px}.error{color:#a31e26;font-weight:600}.muted{color:#62758a;font-size:13px}.controls{display:flex;gap:8px;flex-wrap:wrap}.controls select{padding:10px;border:1px solid #ccd8e6;border-radius:9px;max-width:100%}.selected-info{background:#fff4e9;border-radius:8px;padding:10px;margin:8px 0}@media(max-width:650px){main{padding:9px}.panel{padding:11px}.courts{gap:7px}.court{padding:6px}.player{min-height:55px;font-size:12px}.actions{gap:5px}.action{padding:11px 3px}.top{padding:12px}}[hidden]{display:none!important}.player.libero{background:#ffe4c9;border:2px solid #d46b0b}.player.setter{box-shadow:inset 0 0 0 3px #3975d7}.court:nth-child(2){border-color:#6f9ad4}.court:nth-child(1){border-color:#e8a65e}html{scroll-behavior:smooth}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #f18b34;outline-offset:2px}.top{box-shadow:0 8px 24px #0c284528}.panel{border:1px solid #e2eaf3}.panel h2{letter-spacing:.1px}.controls{align-items:center}.controls label{display:flex;align-items:center;gap:8px}.controls input:not([type=checkbox]),.controls select{border:1px solid #b8c9dc;border-radius:9px;padding:9px}.nav{display:flex;gap:8px;overflow-x:auto;padding:12px 0;position:sticky;top:0;background:#eef3f9ed;z-index:10;backdrop-filter:blur(10px)}.nav a{white-space:nowrap;background:white;border:1px solid #d4e0ee;border-radius:999px;padding:9px 12px;color:#10263e;text-decoration:none;font-weight:650;font-size:13px}.nav a:hover{background:#e2f0ff}.court:first-child{background:#fff0e2}.court:nth-child(2){background:#e3efff}textarea{width:100%;font:inherit;border:1px solid #b8c9dc;border-radius:9px;padding:9px;resize:vertical}#message:not(:empty){position:sticky;bottom:8px;background:#fff;border:1px solid #d5e2ef;padding:12px;border-radius:10px;box-shadow:0 6px 18px #1a2d4d20;z-index:12}#message.error{border-color:#d65454}@media(max-width:650px){.nav{margin:0 -9px;padding:8px 9px}.courts{grid-template-columns:1fr}.player{min-height:68px}.controls button{min-height:42px}} dialog{border:1px solid #c4d4e6;border-radius:16px;box-shadow:0 16px 60px #0d244960;padding:22px;width:min(620px,94vw);max-height:90vh;overflow-y:auto}dialog::backdrop{background:#081c33a8}dialog label{display:block;margin:10px 0}dialog input:not([type=color]),dialog textarea,dialog select{width:100%;border:1px solid #b5c9da;border-radius:9px;padding:8px}dialog .controls label{display:flex;align-items:center;gap:8px}dialog input[type=color]{width:48px;height:36px;padding:2px;border:1px solid #aaa;border-radius:8px}#teamLibraryControls{margin:10px 0 14px;gap:8px}#teamLibraryControls select{max-width:160px}#setup .controls input[type=color]{width:43px;height:32px;padding:1px;border:0}#setup .courts>div{min-width:0} @media(min-width:1050px){main{max-width:1550px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(350px,.9fr);column-gap:12px;grid-auto-flow:row dense;align-items:start}main>header,main>nav,#setup,#sets,#statsSection,#historySection{grid-column:1 / -1}#courtSection,#subsSection{grid-column:1}#touchSection,#finishSection,#journalSection{grid-column:2}#courtSection .players{gap:9px}#courtSection .player{min-height:76px}}#setupContents[hidden]{display:none!important}#toggleSetup{white-space:nowrap} .bench{margin-top:10px;padding:9px;border-radius:10px;background:#ffffffb5;min-height:42px}.bench-chip{display:inline-block;padding:5px 7px;margin:4px 4px 0 0;border:2px solid #c4d5e7;border-radius:7px;font-size:12px;background:white}.top #scoreTeams{margin-top:5px;font-weight:600;opacity:1} .videoPanel summary{cursor:pointer;font-weight:750}.videoPanel video{display:block;width:100%;max-height:320px;min-height:120px;background:#152333;margin:12px 0;border-radius:12px}.videoPanel input{max-width:100%}#videoInfo{margin-bottom:0}@media(min-width:1050px){#videoSection{grid-column:1 / -1}} .volleyMap{display:block;width:min(100%,300px);height:auto;aspect-ratio:2/3;margin:8px auto;cursor:crosshair;touch-action:manipulation;user-select:none}.mapInput{padding:12px;border:1px solid #d4e0ed;border-radius:12px;background:#f6fafd}.mapInput .controls{margin-top:10px}.mapInput .secondary.active{background:#17436d;color:#fff}#mapPoints circle{stroke:#fff;stroke-width:2;opacity:.85} #coachHelp summary{cursor:pointer;font-size:15px}.helpSteps{padding-left:20px;line-height:1.6}.helpSteps li{margin:8px 0}#demoNotice{border-left:5px solid #f18b34}#startRealMatch{margin:6px} 
 /* Mobile-first production usability: keep the original match workflow intact */
 html{max-width:100%;overflow-x:clip;-webkit-text-size-adjust:100%;scroll-padding-top:72px}body{max-width:100%;min-height:100dvh;overflow-x:clip}main,.panel,.court,.controls,.row{min-width:0}input,select,textarea{max-width:100%;font-size:16px}button,.action,.choice,.player{touch-action:manipulation}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #246fcb;outline-offset:2px}dialog{max-width:calc(100vw - 20px)}.nav{overscroll-behavior-x:contain;scroll-snap-type:x proximity}.nav a{scroll-snap-align:start}
@@ -101,9 +101,284 @@ main{display:block;max-width:1440px;padding:14px}
 @media(min-width:651px){html:has(#liveWorkspace:not(.screen-hidden)){scroll-padding-bottom:96px}#mobileQuick{display:grid;grid-template-columns:1fr .8fr 1.3fr 1.3fr 1fr 1fr;gap:8px;position:fixed;left:50%;transform:translateX(-50%);bottom:max(10px,env(safe-area-inset-bottom));width:min(1040px,calc(100% - 24px));z-index:40;background:rgba(245,248,252,.97);border:1px solid #d6e2ef;border-radius:14px;padding:8px;box-shadow:0 8px 26px #10263e33}#mobileQuick .bar-wide-only{display:block}#mobileQuick button{min-height:46px;padding:6px 8px;font-size:14px;font-weight:700;overflow-wrap:anywhere;border-radius:10px}#mobileWinA{background:#a84914;color:white}#mobileWinB{background:#2457a1;color:white}#mobileQuick button:disabled{opacity:.45}#liveWorkspace:not(.screen-hidden){padding-bottom:78px}.pro-focus #mobileQuick{grid-template-columns:1.3fr 1.3fr 1fr 1fr}}
 /* Compact desktop: smaller header on wide screens keeps the court and entry above the fold. */
 @media(min-width:1050px) and (max-height:960px){.top{padding:10px 18px}.top h1{font-size:20px}.top .tag{font-size:11px}#scoreBig,.top .score{font-size:44px;line-height:1}}
-</style><style>.pro-detail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px;margin:10px 0}.pro-detail-grid label{display:grid;gap:4px;min-width:0}.pro-detail-grid input,.pro-detail-grid select,.pro-detail-grid textarea{width:100%;min-width:0;box-sizing:border-box}.pro-full-court{display:block;width:100%;max-width:680px;height:auto;margin:8px auto;background:#e8f3f5;border:1px solid #9db9ca;border-radius:10px;touch-action:manipulation}.pro-full-court:focus{outline:2px solid #147cce;outline-offset:3px}.pro-full-court[role=img]{touch-action:auto}.pro-detail-grid textarea{min-height:84px;resize:vertical}.pro-note{font-size:.875rem;line-height:1.55}.pro-card{margin-top:12px;padding:12px;border:1px solid #c8d8e6;border-radius:10px}.pro-card summary{font-weight:700;cursor:pointer}.pro-card .controls{gap:8px}.pro-card .event-table-scroll{margin-top:10px}.pro-detail-grid input[type=number]{min-height:38px}</style></head><body><main>
-<header class="top"><div class="row"><div><h1>VolleyScout <span class="brand-small">/ Питерский Скаут</span></h1><div class="tag">LIVE • протокол матча • статистика · сборка 2026-12-19-p6.0-r1</div><div id="connectionStatus" class="tag" role="status">Данные сохраняются на устройстве</div><div id="cloudSyncIndicator" class="tag" role="status" hidden></div></div><div class="score" id="score">0 : 0</div><div id="server">Подаёт: —</div><div id="scoreTeams" class="tag"></div></div></header><nav class="nav app-nav" aria-label="Разделы VolleyScout"><button type="button" class="screen-tab" id="tabSetup">Составы</button><button type="button" class="screen-tab" id="tabLive">LIVE-матч</button><button type="button" class="screen-tab" id="tabAnalysis">Аналитика</button><button type="button" class="screen-tab" id="tabLibrary">Библиотека</button></nav><div class="section-nav" id="screenLinks"></div><p id="message" role="status" aria-live="polite"></p><div id="writerNotice" role="status" class="panel" style="border-color:#d6a033">Проверка права записи…</div><div id="saveState" role="status" class="panel" style="padding:6px 12px">Хранилище открывается…</div><details class="panel" id="backupPanel"><summary>Резервная копия вне браузера</summary><div class="controls"><button id="backupConfirmed" class="secondary" disabled>Скачать подтверждённую копию JSON</button><button id="backupAll" class="secondary" disabled>Выгрузить аварийный пакет</button><button id="restoreAll" class="secondary" disabled>Восстановить аварийный пакет</button><input id="restoreFile" type="file" accept=".json,application/json" hidden></div><p id="backupNotice" class="muted" role="status">Копия вне браузера защищает от удаления данных сайта. Скачивайте её после каждой партии.</p></details><div id="recoveryPanel" class="panel" hidden><b>Конфликт сохранений: автоматическое объединение запрещено.</b><p>Закройте все старые вкладки, выгрузите обе версии и выберите нужную копию для восстановления.</p><div class="controls"><button id="exportRecovery" class="secondary">Выгрузить исходные версии</button><button id="exportLegacyMatch" class="secondary">JSON старого матча</button><button id="exportV4Match" class="secondary">JSON версии v4</button><button id="exportCurrentMatch" class="secondary">JSON текущего матча</button><button id="exportConfirmedMatch" class="secondary">JSON подтверждённого матча</button><button id="keepCurrentMatch" class="secondary">Сохранить обе версии и продолжить с текущей</button></div></div><div id="legacyWarning" role="status" class="panel" hidden></div><div id="demoNotice" class="panel" hidden><strong>Сейчас открыт демонстрационный состав.</strong> Для настоящего матча заполните обе заявки и создайте матч. Демо можно свободно пробовать — оно не связано с официальным протоколом. <button id="startRealMatch" class="secondary" type="button">Перейти к составам</button></div><details class="panel" id="coachHelp"><summary><strong>Как вести матч — короткая инструкция</strong></summary><ol class="helpSteps"><li><b>Составы:</b> введите обе команды (номер, имя, роль), нажмите «Подготовить расстановку» и «Создать матч».</li><li><b>LIVE:</b> выберите игрока на площадке → элемент → оценку → «Добавить касание». Эйс и ошибка подачи записываются одной кнопкой. Оценки: <b>++</b> идеально, <b>+</b> положительно, <b>!</b> средне (как «!» в Data Volley), <b>/</b> нейтрально, <b>−</b> плохо, <b>=</b> ошибка.</li><li><b>Очко:</b> завершите розыгрыш кнопкой команды. Если ошиблись — отмените касание или откройте розыгрыш в журнале для исправления.</li><li><b>Отчёт:</b> смотрите статистику, передачи и карты; сохраняйте JSON-копию матча после игры. Видео и координаты — необязательные данные.</li></ol></details>
-<section class="panel" id="setup"><div class="row"><h2>Команды и заявка игроков</h2><button type="button" class="secondary" id="toggleSetup">Свернуть настройки</button></div><div id="setupContents"><div class="controls" id="teamLibraryControls"><button type="button" class="secondary" id="openTeamLibrary">База команд: создать / изменить</button></div><dialog id="teamDialog" aria-label="Редактор сохранённых команд"><h2>База команд</h2><p class="muted">Создайте команду заранее: она останется в этом браузере и будет доступна для следующих матчей. Для переноса на другое устройство используйте JSON-экспорт матча.</p><label>Сохранённая команда <select id="librarySelect"></select></label><div class="controls"><button type="button" class="secondary" id="libraryNew">Новая</button><button type="button" class="secondary" id="libraryDelete">Удалить выбранную</button></div><label>Название команды <input id="libraryName" placeholder="Название"></label><label>Состав игроков <textarea rows="9" id="libraryRoster" placeholder="1, Иван Иванов, связующий"></textarea></label><div class="controls"><label>Цвет формы <input type="color" id="libraryFieldColor" value="#ffffff"></label><label>Цвет либеро <input type="color" id="libraryLiberoColor" value="#ffc78b"></label></div><div class="controls"><button type="button" class="primary" id="librarySave">Сохранить команду</button><button type="button" class="secondary" id="libraryClose">Закрыть</button></div></dialog><dialog id="rosterDialog" aria-label="Редактор игроков"><h2 id="rosterDialogTitle">Игроки</h2><p class="muted">Введите номер, фамилию и роль. Пустые строки не сохраняются.</p><div class="roster-table-head"><span>№</span><span>Имя / фамилия</span><span>Амплуа</span><span></span></div><div id="rosterRows"></div><p id="rosterDialogStatus" class="muted" role="status"></p><div class="roster-dialog-actions"><button type="button" id="addRosterRow" class="secondary">＋ Игрок</button><button type="button" id="saveRosterRows" class="primary">Готово</button><button type="button" id="cancelRosterRows" class="secondary">Отмена</button></div></dialog><p class="muted">Одна строка — один игрок: номер, фамилия и имя, роль. Амплуа можно не задавать в заявке: выберите их в расстановке. Либеро отметьте в заявке. Можно вставить список из Excel, ввести текст или использовать редактор игроков. После ввода заявки распределите шесть полевых игроков по зонам 1–6. Либеро в стартовую шестёрку не включается. Настройка создаёт новый матч после подтверждения.</p><div class="courts"><div class="roster-card roster-a"><div class="team-load"><select aria-label="Команда А из базы" id="savedTeamA"></select><button type="button" class="secondary" id="loadTeamA">Загрузить</button></div><label>Команда А <input id="teamA" value="Рубеж" style="width:100%;padding:8px"></label><div class="controls"><label>Форма <input id="fieldColorA" type="color" value="#ffffff"></label><label>Либеро <input id="liberoColorA" type="color" value="#ffc78b"></label><button type="button" class="secondary" id="saveTeamA">Сохранить в базу</button></div><div class="roster-input-tools"><button type="button" class="secondary" id="editRosterA">Редактор игроков</button><span id="rosterCountA" class="muted" aria-live="polite"></span></div><textarea id="rosterA" rows="8" aria-label="Заявка команды A" style="width:100%;margin-top:8px"></textarea></div><div class="roster-card roster-b"><div class="team-load"><select aria-label="Команда Б из базы" id="savedTeamB"></select><button type="button" class="secondary" id="loadTeamB">Загрузить</button></div><label>Команда Б <input id="teamB" value="Соперник" style="width:100%;padding:8px"></label><div class="controls"><label>Форма <input id="fieldColorB" type="color" value="#ffffff"></label><label>Либеро <input id="liberoColorB" type="color" value="#ffc78b"></label><button type="button" class="secondary" id="saveTeamB">Сохранить в базу</button></div><div class="roster-input-tools"><button type="button" class="secondary" id="editRosterB">Редактор игроков</button><span id="rosterCountB" class="muted" aria-live="polite"></span></div><textarea id="rosterB" rows="8" aria-label="Заявка команды B" style="width:100%;margin-top:8px"></textarea></div></div><div class="controls"><label>Формат матча <select id="bestOf"><option value="5">До 3 побед (5 партий)</option><option value="3">До 2 побед (3 партии)</option></select></label><label>Первая подача <select id="firstServer"><option value="a">Команда А</option><option value="b">Команда Б</option></select></label></div><div class="controls"><label>Схема А <select id="systemA"><option value="free">Свободная</option><option value="5-1">5–1</option><option value="4-2">4–2</option><option value="6-2">6–2</option></select></label><label>Схема Б <select id="systemB"><option value="free">Свободная</option><option value="5-1">5–1</option><option value="4-2">4–2</option><option value="6-2">6–2</option></select></label></div><p class="muted">Схема определяет основного связующего по заданным амплуа. Свободный режим оставляет все роли гибкими.</p><div id="lineupEditor" class="courts" style="margin:12px 0"></div><div class="setup-actions"><button class="secondary" id="prepareLineup">1. Подготовить расстановку</button><button class="primary" id="createMatch">2. Создать матч</button></div></div></section><section class="panel" id="sets"><div class="row"><h2>Партии матча</h2><strong id="matchScore">0 : 0 по партиям</strong><span id="setNumber">Партия 1</span><button class="secondary" id="nextSet">Начать следующую партию</button></div><button id="finishIncompleteSetup" class="secondary" hidden>Завершить неполный матч по решению судьи</button><p class="muted" id="setsHistory">Пока партий нет</p><div id="nextSetEditor" hidden><h3>Расстановка следующей партии</h3><p class="muted">Выберите по одному игроку в каждую зону. Состав можно менять перед каждой партией.</p><div class="controls"><label>Схема А <select id="nextSystemA"><option value="free">Свободная</option><option value="5-1">5–1</option><option value="4-2">4–2</option><option value="6-2">6–2</option></select></label><label>Схема Б <select id="nextSystemB"><option value="free">Свободная</option><option value="5-1">5–1</option><option value="4-2">4–2</option><option value="6-2">6–2</option></select></label></div><div class="courts" id="nextSetLineups"></div><div class="controls"><label>Первая подача <select id="nextServer"><option value="a">Команда А</option><option value="b">Команда Б</option></select></label><button class="primary" id="confirmNextSet">Начать партию</button><button class="secondary" id="cancelNextSet">Отмена</button></div></div><p class="muted">В решающей партии потребуется выбрать первую подачу. Стороны автоматически меняются при достижении 8 очков в решающей партии.</p></section><div id="liveWorkspace" class="live-workspace"><div id="mobileQuick" aria-label="Быстрые действия матча"><button id="mobileAdd" type="button">Касание</button><button id="mobileUndo" type="button">Отмена</button><button id="mobileWinA" type="button">Очко А</button><button id="mobileWinB" type="button">Очко Б</button><button id="mobileAce" type="button" class="bar-wide-only">Эйс</button><button id="mobileFault" type="button" class="bar-wide-only">Ошибка подачи</button></div><div class="live-toolbar"><div class="live-toolbar-score"><strong id="workspaceScore">0 : 0</strong><span id="workspaceServer" class="muted"></span></div><div class="live-toolbar-actions"><button type="button" id="compactMode" class="secondary" aria-pressed="false">Компактный экран</button><button type="button" id="fastMode" class="secondary" aria-pressed="false">Быстрый режим: выкл.</button><button type="button" id="compactToolsOpen" class="secondary" aria-haspopup="dialog">Разделы матча</button><button type="button" id="jumpSubs" class="secondary">Замены</button><button type="button" id="jumpJournal" class="secondary">События</button><button type="button" id="jumpSets" class="secondary">Партии</button><button type="button" id="quickUndoEvent" class="secondary" title="Отменить действие (Ctrl/⌘+Z)" disabled>↶ Отмена</button><button type="button" id="quickRedoEvent" class="secondary" title="Повторить действие (Ctrl/⌘+Shift+Z)" disabled>↷ Повтор</button><button type="button" id="proMode" class="secondary" aria-pressed="false">PRO: коды</button></div></div><dialog id="compactTools" aria-label="Разделы матча"><h2>Разделы матча</h2><div class="controls"><button id="compactSubs" type="button" class="secondary">Замены и либеро</button><button id="compactJournal" type="button" class="secondary">События и карточки</button><button id="compactSets" type="button" class="secondary">Партии</button><button id="compactVideo" type="button" class="secondary">Видео</button><button id="compactToolsClose" type="button" class="secondary">Закрыть</button></div></dialog><div class="court-column"><section class="panel" id="courtSection"><div class="row"><h2>Площадка и игроки</h2><span class="muted">Выберите игрока → нажмите 1–6 для быстрой записи касания</span></div><div class="court-legend" aria-label="Обозначения игроков"><span><i class="legend-setter"></i> С — связующий</span><span><i class="legend-libero"></i> Л — либеро</span><span>К — капитан</span></div><button id="finishIncompleteLive" class="secondary" hidden>Завершить неполный матч по решению судьи</button><div id="courtSwitchNotice" class="selected-info" role="status" hidden></div><div class="courts" id="courts"></div><a class="mobile-jump" href="#touchSection">↓ К записи касания</a></section>
+</style><style>.pro-detail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px;margin:10px 0}.pro-detail-grid label{display:grid;gap:4px;min-width:0}.pro-detail-grid input,.pro-detail-grid select,.pro-detail-grid textarea{width:100%;min-width:0;box-sizing:border-box}.pro-full-court{display:block;width:100%;max-width:680px;height:auto;margin:8px auto;background:#e8f3f5;border:1px solid #9db9ca;border-radius:10px;touch-action:manipulation}.pro-full-court:focus{outline:2px solid #147cce;outline-offset:3px}.pro-full-court[role=img]{touch-action:auto}.pro-detail-grid textarea{min-height:84px;resize:vertical}.pro-note{font-size:.875rem;line-height:1.55}.pro-card{margin-top:12px;padding:12px;border:1px solid #c8d8e6;border-radius:10px}.pro-card summary{font-weight:700;cursor:pointer}.pro-card .controls{gap:8px}.pro-card .event-table-scroll{margin-top:10px}.pro-detail-grid input[type=number]{min-height:38px}
+/* REVIEW CSS */
+.app-nav{grid-template-columns:repeat(5,minmax(0,1fr))}
+.app-nav .screen-tab{overflow-wrap:anywhere;letter-spacing:-.01em}
+.app-nav .short-tab{display:none}
+@media(max-width:450px){
+ .app-nav{grid-template-columns:1.04fr .8fr .95fr 1.07fr .98fr;gap:3px}
+ .app-nav .screen-tab{font-size:clamp(11px,3vw,13px);padding:5px 1px}
+ .app-nav .long-tab{display:none}.app-nav .short-tab{display:inline}
+}
+.review-open .top{padding:14px 18px;position:relative;overflow:hidden}
+.review-open .top .row>div:first-child{padding-left:54px;background:url(./icon.svg) left center/42px no-repeat}
+.review-open :is(#server,#scoreTeams,#score,#backupPanel,#saveState[data-confirmed="true"],#screenLinks,#message:empty){display:none}
+.review-open .top #connectionStatus{display:none}
+.review-open .top h1{font-size:19px}
+#reviewPane{--navy:#10263e;--gold:#ffda4b;--line:#cbd9e9;--muted:#415a73;color:var(--navy);margin:7px auto 42px;font-size:15px;line-height:1.45}
+#reviewPane [hidden]{display:none!important}
+#reviewPane :is(div,aside,form,section,label,button,input,textarea,select){min-width:0;max-width:100%}
+#reviewPane :is(h2,h3,p){margin:0;overflow-wrap:anywhere}
+#reviewPane h2{font-size:clamp(21px,2.4vw,27px);line-height:1.2;letter-spacing:-.035em}
+#reviewPane h3{font-size:18px;line-height:1.3;letter-spacing:-.02em}
+#reviewPane :is(input,textarea,select,button){border:1px solid var(--line);border-radius:9px;padding:8px 11px;background:white;color:var(--navy);font:inherit;font-size:14px;min-height:42px}
+#reviewPane button{font-weight:680;cursor:pointer;line-height:1.23;overflow-wrap:anywhere}
+#reviewPane button:not(:disabled):hover{background:#e8f3ff;border-color:#7599b7}
+#reviewPane button:disabled{cursor:default}
+#reviewPane :focus-visible{outline:3px solid #2593e7;outline-offset:2px}
+#reviewPane .rv-primary{background:var(--gold);border-color:#f1c424;color:#12243d}
+#reviewPane .rv-primary:not(:disabled):hover{background:#ffe575;border-color:#f6cb2e}
+#reviewPane .rv-danger,#reviewPane .rv-error,#rvEditStatus{color:#a32222}
+#reviewPane .rv-row,#reviewPane .rv-buttons,.rv-head,.rv-transport,.rv-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#reviewPane .rv-row,.rv-head{justify-content:space-between}
+#reviewPane .rv-head{margin:16px 0}
+#rvFileName,#rvStats,#reviewPane .rv-fine,#rvPlan,#rvSave,#rvNotice{color:var(--muted);font-size:14px}
+#rvFileName{margin-top:4px!important}
+#rvNotice:not(:empty){margin-bottom:10px;background:#dfeefd;border-radius:8px;padding:9px 13px;font-weight:600}
+#rvNotice.rv-error{background:#ffebeb}
+#rvWelcome,.rv-grid{display:grid;grid-template-columns:minmax(0,1.66fr) minmax(358px,1fr);gap:14px;align-items:stretch}
+.rv-card,.rv-drop{border-radius:16px;box-shadow:0 6px 26px #1835530b}
+.rv-card{background:white;border:1px solid #dce5ef;padding:18px}
+.rv-drop{background:radial-gradient(ellipse at 42% 0%,#1d4d7b,transparent 71%),linear-gradient(148deg,#112f50,#0c2139);position:relative;padding:46px 22px;display:grid;align-content:center;justify-items:center;gap:11px;text-align:center;color:#fff;isolation:isolate}
+.rv-drop:after{content:"";position:absolute;inset:13px;border:1px dashed #85b3d97d;border-radius:11px;z-index:-1}
+.rv-drop.over:after{background:#0b5382;border:2px dashed #ffda4b}
+#reviewPane .rv-drop h3{font-size:clamp(21px,2vw,26px)}
+.rv-drop p{color:#d5e6f4}
+#reviewPane #rvPick{margin-top:10px;padding:13px 28px;font-size:16px}
+.rv-mini-court{width:min(230px,80%);aspect-ratio:2;margin:0 auto 17px;border:2px solid #c9e6ff;border-radius:3px;position:relative;background:linear-gradient(to right,#457fba38 33%,#accae9 33%,#accae9 33.65%,transparent 33.65%,transparent 66.3%,#accae9 66.3%,#accae9 67%,#457fba38 67%)}
+.rv-mini-court:before{content:"";position:absolute;left:50%;top:-10%;width:3px;height:120%;background:#eef9ff;transform:translateX(-50%)}
+.rv-mini-court:after{content:"";position:absolute;left:30%;top:16%;width:45%;height:43%;transform:rotate(18deg);border-top:2px dashed #ffda4b;border-radius:50%}
+.rv-mini-court i{position:absolute;height:10%;aspect-ratio:1;border-radius:50%;background:#6dccff}
+.rv-mini-court i:nth-child(1){top:40%;left:10%}.rv-mini-court i:nth-child(2){top:70%;left:29%}.rv-mini-court i:nth-child(3){top:22%;left:24%}
+.rv-mini-court i:nth-child(n+4){background:#ffda4b}
+.rv-mini-court i:nth-child(4){top:19%;left:80%}.rv-mini-court i:nth-child(5){top:49%;left:68%}.rv-mini-court i:nth-child(6){top:74%;left:83%}
+.rv-mini-court i:nth-child(7){top:16%;left:40%;height:15%;border:2px solid #fff;box-shadow:0 0 0 5px #ffda4b30}
+.rv-help{display:flex;flex-direction:column;justify-content:center;gap:13px;padding:clamp(18px,2.2vw,30px)}
+.rv-help p{color:#364e65}.rv-help hr{border:0;border-bottom:1px solid #d7e2ec;margin:5px 0}
+#reviewPane #rvExample,#reviewPane .rv-skill-buttons button{background:#eaf3ff;color:#113f71;border-color:#bdd5ee}
+#reviewPane #rvExample:hover,#reviewPane .rv-skill-buttons button:hover{background:#d6eaff}
+.rv-view{background:#10263e;border-radius:16px;color:#f3f8ff;align-self:start;overflow:hidden}
+#rvPlayerBox{background:#071526;display:flex;align-items:center;justify-content:center;scroll-margin-top:12px}
+#rvPlayer{display:block;width:100%;height:auto;max-height:66vh;aspect-ratio:16/9;object-fit:contain}
+.rv-transport,.rv-tools{padding:10px 12px;gap:6px;justify-content:center}
+#reviewPane .rv-transport :is(select,button),#reviewPane .rv-tools button{flex:1 1 auto;padding:7px}
+#reviewPane .rv-transport :is(button:not(.rv-primary),select),#reviewPane .rv-tools button{border-color:#43617f;background:#1a3b5d;color:white}
+#reviewPane .rv-transport button:not(.rv-primary):hover,#reviewPane .rv-tools button:hover{background:#275582}
+#rvClock{font:650 15px ui-monospace,monospace;color:#ffe579;letter-spacing:-.03em;padding:0 3px}
+#rvSpeed{width:77px;flex-grow:0!important}
+.rv-tools{padding-top:2px}
+.rv-keys{padding:3px 14px 13px;color:#d4e5f7;font-size:13px}.rv-keys summary{cursor:pointer}
+.rv-tag,.rv-output,#reviewPane dialog[open]:not(:has(form)),#rvEditForm,#rvDvwBox,.rv-ledger{display:grid;gap:12px;align-content:start}
+#reviewPane label{display:grid;gap:4px;color:#39516b;font-size:13px;font-weight:640}
+#reviewPane label :is(input,select,textarea):not([type=checkbox]){width:100%;font-weight:400}
+#reviewPane .rv-check{display:inline-flex;align-items:center;gap:6px;min-height:40px}
+#reviewPane input[type=checkbox]{width:19px;height:19px;min-height:19px;margin:0;accent-color:#125da2}
+.rv-fields,.rv-times,.rv-skill-buttons,.rv-filter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.rv-times,.rv-skill-buttons{grid-template-columns:repeat(3,minmax(0,1fr))}
+#reviewPane .rv-skill-buttons button{padding:9px 2px;font-size:13px;min-height:45px}
+.rv-skill-buttons button:last-child{grid-column:1/-1}
+.rv-ledger{margin-top:14px}.rv-filter{grid-template-columns:1.5fr repeat(3,minmax(0,1fr));align-items:center}
+#rvCount{color:#365f8a;font-size:15px}
+.rv-strip{background:#142f4b;border-radius:9px;overflow:hidden}
+#rvTimeline{display:block;width:100%;height:45px;cursor:pointer;background:linear-gradient(to right,transparent calc(var(--pos,0%) - 1px),#f06a49 calc(var(--pos,0%) - 1px),#f06a49 calc(var(--pos,0%) + 2px),transparent calc(var(--pos,0%) + 2px))}
+.rv-item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:13px;align-items:center;padding:11px 6px;border-bottom:1px solid #dfe7ef;overflow-wrap:anywhere}
+.rv-item small{display:block;color:#465f78}.rv-selected{background:#f1f7fe}
+#reviewPane .rv-fav{font-size:20px;padding:4px 11px}
+#reviewPane .rv-fav[aria-pressed=true]{background:#ffdc51}
+#reviewPane .rv-stamp{color:#175b94;font-family:ui-monospace,monospace;letter-spacing:-.05em}
+.rv-output{background:#f0f5fb;border-radius:12px;padding:14px}
+#rvProgress{width:100%}
+#reviewPane dialog{width:min(560px,96vw);max-height:94dvh;padding:20px;border:0;border-radius:15px;color:#10263e}
+#reviewPane dialog::backdrop{background:#091b2eb8}
+#reviewPane dialog:not([open]){display:none}
+#reviewPane #rvFrameDialog{width:min(960px,96vw)}
+#rvCanvas{display:block;max-width:100%;max-height:65vh;justify-self:center;cursor:crosshair;touch-action:none}
+@media(max-width:900px){
+ #rvWelcome,.rv-grid{grid-template-columns:minmax(0,1fr)}
+ .rv-help{gap:9px}.rv-drop{padding:34px 20px}
+ .rv-filter{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .rv-item{grid-template-columns:auto minmax(0,1fr);gap:9px}
+ .rv-item .rv-buttons{grid-column:1/-1}
+ #reviewPane button{min-height:44px}
+}
+@media(max-width:600px){
+ .review-open .top{padding:11px 12px}.review-open .top h1{font-size:16px}
+ .review-open .top .row>div:first-child{padding-left:37px;background-size:30px}
+ .review-open .top .tag{font-size:11px}
+ .rv-card,#reviewPane dialog,.rv-output{padding:11px}
+ #reviewPane :is(select,input,textarea){font-size:16px;padding:7px 5px}
+ .rv-head .rv-buttons,.rv-ledger .rv-buttons{width:100%}
+ .rv-buttons button{flex:1 1 auto}
+ .rv-transport{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:9px 7px;gap:4px}
+ #rvClock{grid-column:1/4}#rvSpeed{grid-column:4/6;grid-row:1;width:100%}
+ #reviewPane .rv-transport button,#reviewPane .rv-tools button{padding:7px 1px;font-size:12px}
+ .rv-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:2px 7px 7px}
+ #reviewPane .rv-skill-buttons button{font-size:12px}
+ #reviewPane .rv-filter select,#reviewPane .rv-times input{font-size:14px}
+ .rv-filter input[type=search]{grid-column:1/-1}
+ .rv-item .rv-buttons{gap:4px}
+ #reviewPane .rv-item button{padding:7px}
+}
+
+#reviewPane .rv-narrow{display:none}
+#reviewPane .rv-navigate{display:grid;grid-template-columns:auto minmax(0,1fr) auto;position:relative}
+#rvEndQueue{grid-column:1/-1}
+#rvCueLabel{font-size:13px;font-weight:600;overflow-wrap:anywhere;line-height:1.35;text-align:center}
+#rvSummary{border-top:1px solid #dfe7ef}
+#rvSummary summary{padding:10px 0;cursor:pointer;font-weight:650}
+.rv-breakdown{overflow:auto;width:100%;margin-top:10px}
+#rvSummary table{border-collapse:collapse;min-width:540px;width:100%;font-size:14px}
+#rvSummary td,#rvSummary th{text-align:center;padding:8px 6px;border-bottom:1px solid #dfe7ef}
+#rvSummary th{background:#e5eff9}
+#rvSummary :is(td,th):first-child{position:sticky;left:0;text-align:left;background:#e5eff9;font-weight:600}
+@media(max-width:900px){
+ #reviewPane .rv-wide{display:none}#reviewPane .rv-narrow{display:inline}
+ #reviewPane .rv-navigate button{padding-inline:7px}
+ .rv-tag .rv-skill-buttons{grid-row:2}
+ .rv-tag .rv-row:first-child{grid-row:1}
+}
+/* /REVIEW CSS */
+</style></head><body><main>
+<header class="top"><div class="row"><div><h1>VolleyScout <span class="brand-small">/ Питерский Скаут</span></h1><div class="tag">LIVE • протокол матча • статистика · сборка 2026-12-25-p6.1-r1</div><div id="connectionStatus" class="tag" role="status">Данные сохраняются на устройстве</div><div id="cloudSyncIndicator" class="tag" role="status" hidden></div></div><div class="score" id="score">0 : 0</div><div id="server">Подаёт: —</div><div id="scoreTeams" class="tag"></div></div></header><nav class="nav app-nav" aria-label="Разделы VolleyScout"><button type="button" class="screen-tab" id="tabSetup">Составы</button><button type="button" class="screen-tab" id="tabLive" aria-label="LIVE-матч"><span class="long-tab">LIVE-матч</span><span class="short-tab">LIVE</span></button><button type="button" class="screen-tab" id="tabVideo">Видео</button><button type="button" class="screen-tab" id="tabAnalysis" aria-label="Аналитика"><span class="long-tab">Аналитика</span><span class="short-tab">Отчёты</span></button><button type="button" class="screen-tab" id="tabLibrary" aria-label="Библиотека"><span class="long-tab">Библиотека</span><span class="short-tab">Архив</span></button></nav><div class="section-nav" id="screenLinks"></div><p id="message" role="status" aria-live="polite"></p><div id="writerNotice" role="status" class="panel" style="border-color:#d6a033">Проверка права записи…</div><div id="saveState" role="status" class="panel" style="padding:6px 12px">Хранилище открывается…</div><details class="panel" id="backupPanel"><summary>Резервная копия вне браузера</summary><div class="controls"><button id="backupConfirmed" class="secondary" disabled>Скачать подтверждённую копию JSON</button><button id="backupAll" class="secondary" disabled>Выгрузить аварийный пакет</button><button id="restoreAll" class="secondary" disabled>Восстановить аварийный пакет</button><input id="restoreFile" type="file" accept=".json,application/json" hidden></div><p id="backupNotice" class="muted" role="status">Копия вне браузера защищает от удаления данных сайта. Скачивайте её после каждой партии.</p></details><div id="recoveryPanel" class="panel" hidden><b>Конфликт сохранений: автоматическое объединение запрещено.</b><p>Закройте все старые вкладки, выгрузите обе версии и выберите нужную копию для восстановления.</p><div class="controls"><button id="exportRecovery" class="secondary">Выгрузить исходные версии</button><button id="exportLegacyMatch" class="secondary">JSON старого матча</button><button id="exportV4Match" class="secondary">JSON версии v4</button><button id="exportCurrentMatch" class="secondary">JSON текущего матча</button><button id="exportConfirmedMatch" class="secondary">JSON подтверждённого матча</button><button id="keepCurrentMatch" class="secondary">Сохранить обе версии и продолжить с текущей</button></div></div><div id="legacyWarning" role="status" class="panel" hidden></div><div id="demoNotice" class="panel" hidden><strong>Сейчас открыт демонстрационный состав.</strong> Для настоящего матча заполните обе заявки и создайте матч. Демо можно свободно пробовать — оно не связано с официальным протоколом. <button id="startRealMatch" class="secondary" type="button">Перейти к составам</button></div><details class="panel" id="coachHelp"><summary><strong>Как вести матч — короткая инструкция</strong></summary><ol class="helpSteps"><li><b>Составы:</b> введите обе команды (номер, имя, роль), нажмите «Подготовить расстановку» и «Создать матч».</li><li><b>LIVE:</b> выберите игрока на площадке → элемент → оценку → «Добавить касание». Эйс и ошибка подачи записываются одной кнопкой. Оценки: <b>++</b> идеально, <b>+</b> положительно, <b>!</b> средне (как «!» в Data Volley), <b>/</b> нейтрально, <b>−</b> плохо, <b>=</b> ошибка.</li><li><b>Очко:</b> завершите розыгрыш кнопкой команды. Если ошиблись — отмените касание или откройте розыгрыш в журнале для исправления.</li><li><b>Отчёт:</b> смотрите статистику, передачи и карты; сохраняйте JSON-копию матча после игры. Видео и координаты — необязательные данные.</li></ol></details>
+<section class="panel" id="setup"><div class="row"><h2>Команды и заявка игроков</h2><button type="button" class="secondary" id="toggleSetup">Свернуть настройки</button></div><div id="setupContents"><div class="controls" id="teamLibraryControls"><button type="button" class="secondary" id="openTeamLibrary">База команд: создать / изменить</button></div><dialog id="teamDialog" aria-label="Редактор сохранённых команд"><h2>База команд</h2><p class="muted">Создайте команду заранее: она останется в этом браузере и будет доступна для следующих матчей. Для переноса на другое устройство используйте JSON-экспорт матча.</p><label>Сохранённая команда <select id="librarySelect"></select></label><div class="controls"><button type="button" class="secondary" id="libraryNew">Новая</button><button type="button" class="secondary" id="libraryDelete">Удалить выбранную</button></div><label>Название команды <input id="libraryName" placeholder="Название"></label><label>Состав игроков <textarea rows="9" id="libraryRoster" placeholder="1, Иван Иванов, связующий"></textarea></label><div class="controls"><label>Цвет формы <input type="color" id="libraryFieldColor" value="#ffffff"></label><label>Цвет либеро <input type="color" id="libraryLiberoColor" value="#ffc78b"></label></div><div class="controls"><button type="button" class="primary" id="librarySave">Сохранить команду</button><button type="button" class="secondary" id="libraryClose">Закрыть</button></div></dialog><dialog id="rosterDialog" aria-label="Редактор игроков"><h2 id="rosterDialogTitle">Игроки</h2><p class="muted">Введите номер, фамилию и роль. Пустые строки не сохраняются.</p><div class="roster-table-head"><span>№</span><span>Имя / фамилия</span><span>Амплуа</span><span></span></div><div id="rosterRows"></div><p id="rosterDialogStatus" class="muted" role="status"></p><div class="roster-dialog-actions"><button type="button" id="addRosterRow" class="secondary">＋ Игрок</button><button type="button" id="saveRosterRows" class="primary">Готово</button><button type="button" id="cancelRosterRows" class="secondary">Отмена</button></div></dialog><p class="muted">Одна строка — один игрок: номер, фамилия и имя, роль. Амплуа можно не задавать в заявке: выберите их в расстановке. Либеро отметьте в заявке. Можно вставить список из Excel, ввести текст или использовать редактор игроков. После ввода заявки распределите шесть полевых игроков по зонам 1–6. Либеро в стартовую шестёрку не включается. Настройка создаёт новый матч после подтверждения.</p><div class="courts"><div class="roster-card roster-a"><div class="team-load"><select aria-label="Команда А из базы" id="savedTeamA"></select><button type="button" class="secondary" id="loadTeamA">Загрузить</button></div><label>Команда А <input id="teamA" value="Рубеж" style="width:100%;padding:8px"></label><div class="controls"><label>Форма <input id="fieldColorA" type="color" value="#ffffff"></label><label>Либеро <input id="liberoColorA" type="color" value="#ffc78b"></label><button type="button" class="secondary" id="saveTeamA">Сохранить в базу</button></div><div class="roster-input-tools"><button type="button" class="secondary" id="editRosterA">Редактор игроков</button><span id="rosterCountA" class="muted" aria-live="polite"></span></div><textarea id="rosterA" rows="8" aria-label="Заявка команды A" style="width:100%;margin-top:8px"></textarea></div><div class="roster-card roster-b"><div class="team-load"><select aria-label="Команда Б из базы" id="savedTeamB"></select><button type="button" class="secondary" id="loadTeamB">Загрузить</button></div><label>Команда Б <input id="teamB" value="Соперник" style="width:100%;padding:8px"></label><div class="controls"><label>Форма <input id="fieldColorB" type="color" value="#ffffff"></label><label>Либеро <input id="liberoColorB" type="color" value="#ffc78b"></label><button type="button" class="secondary" id="saveTeamB">Сохранить в базу</button></div><div class="roster-input-tools"><button type="button" class="secondary" id="editRosterB">Редактор игроков</button><span id="rosterCountB" class="muted" aria-live="polite"></span></div><textarea id="rosterB" rows="8" aria-label="Заявка команды B" style="width:100%;margin-top:8px"></textarea></div></div><div class="controls"><label>Формат матча <select id="bestOf"><option value="5">До 3 побед (5 партий)</option><option value="3">До 2 побед (3 партии)</option></select></label><label>Первая подача <select id="firstServer"><option value="a">Команда А</option><option value="b">Команда Б</option></select></label></div><div class="controls"><label>Схема А <select id="systemA"><option value="free">Свободная</option><option value="5-1">5–1</option><option value="4-2">4–2</option><option value="6-2">6–2</option></select></label><label>Схема Б <select id="systemB"><option value="free">Свободная</option><option value="5-1">5–1</option><option value="4-2">4–2</option><option value="6-2">6–2</option></select></label></div><p class="muted">Схема определяет основного связующего по заданным амплуа. Свободный режим оставляет все роли гибкими.</p><div id="lineupEditor" class="courts" style="margin:12px 0"></div><div class="setup-actions"><button class="secondary" id="prepareLineup">1. Подготовить расстановку</button><button class="primary" id="createMatch">2. Создать матч</button></div></div></section><section class="panel" id="sets"><div class="row"><h2>Партии матча</h2><strong id="matchScore">0 : 0 по партиям</strong><span id="setNumber">Партия 1</span><button class="secondary" id="nextSet">Начать следующую партию</button></div><button id="finishIncompleteSetup" class="secondary" hidden>Завершить неполный матч по решению судьи</button><p class="muted" id="setsHistory">Пока партий нет</p><div id="nextSetEditor" hidden><h3>Расстановка следующей партии</h3><p class="muted">Выберите по одному игроку в каждую зону. Состав можно менять перед каждой партией.</p><div class="controls"><label>Схема А <select id="nextSystemA"><option value="free">Свободная</option><option value="5-1">5–1</option><option value="4-2">4–2</option><option value="6-2">6–2</option></select></label><label>Схема Б <select id="nextSystemB"><option value="free">Свободная</option><option value="5-1">5–1</option><option value="4-2">4–2</option><option value="6-2">6–2</option></select></label></div><div class="courts" id="nextSetLineups"></div><div class="controls"><label>Первая подача <select id="nextServer"><option value="a">Команда А</option><option value="b">Команда Б</option></select></label><button class="primary" id="confirmNextSet">Начать партию</button><button class="secondary" id="cancelNextSet">Отмена</button></div></div><p class="muted">В решающей партии потребуется выбрать первую подачу. Стороны автоматически меняются при достижении 8 очков в решающей партии.</p></section>
+<!-- REVIEW PANE -->
+<section id="reviewPane" class="screen-hidden" aria-labelledby="reviewHeading">
+ <div class="rv-head">
+  <div><h2 id="reviewHeading">Видеоразбор</h2><p id="rvFileName">Отмечайте эпизоды матча или тренировки без заполнения протокола</p></div>
+  <div class="rv-buttons">
+   <button type="button" id="rvFromLive" hidden>Запись из LIVE</button>
+   <button type="button" id="rvChoose" class="rv-primary" hidden>Сменить видео</button>
+   <input id="rvFile" type="file" accept="video/*,.mov,.webm,.m4v,.mkv" hidden>
+  </div>
+ </div>
+ <p id="rvNotice" role="status" aria-live="polite"></p>
+ <div id="rvWelcome">
+  <div id="rvDrop" class="rv-drop">
+   <div class="rv-mini-court" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+   <h3><span class="rv-wide">Перетащите запись сюда</span><span class="rv-narrow">Начните с записи</span></h3>
+   <p>Выберите файл с устройства. Видео остаётся у вас.</p>
+   <button type="button" id="rvPick" class="rv-primary">Открыть видео</button>
+  </div>
+  <aside class="rv-card rv-help">
+   <h3>Попробуйте на примере</h3>
+   <p>В учебном розыгрыше уже отмечены подача, приём, передача и атака. Откройте любой момент, добавьте комментарий или соберите клип.</p>
+   <button type="button" id="rvExample">Открыть учебный розыгрыш · 10 с</button>
+   <hr>
+   <h3>Есть протокол с метками?</h3>
+   <p>Откройте запись и выберите «Из протокола». Можно перенести время касаний из LIVE или загрузить файл DVW.</p>
+   <p class="rv-fine">Для работы в другом браузере понадобятся исходное видео и JSON разметки.</p>
+  </aside>
+ </div>
+ <div id="rvEditor" hidden>
+  <div class="rv-grid">
+   <div class="rv-view">
+    <div id="rvPlayerBox"><video id="rvPlayer" controls playsinline preload="metadata" aria-label="Запись для разбора"></video></div>
+    <div class="rv-transport">
+     <output id="rvClock" aria-live="off">00:00.000</output>
+     <button id="rvBack" type="button" aria-label="Назад на 5 секунд">−5 с</button><button id="rvStepBack" type="button" aria-label="Назад на 40 миллисекунд">−0,04</button>
+     <button id="rvPlay" type="button" class="rv-primary">Пуск</button>
+     <button id="rvStepNext" type="button" aria-label="Вперёд на 40 миллисекунд">+0,04</button><button id="rvNext" type="button" aria-label="Вперёд на 5 секунд">+5 с</button>
+     <select id="rvSpeed" aria-label="Скорость воспроизведения"><option value=".25">0,25×</option><option value=".5">0,5×</option><option value=".75">0,75×</option><option value="1" selected>1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option><option value="2">2×</option></select>
+    </div>
+    <div class="rv-tools rv-navigate">
+     <button id="rvPrevCue" type="button" aria-label="Предыдущая метка">← Назад</button>
+     <output id="rvCueLabel" aria-live="off">Метки</output>
+     <button id="rvNextCue" type="button" aria-label="Следующая метка">Далее →</button>
+     <button id="rvEndQueue" type="button" hidden>Стоп</button>
+    </div>
+    <div class="rv-tools">
+     <button type="button" id="rvFrame">Разобрать кадр</button>
+     <button type="button" id="rvProtocol">Из протокола</button>
+     <button type="button" id="rvToLive">Открыть в LIVE</button>
+    </div>
+    <details class="rv-keys"><summary>Управление с клавиатуры</summary><p>Пробел — пауза или пуск. Стрелки влево и вправо — 5 секунд, с Shift — 0,04 с. Клавиши J и L переходят к предыдущей и следующей меткам выборки. Клавиши 1–6 ставят метку по элементу. M — заметка. Горячие клавиши не действуют при наборе текста.</p></details>
+   </div>
+   <aside class="rv-card rv-tag">
+    <div class="rv-row"><h3>Отметить момент</h3><button type="button" id="rvUndo" disabled>Отменить</button></div>
+    <div class="rv-fields">
+     <label>Команда<input id="rvTeam" list="rvTeams" maxlength="120" placeholder="Любая" autocomplete="off"></label>
+     <label>Игрок<input id="rvPlayerName" list="rvNames" maxlength="120" placeholder="Номер или имя" autocomplete="off"></label>
+     <datalist id="rvTeams"></datalist><datalist id="rvNames"></datalist>
+     <label>Партия<select id="rvSet"><option value="0">Без партии</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+     <label>Оценка<select id="rvGrade"></select></label>
+    </div>
+    <label>Комментарий<input id="rvNote" maxlength="500" placeholder="Например, поздний выход на блок"></label>
+    <div class="rv-skill-buttons" id="rvSkills"></div>
+    <div class="rv-row"><button type="button" id="rvNoteMark">Отметить без элемента</button><label class="rv-check"><input id="rvStar" type="checkbox"> В избранное</label></div>
+    <p id="rvSave" role="status"></p>
+   </aside>
+  </div>
+  <section class="rv-card rv-ledger" id="rvLedger">
+   <div class="rv-row"><h3>Эпизоды <span id="rvCount"></span></h3>
+    <div class="rv-buttons"><button type="button" id="rvSaveJson">Скачать разметку JSON</button><button type="button" id="rvLoadJson">Добавить из JSON</button><input id="rvJsonFile" type="file" accept="application/json,.json" hidden></div>
+   </div>
+   <div class="rv-filter">
+    <input id="rvSearch" type="search" placeholder="Игрок, код или заметка" aria-label="Поиск по эпизодам">
+    <select id="rvFilterTeam" aria-label="Фильтр по команде"></select><select id="rvFilterPlayer" aria-label="Фильтр по игроку"></select>
+    <select id="rvFilterSet" aria-label="Фильтр по партии"><option value="">Все партии</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+    <select id="rvFilterSkill" aria-label="Фильтр по элементу"></select><select id="rvFilterGrade" aria-label="Фильтр по оценке"></select>
+    <label class="rv-check"><input id="rvFilterStar" type="checkbox"> Избранное</label><button id="rvResetFilters" type="button">Сбросить</button>
+   </div>
+   <div id="rvStats"></div>
+   <details id="rvSummary"><summary>Сводка оценок по выборке</summary>
+    <p class="rv-fine">Каждая метка учитывается один раз. В столбцах с оценками учитываются только оценённые действия. Звезда отмечает избранное.</p>
+    <div class="rv-breakdown"><table aria-label="Распределение оценок по элементам"><thead><tr><th>Элемент</th><th>Всего</th><th>Без оценки</th><th>#</th><th>+</th><th>!</th><th>/</th><th>−</th><th>=</th><th>★</th></tr></thead><tbody id="rvScoreRows"></tbody></table></div>
+   </details>
+   <div class="rv-strip"><canvas id="rvTimeline" height="45" width="1000" role="img" aria-label="Лента отмеченных моментов. Выбрать эпизод можно также в списке ниже."></canvas></div>
+   <div id="rvList" aria-live="off"></div>
+   <div class="rv-row" id="rvPages" hidden><button type="button" id="rvPageBack">Назад</button><span id="rvPageLabel"></span><button type="button" id="rvPageNext">Далее</button></div>
+   <div class="rv-output">
+    <div class="rv-row"><h3>Подборка по фильтрам</h3><label class="rv-check"><input type="checkbox" id="rvJoin" checked> Объединять пересечения</label></div>
+    <p id="rvPlan"></p>
+    <div class="rv-buttons"><button type="button" id="rvWatch">Посмотреть подборку</button><button type="button" id="rvStop" hidden>Остановить</button><button type="button" id="rvCsv">Монтажный CSV</button>
+     <select id="rvFormat" aria-label="Формат видео"></select><label class="rv-check"><input type="checkbox" id="rvSound"> Со звуком</label>
+     <button type="button" class="rv-primary" id="rvExport">Скачать монтаж</button><button type="button" id="rvAbort" hidden>Отменить экспорт</button></div>
+    <progress id="rvProgress" max="1" value="0" hidden></progress><p id="rvRenderStatus" role="status"></p>
+    <p class="rv-fine">JSON сохраняет все метки этой записи без видео. CSV и монтаж используют текущую выборку. Для переноса сохраните JSON и исходное видео отдельно.</p>
+   </div>
+  </section>
+ </div>
+ <dialog id="rvEditDialog" aria-labelledby="rvEditTitle">
+  <form id="rvEditForm">
+   <h3 id="rvEditTitle">Изменить эпизод</h3>
+   <div class="rv-fields">
+    <label>Элемент<select id="rvEditSkill"></select></label><label>Оценка<select id="rvEditGrade"></select></label>
+    <label>Команда<input id="rvEditTeam" list="rvTeams" maxlength="120"></label><label>Игрок<input id="rvEditPlayer" list="rvNames" maxlength="120"></label>
+    <label>Партия<select id="rvEditSet"><option value="0">Без партии</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+    <label>Код<input id="rvEditCode" maxlength="32" placeholder="X5"></label>
+   </div>
+   <div class="rv-times">
+    <label>Начало, с<input id="rvEditStart" type="number" step=".001" min="0" required></label>
+    <label>Момент, с<input id="rvEditAt" type="number" step=".001" min="0" required></label>
+    <label>Конец, с<input id="rvEditEnd" type="number" step=".001" min="0" required></label>
+   </div>
+   <label>Комментарий<textarea id="rvEditNote" rows="3" maxlength="500"></textarea></label>
+   <label class="rv-check"><input type="checkbox" id="rvEditStar"> В избранном</label><p role="alert" id="rvEditStatus"></p>
+   <div class="rv-buttons"><button class="rv-primary" type="submit">Сохранить</button><button type="button" id="rvEditCancel">Отмена</button><button type="button" class="rv-danger" id="rvRemove">Удалить метку</button></div>
+  </form>
+ </dialog>
+ <dialog id="rvImportDialog" aria-labelledby="rvImportTitle">
+  <h3 id="rvImportTitle">Метки из протокола</h3>
+  <p>Время касаний переносится в разметку записи. Счёт и протокол останутся без изменений.</p>
+  <div class="rv-fields"><label>Источник<select id="rvImportSource"><option value="live">Текущий матч LIVE</option><option value="dvw">Файл DVW</option></select></label>
+   <label>Партия<select id="rvImportSet"><option value="">Все партии</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label></div>
+  <div id="rvDvwBox" hidden><label>Протокол DVW<input type="file" id="rvDvwFile" accept=".dvw"></label><label>Кодировка<select id="rvDvwEncoding"><option value="utf-8">UTF-8</option><option value="windows-1251">Windows-1251</option><option value="windows-1250">Windows-1250</option><option value="windows-1252">Windows-1252</option></select></label><p id="rvDvwInfo"></p></div>
+  <label>Сдвиг меток, с<input id="rvShift" type="number" step=".001" min="-86400" max="86400" value="0"></label>
+  <button type="button" id="rvSync">Совместить первое касание с текущим кадром</button>
+  <p class="rv-fine" id="rvCalibration"></p><p id="rvImportStatus" role="status"></p>
+  <div class="rv-buttons"><button type="button" id="rvImportApply" class="rv-primary" disabled>Добавить эпизоды</button><button type="button" id="rvImportCancel">Отмена</button></div>
+ </dialog>
+ <dialog id="rvFrameDialog" aria-labelledby="rvFrameTitle">
+  <div class="rv-row"><h3 id="rvFrameTitle">Разбор кадра</h3><button type="button" id="rvFrameClose">Закрыть</button></div>
+  <p class="rv-fine">Проведите по кадру, чтобы показать направление. Рисунок сохранится только в PNG.</p>
+  <canvas id="rvCanvas" aria-label="Кадр для рисования стрелок"></canvas>
+  <div class="rv-buttons"><select id="rvInk" aria-label="Цвет стрелки"><option value="#ffd43b">Жёлтая стрелка</option><option value="#ffffff">Белая стрелка</option><option value="#f5525d">Красная стрелка</option></select><button type="button" id="rvArrowUndo">Убрать стрелку</button><button type="button" id="rvPng" class="rv-primary">Скачать кадр PNG</button></div>
+  <p id="rvFrameStatus" role="status"></p>
+ </dialog>
+</section>
+<!-- /REVIEW PANE -->
+<div id="liveWorkspace" class="live-workspace"><div id="mobileQuick" aria-label="Быстрые действия матча"><button id="mobileAdd" type="button">Касание</button><button id="mobileUndo" type="button">Отмена</button><button id="mobileWinA" type="button">Очко А</button><button id="mobileWinB" type="button">Очко Б</button><button id="mobileAce" type="button" class="bar-wide-only">Эйс</button><button id="mobileFault" type="button" class="bar-wide-only">Ошибка подачи</button></div><div class="live-toolbar"><div class="live-toolbar-score"><strong id="workspaceScore">0 : 0</strong><span id="workspaceServer" class="muted"></span></div><div class="live-toolbar-actions"><button type="button" id="compactMode" class="secondary" aria-pressed="false">Компактный экран</button><button type="button" id="fastMode" class="secondary" aria-pressed="false">Быстрый режим: выкл.</button><button type="button" id="compactToolsOpen" class="secondary" aria-haspopup="dialog">Разделы матча</button><button type="button" id="jumpSubs" class="secondary">Замены</button><button type="button" id="jumpJournal" class="secondary">События</button><button type="button" id="jumpSets" class="secondary">Партии</button><button type="button" id="quickUndoEvent" class="secondary" title="Отменить действие (Ctrl/⌘+Z)" disabled>↶ Отмена</button><button type="button" id="quickRedoEvent" class="secondary" title="Повторить действие (Ctrl/⌘+Shift+Z)" disabled>↷ Повтор</button><button type="button" id="proMode" class="secondary" aria-pressed="false">PRO: коды</button></div></div><dialog id="compactTools" aria-label="Разделы матча"><h2>Разделы матча</h2><div class="controls"><button id="compactSubs" type="button" class="secondary">Замены и либеро</button><button id="compactJournal" type="button" class="secondary">События и карточки</button><button id="compactSets" type="button" class="secondary">Партии</button><button id="compactVideo" type="button" class="secondary">Видео</button><button id="compactToolsClose" type="button" class="secondary">Закрыть</button></div></dialog><div class="court-column"><section class="panel" id="courtSection"><div class="row"><h2>Площадка и игроки</h2><span class="muted">Выберите игрока → нажмите 1–6 для быстрой записи касания</span></div><div class="court-legend" aria-label="Обозначения игроков"><span><i class="legend-setter"></i> С — связующий</span><span><i class="legend-libero"></i> Л — либеро</span><span>К — капитан</span></div><button id="finishIncompleteLive" class="secondary" hidden>Завершить неполный матч по решению судьи</button><div id="courtSwitchNotice" class="selected-info" role="status" hidden></div><div class="courts" id="courts"></div><a class="mobile-jump" href="#touchSection">↓ К записи касания</a></section>
 </div><div class="entry-column"><section class="panel" id="proPanel" hidden aria-label="Профессиональный ввод"><div class="row"><strong>PRO · Кодовый ввод</strong><span id="proContext" class="muted"></span></div><div class="pro-mode-actions"><button type="button" class="secondary" id="proFocus" aria-pressed="false">Свернуть сенсорный ввод</button><button type="button" class="secondary" id="proFocusCode">К кодам (F2)</button><button type="button" class="secondary" id="proShortcutsOpen" aria-haspopup="dialog">Горячие клавиши</button>
 <dialog id="proShortcutsDialog" aria-labelledby="proShortcutsTitle">
 <h2 id="proShortcutsTitle">Горячие клавиши PRO</h2>
@@ -121,7 +396,7 @@ main{display:block;max-width:1440px;padding:14px}
 </div></dialog></div><div id="proPlayers" aria-label="Игроки на площадке"></div><div class="controls"><label><input id="proSmartMode" type="checkbox"> Умные коды</label><button id="proProfileOpen" type="button" class="secondary">Настройка кодов и комбинаций</button></div><p id="proSmartHint" class="muted pro-note" hidden>После подачи, приёма и передачи можно опустить элемент: <code>a1s+ b6# b3+ b4#</code>. Игрок и оценка всегда вводятся явно. # и = для подачи, атаки и блока определяют исход; Ctrl/⌘+Enter проверяет и записывает.</p><dialog id="proProfileDialog"><h2>Профиль профессионального ввода</h2><p class="muted">Настройки этого устройства. Оригинальные коды остаются доступны. Названия комбинаций определяет тренер.</p><div class="pro-detail-grid"><label>Псевдонимы элементов (например, h=s)<textarea id="proSkillAliases" maxlength="1200" placeholder="h=s"></textarea></label><label>Псевдонимы оценок (например, g=#)<textarea id="proGradeAliases" maxlength="1200" placeholder="g=#"></textarea></label><label>Исходы оценок (s/a/b + оценка + point/error/none)<textarea id="proTerminalMap" maxlength="1200" placeholder="a # point"></textarea></label><label>Комбинации атак (код и название)<textarea id="proAttackCatalog" maxlength="2400" placeholder="X5 Быстрая атака"></textarea></label><label>Вызовы связующего (код и название)<textarea id="proSetterCatalog" maxlength="2400" placeholder="K1 Передача в зону 4"></textarea></label></div><div class="controls"><button id="proProfileSave" type="button" class="primary">Сохранить</button><button id="proProfileReset" type="button" class="secondary">Сбросить профиль</button><button id="proProfileCancel" type="button" class="secondary">Закрыть</button></div><p id="proProfileStatus" role="status" class="muted"></p></dialog><label for="proCodes">Коды касаний и победитель</label><textarea id="proCodes" rows="2" maxlength="2048" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="a1s+ b6r# b3p+ b4a#@5:p"></textarea><p id="proDraftState" class="muted" aria-live="polite"></p><div class="controls"><button type="button" id="proPreview" class="secondary">Проверить</button><button type="button" id="proApply" class="primary" disabled>Записать (Ctrl+Enter)</button><button type="button" id="proClear" class="secondary">Очистить ввод</button></div><p id="proStatus" role="status" aria-live="polite" class="muted">Сначала проверьте коды.</p><ol id="proPreviewList" hidden></ol><div id="proSequenceWarning" class="pro-error" hidden><p id="proSequenceText" role="status" aria-live="polite"></p><label><input id="proSequenceAccept" type="checkbox"> Подтверждаю запись с пропущенным касанием соперника или неполными данными</label></div><details><summary>Справочник кодов</summary><p class="muted">a/b — команда, номер игрока, s/r/p/a/b/d — подача / приём / передача / атака / блок / защита. Оценки # = идеально (++), +, /, -, =, !. Необязательные @1…9 — зона; :p / :e / :i — очко / ошибка / в игре (только подача, атака, блок). &gt;a или &gt;b в конце — завершить розыгрыш; если в вводе есть ровно один исход :p или :e, победитель определяется сам (a1s#:p — эйс, a1s#:p b5r= — эйс с ошибкой приёма). Без исхода и победителя касания добавляются в черновик. Например a1s+ b6r# b3p+ b4a#@5:p. Формат VolleyScout, не DVW. Ctrl+Enter записывает только проверенный ввод; Ctrl+Shift+Enter проверяет. Оценка сама по себе не назначает очко.</p></details><div class="pro-journal"><strong>Текущий розыгрыш</strong><ol id="proJournal" aria-label="Касания текущего розыгрыша"></ol></div></section><section class="panel" id="touchSection"><h2>Запись касания</h2><div id="selection" class="selected-info">Сначала выберите игрока</div><div id="livePositionRow" class="position-row" hidden><label>Амплуа <select id="livePosition"></select></label><button type="button" class="secondary" id="saveLivePosition">Изменить</button></div><div class="actions" id="actions"></div><p class="muted" id="nextSkillHint" hidden></p><p class="muted" id="fastHint" hidden>Выберите игрока → действие → оценку. Оценка сразу записывает касание. Для ввода направления выключите быстрый режим.</p><div style="margin-top:12px"><b>Оценка</b><div class="choices" id="qualities"></div></div><div style="margin-top:12px"><b id="zonesHeading">Куда направлен мяч</b><div class="choices" id="zones"></div><details class="zone-details" id="seamDetails"><summary>Стыки зон <span id="seamSelected"></span></summary><div class="choices" id="seamZones"></div></details></div><div id="touchResultOptions" hidden class="controls" style="margin-top:10px"><label>Результат действия <select id="touchResult"><option value="">Не определён</option><option value="point">Очко</option><option value="inplay">Продолжение розыгрыша</option><option value="error">Ошибка</option></select></label><span class="muted">Для точного процента эффективности отметьте результат каждого действия.</span></div><div id="blockOptions" hidden class="controls"><label>Блокирующий 2 <select id="blockPartner2"></select></label><label>Блокирующий 3 <select id="blockPartner3"></select></label><small>Основному игроку — исход, партнёрам — участие в блоке. Одно командное касание.</small></div><div id="attackOptions" hidden><label>Вид атаки <select id="attackType"><option value="">Не указан</option><option value="power">Силовая</option><option value="tip">Скидка</option><option value="roll">Накат</option><option value="other">Другое</option></select></label></div><div id="passOptions" hidden class="controls" style="margin-top:10px"><label>Тип передачи <select id="passType"><option value="быстро">Быстро</option><option value="высоко">Высоко</option><option value="иное">Иное</option><option value="узко">Узко</option><option value="широко">Широко</option></select></label><label>Комбинация <select id="combination"><option value="">Без комбинации</option><option value="вход в зону">Вход в зону</option><option value="забегание за голову">Забегание за голову</option></select></label></div><details class="mapInput" style="margin-top:8px"><summary>Точные координаты мяча (необязательно)</summary><p class="muted">Для настоящей карты отметьте координаты на схеме. Если не отмечены, программа не придумывает их по номеру зоны.</p><div class="controls"><button id="pointModeOrigin" type="button" class="secondary">Откуда</button><button id="pointModeTarget" type="button" class="secondary">Куда</button><button id="clearPoint" type="button" class="secondary">Сбросить точки</button></div><svg id="coordCourt" class="volleyMap" viewBox="0 0 300 450" role="img" aria-label="Схема поля для выбора точки"><rect width="300" height="450" fill="#d7f1ec" stroke="#165c6a" stroke-width="5"/><path d="M0 225H300 M100 0V450 M200 0V450" stroke="#5b9ca0" stroke-width="2"/><g fill="#2d6670" font-size="20" text-anchor="middle"><text x="50" y="118">4</text><text x="150" y="118">3</text><text x="250" y="118">2</text><text x="50" y="355">5</text><text x="150" y="355">6</text><text x="250" y="355">1</text></g><circle id="coordOriginDot" r="9" fill="#006fd6" stroke="white" stroke-width="3" visibility="hidden"/><circle id="coordTargetDot" r="9" fill="#e54b20" stroke="white" stroke-width="3" visibility="hidden"/></svg><p id="pointPreview" class="muted">Точки не выбраны</p></details><details id="proTouchDetails" class="pro-card"><summary>PRO · комбинации, подзоны и траектория</summary><div class="pro-detail-grid"><label id="proAttackCodeRow">Код атаки <input id="proAttackCode" maxlength="2" list="proAttackOptions" autocomplete="off" placeholder="X5"></label><label id="proSetterCallRow">Вызов связующего <input id="proSetterCall" maxlength="2" list="proSetterOptions" autocomplete="off" placeholder="K1"></label><label id="proServeTypeRow">Тип подачи <select id="proServeType"><option value="">Не указан</option><option value="H">H · планер</option><option value="M">M · планер в прыжке</option><option value="Q">Q · подача в прыжке</option><option value="T">T · вращение</option></select></label><label>Начальная зона <select id="proStartZone"><option value="">Не указана</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select></label><label>Подзона назначения <select id="proEndSubzone"><option value="">Не указана</option><option>A</option><option>B</option><option>C</option><option>D</option></select></label></div><datalist id="proAttackOptions"></datalist><datalist id="proSetterOptions"></datalist><p class="muted pro-note">Выберите точку на полной площадке. Команда A слева, B справа независимо от смены сторон; координаты хранятся именно в этой системе. Подзона привязана к выбранной зоне назначения.</p><div class="controls"><button id="proPointOrigin" type="button" class="secondary">Откуда</button><button id="proPointTarget" type="button" class="secondary">Куда</button><button id="proPointClear" type="button" class="secondary">Сбросить траекторию</button><button id="proCourtFlip" type="button" class="secondary">Развернуть вид</button></div><svg id="proCourtEntry" class="pro-full-court" role="img" aria-label="Полная площадка — выбор начала и конца траектории" viewBox="0 0 720 360"></svg><div class="pro-detail-grid"><label>X начала, 0–1<input id="proOriginX" type="number" min="0" max="1" step="0.001"></label><label>Y начала, 0–1<input id="proOriginY" type="number" min="0" max="1" step="0.001"></label><label>X конца, 0–1<input id="proTargetX" type="number" min="0" max="1" step="0.001"></label><label>Y конца, 0–1<input id="proTargetY" type="number" min="0" max="1" step="0.001"></label></div><button id="proPointApply" type="button" class="secondary">Применить координаты</button><p id="proPointStatus" role="status" class="muted"></p></details><div class="rally-actions"><button class="primary" id="add">＋ Записать касание</button><button class="secondary" id="undoTouch">↶ Отменить касание</button></div><a class="mobile-jump" href="#courtSection">↑ К выбору следующего игрока</a><div class="muted" id="draft" aria-live="polite"></div></section>
 <section class="panel" id="finishSection"><h2>Очко и завершение розыгрыша</h2><div class="live-score" aria-live="polite"><strong id="liveScore">0 : 0</strong><span id="liveServer" class="muted"></span></div><div class="score-actions"><button class="primary" id="winA">Очко команде А</button><button class="primary" id="winB">Очко команде Б</button></div><button type="button" id="nextSetLive" class="primary" hidden>Начать следующую партию</button><div class="rally-actions quick-serve"><button class="secondary" id="quickAce">Эйс</button><button class="secondary" id="quickFault">Ошибка подачи</button></div><p class="muted quick-serve-hint">Эйс с ошибкой приёма: сначала выберите принимавшего игрока соперника, затем «Эйс».</p><div class="rally-actions"><button type="button" class="secondary" id="undoEvent" disabled>↶ Отменить действие</button><button type="button" class="secondary" id="redoEvent" disabled>↷ Повторить действие</button></div><p class="muted">Последние 32 действия текущего матча сохраняются вместе с ним. Отмена и повтор доступны после подтверждения записи. При создании нового матча, открытии архива или обычном импорте история начинается заново.</p><details class="correction-tools"><summary>Исправить завершённый розыгрыш</summary><div class="rally-actions"><button class="secondary" id="undoLastRecordedTouch">Удалить последнее записанное касание</button><button class="secondary" id="undoRally">Отменить розыгрыш</button></div></details><p class="muted">При завершении розыгрыша счёт и переход вычисляются автоматически. Уточнение уже записанных касаний доступно в журнале.</p></section>
 </div><div class="live-tools"><section class="panel" id="subsSection"><h2>Замены и либеро</h2><div class="controls"><select aria-label="Команда для замены" id="side"><option value="a">Рубеж</option><option value="b">Соперник</option></select><select aria-label="Вид замены" id="operation"><option value="substitution">Замена игрока</option><option value="enter">Выход либеро</option><option value="exit">Возврат игрока вместо либеро</option><option value="switch">Замена либеро на второго</option><option value="redesignate">Переназначить либеро</option></select><select aria-label="Выбывающий игрок" id="out"></select><select aria-label="Входящий игрок" id="incoming"></select><label id="subPositionRow">Амплуа входящего <select id="subPosition"></select></label><button class="secondary" id="apply">Применить</button></div><p class="muted">Либеро может заменять игрока задней линии, включая зону 1 на приёме. Прямой обмен двух либеро не расходует обычную замену. При переходе на подачу или переднюю линию полевой игрок возвращается автоматически.</p></section>
-<section class="panel" id="journalSection"><h2>Карточки, ошибки и события</h2><div class="controls"><select aria-label="Команда события" id="journalSide"><option value="a">Команда А</option><option value="b">Команда Б</option></select><select aria-label="Вид события" id="journalKind"><option value="yellow">Жёлтая карточка</option><option value="red">Красная карточка</option><option value="expulsion">Удаление</option><option value="disqualification">Дисквалификация</option><option value="injury">Травма</option><option value="illness">Болезнь</option><option value="fault">Ошибка / нарушение</option><option value="timeout">Тайм-аут</option><option value="note">Заметка</option></select><select aria-label="Игрок события" id="journalPlayer"></select><label id="sanctionReplacementRow" hidden>Обязательная замена <select id="sanctionReplacement"></select></label><p class="muted" id="sanctionHint" hidden></p><input id="journalNote" placeholder="Описание события (необязательно)"><button class="secondary" id="journalAdd">Записать в журнал</button></div><p class="muted">Жёлтая карточка — предупреждение без очка. Красная — штрафное очко и право подачи сопернику автоматически. Удаление — до конца партии, дисквалификация — до конца матча. Для полевого игрока на площадке выберите законную замену. Если обычная замена невозможна, доступны исключительная замена или завершение партии по решению судьи при отсутствии замены.</p></section><details class="panel videoPanel" id="videoSection"><summary>Видеоразбор — необязательный модуль</summary><p class="muted">Выберите локальную видеозапись. Время проигрывания будет сохраняться с касаниями. Сам видеофайл не загружается на сервер и не включается в резервную копию; при повторном открытии его нужно выбрать снова.</p><input type="file" id="videoFile" accept="video/*"><details class="pro-card" id="proVideoBuilder"><summary>PRO · автоматическая подборка фрагментов</summary><div class="pro-detail-grid"><label>Команда<select id="proVideoSide"><option value="">Все</option><option value="a">A</option><option value="b">B</option></select></label><label>Элемент<select id="proVideoSkill"><option value="">Все</option><option value="attack">Атака</option><option value="serve">Подача</option><option value="receive">Приём</option><option value="set">Передача</option><option value="block">Блок</option><option value="dig">Защита</option></select></label><label>Код атаки<input id="proVideoAttack" maxlength="2" list="proAttackOptions"></label><label>Вызов связующего<input id="proVideoSetter" maxlength="2" list="proSetterOptions"></label><label>Оценка<select id="proVideoGrade"><option value="">Все</option><option>++</option><option>+</option><option>!</option><option>/</option><option>-</option><option>=</option></select></label><label>Партия<select id="proVideoSet"><option value="">Все партии</option></select></label><label>До действия, с<input id="proVideoBefore" type="number" min="0" max="30" step="1" value="3"></label><label>После действия, с<input id="proVideoAfter" type="number" min="1" max="60" step="1" value="5"></label></div><label><input id="proVideoMerge" type="checkbox" checked> Объединять пересекающиеся эпизоды</label><div class="controls"><button id="proVideoBuild" type="button" class="primary">Собрать подборку</button></div><p id="proVideoStatus" role="status" class="muted">Учитываются только записанные метки времени.</p></details><details id="videoCameras"><summary>Камеры матча · до 4 записей</summary><p class="muted">Файлы остаются на устройстве до закрытия страницы. Каждая камера имеет свою привязку к меткам матча. Новая камера не связана с метками: откройте запись, задайте синхронизацию или явно подтвердите общий таймкод. Для монтажа можно назначить камеру каждому эпизоду. Назначения действуют до закрытия страницы и не включаются в сохранённую подборку.</p><div class="controls"><button id="videoCameraPin" type="button" class="secondary">Добавить текущую камеру</button><label>Добавить файлы <input id="videoCameraFiles" type="file" accept="video/*" multiple></label><label>Камера <select id="videoCameraSelect"></select></label><button id="videoCameraOpen" type="button" class="secondary">Переключить</button><button id="videoCameraRemove" type="button" class="secondary">Убрать из списка</button><button id="videoCameraSameTime" type="button" class="secondary">Подтвердить общий таймкод</button></div><p id="videoCameraStatus" role="status" class="muted"></p></details><video id="videoPlayer" controls playsinline preload="metadata"></video><div class="controls"><button class="secondary" id="videoBack" type="button">−5 сек</button><button class="secondary" id="videoForward" type="button">+5 сек</button><button class="secondary" id="videoSlow" type="button">0,5×</button><button class="secondary" id="videoNormal" type="button">1×</button><button class="secondary" id="videoJumpLast" type="button">К последнему касанию</button></div><p class="muted" id="videoInfo">Видео не выбрано</p><details id="videoAlignment"><summary>Синхронизация видеозаписи</summary><p class="muted">Передвиньте видео к известному касанию и выберите это касание в подборке. При замене записи текущая поправка обнуляется. Её можно запомнить и явно восстановить для этой записи и той же версии матча. Журнал не меняется. Положительное число означает, что действие в записи показано позже метки. Для постепенного расхождения выберите два известных касания, выставьте видео на каждое и нажмите «Точка 1», затем «Точка 2». Лучше выбирать далеко разнесённые точки. Для обрезанной записи используйте интервалы ниже. Эпизоды в пропусках или пересекающие границы интервала не воспроизводятся и не экспортируются без уточнения.</p><div class="controls"><label>Поправка, с <input type="number" step="any" id="videoOffset" value="0" inputmode="decimal" style="width:7em"></label><button id="videoOffsetApply" type="button" class="secondary">Применить</button><button id="videoOffsetAnchor" type="button" class="secondary">Совместить с выбранным эпизодом</button><button id="videoOffsetReset" type="button" class="secondary">Обнулить</button><button id="videoAnchorFirst" type="button" class="secondary">Точка 1</button><button id="videoAnchorSecond" type="button" class="secondary">Точка 2 · исправить дрейф</button><button id="videoOffsetSave" type="button" class="secondary">Запомнить для записи</button><button id="videoOffsetRestore" type="button" class="secondary">Восстановить поправку</button><button id="videoOffsetForget" type="button" class="secondary">Удалить сохранённую</button></div><p id="videoOffsetStatus" role="status" class="muted"></p><details id="videoSegments"><summary>Монтажные разрывы · интервалы</summary><p class="muted">Одна строка на непрерывный фрагмент: начало и конец по меткам матча; начало и конец в видео (секунды, через пробел). Например: 0 120 0 120 и следующая строка 180 300 120 240. Не покрытые интервалы считаются отсутствующими. Можно задать до 30 фрагментов одной записи. Применение заменяет постоянную поправку.</p><label>Интервалы <textarea id="videoSegmentRows" rows="4" placeholder="0 120 0 120&#10;180 300 120 240" spellcheck="false"></textarea></label><div class="controls"><button id="videoSegmentApply" type="button" class="secondary">Применить интервалы</button></div><p id="videoSegmentStatus" class="muted" role="status"></p></details></details><details id="videoCollections"><summary>Сохранённые видеоподборки</summary><div class="controls"><label>Подборка <select id="videoCollectionsSelect"></select></label><button id="videoCollectionsLoad" class="secondary" type="button">Открыть</button><button id="videoCollectionsDelete" class="secondary" type="button">Удалить</button><button id="videoCollectionsImport" class="secondary" type="button">Открыть JSON</button><input id="videoCollectionsFile" type="file" accept=".json,application/json" hidden></div><p id="videoCollectionsStatus" role="status" class="muted"></p></details><section id="playlistPanel" hidden aria-label="Плейлист видеоэпизодов"><h3>Видеоэпизоды</h3><p class="muted">Выборка из поиска действий. Используйте видеозапись всего текущего матча, с которой были получены метки. По умолчанию: 3 секунды до метки и 5 после. Уточните границы для каждого эпизода и скачайте монтажный список; правки не меняют метки матча. Сохраните подборку, чтобы вернуться к ней после закрытия. CSV не содержит видео.</p><label>Эпизод <select id="playlistSelect"></select></label><div class="controls"><button id="playlistPrev" class="secondary" type="button">Предыдущий</button><button id="playlistPlay" class="primary" type="button">Воспроизвести эпизод</button><button id="playlistNext" class="secondary" type="button">Следующий</button><button id="playlistClear" class="secondary" type="button">Закрыть список</button></div><div class="controls"><label>Начало, с <input type="number" id="playlistStart" min="0" step="any" inputmode="decimal" style="width:7em"></label><label>Конец, с <input type="number" id="playlistEnd" min="0" step="any" inputmode="decimal" style="width:7em"></label><button id="playlistApply" class="secondary" type="button">Применить границы</button><button id="playlistReset" class="secondary" type="button">Сбросить границы</button><button id="playlistCsv" class="secondary" type="button">Скачать монтажный CSV</button></div><div class="controls"><button id="playlistUp" type="button" class="secondary">Выше</button><button id="playlistDown" type="button" class="secondary">Ниже</button><button id="playlistRemove" type="button" class="secondary">Убрать эпизод</button></div><div class="controls"><label>Название <input id="playlistName" maxlength="80"></label><label>Назначение <select id="playlistKind"><option value="custom">Разбор матча</option><option value="player">Индивидуальный отчёт</option><option value="coach">Тактический отчёт</option></select></label><button id="playlistSave" class="secondary" type="button">Сохранить подборку</button><button id="playlistJson" class="secondary" type="button">Скачать JSON подборки</button></div><details id="playlistMedia"><summary>Экспорт видеофайла</summary><div class="controls"><label>Камера для выбранного эпизода <select id="playlistCamera"></select></label></div><p id="playlistCameraStatus" class="muted" role="status"></p><details id="cameraCompare"><summary>Сравнить два ракурса эпизода</summary><p class="muted">Текущая и другая синхронизированная камера. Обе должны полностью покрывать границы эпизода. Просмотр без звука, с общей шкалой матча; не является покадровой синхронизацией.</p><div class="controls"><label>Вторая камера <select id="cameraCompareSelect"></select></label><button id="cameraCompareOpen" type="button" class="secondary">Открыть сравнение</button><button id="cameraCompareClose" type="button" class="secondary">Закрыть</button></div><div id="cameraComparePanel" hidden><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:8px"><div><p id="cameraCompareNameA" class="muted"></p><video id="cameraCompareA" muted playsinline preload="auto" style="width:100%;background:#000"></video></div><div><p id="cameraCompareNameB" class="muted"></p><video id="cameraCompareB" muted playsinline preload="auto" style="width:100%;background:#000"></video></div></div><div class="controls"><button id="cameraComparePlay" class="primary" type="button">Играть вместе</button><button id="cameraComparePause" class="secondary" type="button">Пауза</button></div><label>Время эпизода <input id="cameraCompareTime" type="range" min="0" max="1" value="0" step="0.01" style="width:100%"></label></div><p id="cameraCompareStatus" class="muted" role="status"></p></details><p class="muted">По умолчанию используется текущая камера. Для монтажа из нескольких камер выключите звук. Для просмотра откройте нужную камеру; назначение влияет на экспорт и монтажный CSV, а не на проигрыватель. После закрытия страницы камеры назначаются заново.</p><p class="muted">Создаёт файл на этом устройстве: до 720p, до 30 эпизодов и 180 секунд за экспорт с лимитом файла 64 МиБ. Для длинных роликов приложение ограничивает битрейт: на движении качество может быть ниже. MP4 и исходный звук доступны только в браузерах, поддерживающих нужный кодек. Для сборного ролика выставьте порядок и уберите лишние эпизоды. Исходная запись не изменяется.</p><div class="controls"><label>Формат <select id="playlistFormat"></select></label><label><input id="playlistAudio" type="checkbox"> Включить исходный звук</label><button id="playlistClip" class="secondary" type="button">Скачать текущий клип</button><button id="playlistMontage" class="secondary" type="button">Скачать сборный ролик</button><button id="playlistCancelRender" class="secondary" type="button" disabled>Отменить экспорт</button></div><progress id="playlistRenderProgress" aria-label="Экспорт видео" max="1" value="0" hidden></progress><p id="playlistRenderStatus" role="status" class="muted"></p></details><p id="playlistTrimStatus" role="status" class="muted"></p><p id="playlistStatus" role="status" class="muted"></p></section></details></div></div><section class="panel" id="eventSearchSection"><div class="row"><h2>Поиск игровых действий</h2><button type="button" class="secondary" id="eventCsv" disabled>CSV выборки</button><button type="button" class="secondary" id="eventBuildPlaylist" disabled>Видеоэпизоды выборки</button><button type="button" class="secondary" id="videoCollectionsOpen">Мои видеоподборки</button></div><div class="event-filters"><label>Партия<select id="eventSet"></select></label><label>Команда<select id="eventSide"><option value="">Все</option><option value="a">А</option><option value="b">Б</option></select></label><label>Игрок<select id="eventPlayer"></select></label><label>Элемент<select id="eventSkill"><option value="">Все</option><option>Подача</option><option>Приём</option><option>Передача</option><option>Атака</option><option>Блок</option><option>Защита</option></select></label><label>Оценка<select id="eventQuality"><option value="">Все</option><option>++</option><option>+</option><option>/</option><option>-</option><option>=</option><option>!</option></select></label><label>Исход<select id="eventResult"><option value="">Все</option><option value="point">Очко</option><option value="error">Ошибка</option><option value="inplay">В игре</option><option value="blocked">Атака в блок</option><option value="ambiguous">Спорный</option></select></label><label>Расстановка<select id="eventRotation"><option value="">Все</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label><label class="event-check"><input type="checkbox" id="eventVideo"> Только с видеометкой</label></div><p id="eventCount" class="muted" role="status"></p><div class="event-table-scroll" tabindex="0" role="region" aria-label="Найденные действия"><table id="eventTable"><thead><tr><th>Партия / №</th><th>Игрок</th><th>Элемент</th><th>Оценка</th><th>Исход</th><th>Зона / R</th><th>Счёт</th><th>Действия</th></tr></thead><tbody id="eventRows"></tbody></table></div><div class="controls"><button id="eventPrev" type="button" class="secondary">Назад</button><span id="eventPage" class="muted"></span><button id="eventNext" type="button" class="secondary">Далее</button><button id="eventReset" type="button" class="secondary">Сброс фильтров</button></div></section><section class="panel" id="reportSection"><div class="row"><h2>Профессиональный отчёт</h2><button id="reportCsv" class="secondary" type="button" disabled>CSV отчёта</button></div><details class="panel" id="reportPresets"><summary>Шаблоны отчётов</summary>
+<section class="panel" id="journalSection"><h2>Карточки, ошибки и события</h2><div class="controls"><select aria-label="Команда события" id="journalSide"><option value="a">Команда А</option><option value="b">Команда Б</option></select><select aria-label="Вид события" id="journalKind"><option value="yellow">Жёлтая карточка</option><option value="red">Красная карточка</option><option value="expulsion">Удаление</option><option value="disqualification">Дисквалификация</option><option value="injury">Травма</option><option value="illness">Болезнь</option><option value="fault">Ошибка / нарушение</option><option value="timeout">Тайм-аут</option><option value="note">Заметка</option></select><select aria-label="Игрок события" id="journalPlayer"></select><label id="sanctionReplacementRow" hidden>Обязательная замена <select id="sanctionReplacement"></select></label><p class="muted" id="sanctionHint" hidden></p><input id="journalNote" placeholder="Описание события (необязательно)"><button class="secondary" id="journalAdd">Записать в журнал</button></div><p class="muted">Жёлтая карточка — предупреждение без очка. Красная — штрафное очко и право подачи сопернику автоматически. Удаление — до конца партии, дисквалификация — до конца матча. Для полевого игрока на площадке выберите законную замену. Если обычная замена невозможна, доступны исключительная замена или завершение партии по решению судьи при отсутствии замены.</p></section><details class="panel videoPanel" id="videoSection"><summary>Видеоразбор — необязательный модуль</summary><p class="muted">Выберите локальную видеозапись. Время проигрывания будет сохраняться с касаниями. Сам видеофайл не загружается на сервер и не включается в резервную копию; при повторном открытии его нужно выбрать снова.</p><input type="file" id="videoFile" accept="video/*"><button id="videoToReview" type="button" class="secondary">Перейти к разметке видео</button><details class="pro-card" id="proVideoBuilder"><summary>PRO · автоматическая подборка фрагментов</summary><div class="pro-detail-grid"><label>Команда<select id="proVideoSide"><option value="">Все</option><option value="a">A</option><option value="b">B</option></select></label><label>Элемент<select id="proVideoSkill"><option value="">Все</option><option value="attack">Атака</option><option value="serve">Подача</option><option value="receive">Приём</option><option value="set">Передача</option><option value="block">Блок</option><option value="dig">Защита</option></select></label><label>Код атаки<input id="proVideoAttack" maxlength="2" list="proAttackOptions"></label><label>Вызов связующего<input id="proVideoSetter" maxlength="2" list="proSetterOptions"></label><label>Оценка<select id="proVideoGrade"><option value="">Все</option><option>++</option><option>+</option><option>!</option><option>/</option><option>-</option><option>=</option></select></label><label>Партия<select id="proVideoSet"><option value="">Все партии</option></select></label><label>До действия, с<input id="proVideoBefore" type="number" min="0" max="30" step="1" value="3"></label><label>После действия, с<input id="proVideoAfter" type="number" min="1" max="60" step="1" value="5"></label></div><label><input id="proVideoMerge" type="checkbox" checked> Объединять пересекающиеся эпизоды</label><div class="controls"><button id="proVideoBuild" type="button" class="primary">Собрать подборку</button></div><p id="proVideoStatus" role="status" class="muted">Учитываются только записанные метки времени.</p></details><details id="videoCameras"><summary>Камеры матча · до 4 записей</summary><p class="muted">Файлы остаются на устройстве до закрытия страницы. Каждая камера имеет свою привязку к меткам матча. Новая камера не связана с метками: откройте запись, задайте синхронизацию или явно подтвердите общий таймкод. Для монтажа можно назначить камеру каждому эпизоду. Назначения действуют до закрытия страницы и не включаются в сохранённую подборку.</p><div class="controls"><button id="videoCameraPin" type="button" class="secondary">Добавить текущую камеру</button><label>Добавить файлы <input id="videoCameraFiles" type="file" accept="video/*" multiple></label><label>Камера <select id="videoCameraSelect"></select></label><button id="videoCameraOpen" type="button" class="secondary">Переключить</button><button id="videoCameraRemove" type="button" class="secondary">Убрать из списка</button><button id="videoCameraSameTime" type="button" class="secondary">Подтвердить общий таймкод</button></div><p id="videoCameraStatus" role="status" class="muted"></p></details><video id="videoPlayer" controls playsinline preload="metadata"></video><div class="controls"><button class="secondary" id="videoBack" type="button">−5 сек</button><button class="secondary" id="videoForward" type="button">+5 сек</button><button class="secondary" id="videoSlow" type="button">0,5×</button><button class="secondary" id="videoNormal" type="button">1×</button><button class="secondary" id="videoJumpLast" type="button">К последнему касанию</button></div><p class="muted" id="videoInfo">Видео не выбрано</p><details id="videoAlignment"><summary>Синхронизация видеозаписи</summary><p class="muted">Передвиньте видео к известному касанию и выберите это касание в подборке. При замене записи текущая поправка обнуляется. Её можно запомнить и явно восстановить для этой записи и той же версии матча. Журнал не меняется. Положительное число означает, что действие в записи показано позже метки. Для постепенного расхождения выберите два известных касания, выставьте видео на каждое и нажмите «Точка 1», затем «Точка 2». Лучше выбирать далеко разнесённые точки. Для обрезанной записи используйте интервалы ниже. Эпизоды в пропусках или пересекающие границы интервала не воспроизводятся и не экспортируются без уточнения.</p><div class="controls"><label>Поправка, с <input type="number" step="any" id="videoOffset" value="0" inputmode="decimal" style="width:7em"></label><button id="videoOffsetApply" type="button" class="secondary">Применить</button><button id="videoOffsetAnchor" type="button" class="secondary">Совместить с выбранным эпизодом</button><button id="videoOffsetReset" type="button" class="secondary">Обнулить</button><button id="videoAnchorFirst" type="button" class="secondary">Точка 1</button><button id="videoAnchorSecond" type="button" class="secondary">Точка 2 · исправить дрейф</button><button id="videoOffsetSave" type="button" class="secondary">Запомнить для записи</button><button id="videoOffsetRestore" type="button" class="secondary">Восстановить поправку</button><button id="videoOffsetForget" type="button" class="secondary">Удалить сохранённую</button></div><p id="videoOffsetStatus" role="status" class="muted"></p><details id="videoSegments"><summary>Монтажные разрывы · интервалы</summary><p class="muted">Одна строка на непрерывный фрагмент: начало и конец по меткам матча; начало и конец в видео (секунды, через пробел). Например: 0 120 0 120 и следующая строка 180 300 120 240. Не покрытые интервалы считаются отсутствующими. Можно задать до 30 фрагментов одной записи. Применение заменяет постоянную поправку.</p><label>Интервалы <textarea id="videoSegmentRows" rows="4" placeholder="0 120 0 120&#10;180 300 120 240" spellcheck="false"></textarea></label><div class="controls"><button id="videoSegmentApply" type="button" class="secondary">Применить интервалы</button></div><p id="videoSegmentStatus" class="muted" role="status"></p></details></details><details id="videoCollections"><summary>Сохранённые видеоподборки</summary><div class="controls"><label>Подборка <select id="videoCollectionsSelect"></select></label><button id="videoCollectionsLoad" class="secondary" type="button">Открыть</button><button id="videoCollectionsDelete" class="secondary" type="button">Удалить</button><button id="videoCollectionsImport" class="secondary" type="button">Открыть JSON</button><input id="videoCollectionsFile" type="file" accept=".json,application/json" hidden></div><p id="videoCollectionsStatus" role="status" class="muted"></p></details><section id="playlistPanel" hidden aria-label="Плейлист видеоэпизодов"><h3>Видеоэпизоды</h3><p class="muted">Выборка из поиска действий. Используйте видеозапись всего текущего матча, с которой были получены метки. По умолчанию: 3 секунды до метки и 5 после. Уточните границы для каждого эпизода и скачайте монтажный список; правки не меняют метки матча. Сохраните подборку, чтобы вернуться к ней после закрытия. CSV не содержит видео.</p><label>Эпизод <select id="playlistSelect"></select></label><div class="controls"><button id="playlistPrev" class="secondary" type="button">Предыдущий</button><button id="playlistPlay" class="primary" type="button">Воспроизвести эпизод</button><button id="playlistNext" class="secondary" type="button">Следующий</button><button id="playlistClear" class="secondary" type="button">Закрыть список</button></div><div class="controls"><label>Начало, с <input type="number" id="playlistStart" min="0" step="any" inputmode="decimal" style="width:7em"></label><label>Конец, с <input type="number" id="playlistEnd" min="0" step="any" inputmode="decimal" style="width:7em"></label><button id="playlistApply" class="secondary" type="button">Применить границы</button><button id="playlistReset" class="secondary" type="button">Сбросить границы</button><button id="playlistCsv" class="secondary" type="button">Скачать монтажный CSV</button></div><div class="controls"><button id="playlistUp" type="button" class="secondary">Выше</button><button id="playlistDown" type="button" class="secondary">Ниже</button><button id="playlistRemove" type="button" class="secondary">Убрать эпизод</button></div><div class="controls"><label>Название <input id="playlistName" maxlength="80"></label><label>Назначение <select id="playlistKind"><option value="custom">Разбор матча</option><option value="player">Индивидуальный отчёт</option><option value="coach">Тактический отчёт</option></select></label><button id="playlistSave" class="secondary" type="button">Сохранить подборку</button><button id="playlistJson" class="secondary" type="button">Скачать JSON подборки</button></div><details id="playlistMedia"><summary>Экспорт видеофайла</summary><div class="controls"><label>Камера для выбранного эпизода <select id="playlistCamera"></select></label></div><p id="playlistCameraStatus" class="muted" role="status"></p><details id="cameraCompare"><summary>Сравнить два ракурса эпизода</summary><p class="muted">Текущая и другая синхронизированная камера. Обе должны полностью покрывать границы эпизода. Просмотр без звука, с общей шкалой матча; не является покадровой синхронизацией.</p><div class="controls"><label>Вторая камера <select id="cameraCompareSelect"></select></label><button id="cameraCompareOpen" type="button" class="secondary">Открыть сравнение</button><button id="cameraCompareClose" type="button" class="secondary">Закрыть</button></div><div id="cameraComparePanel" hidden><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:8px"><div><p id="cameraCompareNameA" class="muted"></p><video id="cameraCompareA" muted playsinline preload="auto" style="width:100%;background:#000"></video></div><div><p id="cameraCompareNameB" class="muted"></p><video id="cameraCompareB" muted playsinline preload="auto" style="width:100%;background:#000"></video></div></div><div class="controls"><button id="cameraComparePlay" class="primary" type="button">Играть вместе</button><button id="cameraComparePause" class="secondary" type="button">Пауза</button></div><label>Время эпизода <input id="cameraCompareTime" type="range" min="0" max="1" value="0" step="0.01" style="width:100%"></label></div><p id="cameraCompareStatus" class="muted" role="status"></p></details><p class="muted">По умолчанию используется текущая камера. Для монтажа из нескольких камер выключите звук. Для просмотра откройте нужную камеру; назначение влияет на экспорт и монтажный CSV, а не на проигрыватель. После закрытия страницы камеры назначаются заново.</p><p class="muted">Создаёт файл на этом устройстве: до 720p, до 30 эпизодов и 180 секунд за экспорт с лимитом файла 64 МиБ. Для длинных роликов приложение ограничивает битрейт: на движении качество может быть ниже. MP4 и исходный звук доступны только в браузерах, поддерживающих нужный кодек. Для сборного ролика выставьте порядок и уберите лишние эпизоды. Исходная запись не изменяется.</p><div class="controls"><label>Формат <select id="playlistFormat"></select></label><label><input id="playlistAudio" type="checkbox"> Включить исходный звук</label><button id="playlistClip" class="secondary" type="button">Скачать текущий клип</button><button id="playlistMontage" class="secondary" type="button">Скачать сборный ролик</button><button id="playlistCancelRender" class="secondary" type="button" disabled>Отменить экспорт</button></div><progress id="playlistRenderProgress" aria-label="Экспорт видео" max="1" value="0" hidden></progress><p id="playlistRenderStatus" role="status" class="muted"></p></details><p id="playlistTrimStatus" role="status" class="muted"></p><p id="playlistStatus" role="status" class="muted"></p></section></details></div></div><section class="panel" id="eventSearchSection"><div class="row"><h2>Поиск игровых действий</h2><button type="button" class="secondary" id="eventCsv" disabled>CSV выборки</button><button type="button" class="secondary" id="eventBuildPlaylist" disabled>Видеоэпизоды выборки</button><button type="button" class="secondary" id="videoCollectionsOpen">Мои видеоподборки</button></div><div class="event-filters"><label>Партия<select id="eventSet"></select></label><label>Команда<select id="eventSide"><option value="">Все</option><option value="a">А</option><option value="b">Б</option></select></label><label>Игрок<select id="eventPlayer"></select></label><label>Элемент<select id="eventSkill"><option value="">Все</option><option>Подача</option><option>Приём</option><option>Передача</option><option>Атака</option><option>Блок</option><option>Защита</option></select></label><label>Оценка<select id="eventQuality"><option value="">Все</option><option>++</option><option>+</option><option>/</option><option>-</option><option>=</option><option>!</option></select></label><label>Исход<select id="eventResult"><option value="">Все</option><option value="point">Очко</option><option value="error">Ошибка</option><option value="inplay">В игре</option><option value="blocked">Атака в блок</option><option value="ambiguous">Спорный</option></select></label><label>Расстановка<select id="eventRotation"><option value="">Все</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label><label class="event-check"><input type="checkbox" id="eventVideo"> Только с видеометкой</label></div><p id="eventCount" class="muted" role="status"></p><div class="event-table-scroll" tabindex="0" role="region" aria-label="Найденные действия"><table id="eventTable"><thead><tr><th>Партия / №</th><th>Игрок</th><th>Элемент</th><th>Оценка</th><th>Исход</th><th>Зона / R</th><th>Счёт</th><th>Действия</th></tr></thead><tbody id="eventRows"></tbody></table></div><div class="controls"><button id="eventPrev" type="button" class="secondary">Назад</button><span id="eventPage" class="muted"></span><button id="eventNext" type="button" class="secondary">Далее</button><button id="eventReset" type="button" class="secondary">Сброс фильтров</button></div></section><section class="panel" id="reportSection"><div class="row"><h2>Профессиональный отчёт</h2><button id="reportCsv" class="secondary" type="button" disabled>CSV отчёта</button></div><details class="panel" id="reportPresets"><summary>Шаблоны отчётов</summary>
 <p class="muted">Шаблон запоминает фильтры и группировку в этом браузере. Команды A/B обозначают стороны матча, а не названия команд. Номер партии и игрок не переносятся между матчами.</p>
 <div class="controls">
 <label>Название шаблона <input id="reportPresetName" maxlength="48" autocomplete="off"></label>
@@ -2270,6 +2545,569 @@ function build(data,{filters={},before=3,after=5,alignment=null,duration=null,me
 return Object.freeze({rows,filter,build,limits});
 });
 
+</script><script data-module="video-review">
+/* Coach's video notebook. Integer milliseconds on one physical recording.
+ * Does not depend on score, roster, session, or access to a network. */
+(function(root,factory){
+ const api=factory();
+ if(typeof module==='object'&&module.exports)module.exports=api;else root.ScoutReview=api;
+})(globalThis,()=>{
+'use strict';
+const SKILLS=Object.freeze(['Подача','Приём','Передача','Атака','Блок','Защита','Свободный мяч','Заметка']);
+const GRADES=Object.freeze(['','#','+','!','/','-','=']);
+const FORMAT='volleyscout-video-notes-v1',MAX_MARKS=5000,MAX_BYTES=16*1024*1024;
+function check(value,msg='Неверный формат разметки.'){if(!value)throw Error(msg)}
+const finite=(n,lo,hi)=>Number.isSafeInteger(n)&&n>=lo&&n<=hi;
+function clean(s,n){
+ check(typeof s==='string'&&s.length<=n&&!/[\0-\x08\x0b\x0c\x0e-\x1f]/.test(s),'Проверьте длину и формат текста.');
+ return s.trim();
+}
+function mediaKey(data){
+ check(data&&/^[a-f0-9]{64}$/.test(data.fingerprint)&&typeof data.fingerprint==='string'&&finite(data.size,1,Number.MAX_SAFE_INTEGER)&&finite(data.duration,1,86400000),'Не удалось определить запись или её длительность. Поддерживаются записи до 24 ч.');
+ return {fingerprint:data.fingerprint,size:data.size,duration:data.duration};
+}
+function matchMedia(a,b){
+ a=mediaKey(a);b=mediaKey(b);
+ check(a.fingerprint===b.fingerprint&&a.size===b.size&&Math.abs(a.duration-b.duration)<=50,'Разметка относится к другой записи. Выберите исходный видеофайл.');
+}
+function mark(input,duration){
+ check(input&&typeof input==='object'&&!Array.isArray(input));
+ const {id,at,start=Math.max(0,at-3000),end=Math.min(duration,at+5000),skill,team='',player='',note='',grade='',star=false,set=0,rally=0,source='Ручная',code=''}=input;
+ check(typeof id==='string'&&/^[a-zA-Z0-9_.:-]{1,140}$/.test(id));
+ check(finite(duration,1,86400000)&&finite(at,0,duration-1)&&finite(start,0,at)&&finite(end,at+1,duration),'Проверьте границы эпизода. Метка должна попадать в выбранный отрезок.');
+ check(SKILLS.includes(skill)&&GRADES.includes(grade)&&typeof star==='boolean'&&['Ручная','LIVE','DVW','Учебная'].includes(source));
+ check(finite(set,0,5)&&finite(rally,0,10000));
+ return {id,at,start,end,skill,team:clean(team,120),player:clean(player,120),note:clean(note,500),grade,star,set,rally,source,code:clean(code,32)};
+}
+function project(media,items){
+ media=mediaKey(media);
+ check(Array.isArray(items)&&items.length<=MAX_MARKS,'Лимит разметки — 5000 эпизодов на запись.');
+ const seen=new Set(),marks=items.map(x=>{const m=mark(x,media.duration);check(!seen.has(m.id),'Повтор идентификатора эпизода.');seen.add(m.id);return m});
+ marks.sort((a,b)=>a.at-b.at);return {format:FORMAT,media,marks};
+}
+function validate(p,media){
+ check(p?.format===FORMAT&&Array.isArray(p.marks)&&p.marks.length<=MAX_MARKS,'Ожидается JSON видеоразбора Питерского Скаута.');
+ matchMedia(p.media,media);
+ for(const m of p.marks)check(m&&['start','at','end','id','skill','source','star','grade','note','player','team','code','set','rally'].every(k=>Object.hasOwn(m,k)));
+ return project(media,p.marks.map(m=>({...m,end:Math.min(media.duration,m.end)})).map((m,i)=>{
+  check(finite(p.marks[i].end,1,p.media.duration));return m
+ }));
+}
+function parse(raw,media){
+ check(typeof raw==='string'&&raw.length<=MAX_BYTES&&new TextEncoder().encode(raw).length<=MAX_BYTES,'Размер файла разметки превышает 16 МиБ.');
+ let p;try{p=JSON.parse(raw)}catch{throw Error('Файл разметки не читается. Выберите JSON видеоразбора.')}
+ return validate(p,media);
+}
+function merge(base,newer){
+ matchMedia(base.media,newer.media);
+ const ids=new Set(base.marks.map(m=>m.id)),extra=newer.marks.filter(m=>!ids.has(m.id));
+ return {project:project(base.media,[...base.marks,...extra]),added:extra.length,duplicates:newer.marks.length-extra.length};
+}
+function clock(ms){
+ const n=Math.max(0,Math.round(ms)),two=v=>String(v).padStart(2,'0');
+ return (n>=3600000?two(Math.floor(n/3600000))+':':'')+two(Math.floor(n/60000)%60)+':'+two(Math.floor(n/1000)%60)+'.'+String(n%1000).padStart(3,'0');
+}
+function stableRallyId(r){
+ // Prefer a stable event identity to the displayed ordinal, which can move after a correction.
+ const id=String(r.rallyId||r.rally);
+ if(/^[a-zA-Z0-9._:-]{1,108}$/.test(id))return id;
+ // Legacy imported IDs can contain arbitrary text. Encode a compact deterministic suffix.
+ let a=2166136261,b=1;for(let i=0;i<id.length;i++){a=Math.imul(a^id.charCodeAt(i),16777619);b=(Math.imul(b,31)+id.charCodeAt(i))|0}
+ return 'legacy.'+(a>>>0).toString(36)+'.'+(b>>>0).toString(36);
+}
+function liveRows(rows,team,player,map=t=>t){
+ return rows.map(r=>({
+  id:'live:'+r.set+':'+stableRallyId(r)+':'+r.index,source:'LIVE',set:r.set,rally:r.rally,team:team(r.side),player:player(r.side,r.playerId),skill:r.skill,
+  code:r.attackCode||r.setterCall||r.serveType||'',grade:r.quality==='++'?'#':r.quality||'',
+  time:Number.isFinite(r.videoTimeSec)?map(r.videoTimeSec):null
+ }));
+}
+function dvwRows(report,skills){
+ check(report?.format==='dvw-analysis-v1','В библиотеке откройте проверенный DVW.');
+ return report.contacts.map(c=>({id:'dvw:'+c.line,source:'DVW',set:c.set,rally:c.rally,team:report.teams[c.side==='a'?0:1],player:'№'+c.jersey,
+  skill:skills[c.skill],grade:c.evaluation,code:c.attackCode||c.setterCall||c.serveType||'',time:c.videoSeconds}));
+}
+function transfer(base,items,offset=0){
+ check(finite(offset,-86400000,86400000),'Укажите сдвиг времени в секундах.');
+ const marks=base.marks.slice(),existing=new Set(marks.map(m=>m.id));let missing=0,outside=0,duplicates=0;
+ const duration=base.media.duration;
+ for(const item of items){
+  if(item.time===null||item.time===undefined){missing++;continue}
+  const at=Math.round(item.time*1000)+offset;
+  if(!Number.isFinite(item.time)||!finite(at,0,duration-1)){outside++;continue}
+  if(existing.has(item.id)){duplicates++;continue}
+  marks.push(mark({...item,at},duration));existing.add(item.id);
+ }
+ return {project:project(base.media,marks),added:marks.length-base.marks.length,missing,outside,duplicates};
+}
+function filter(items,{query='',skill='',grade='',player='',team='',star=false,set=''}={}){
+ const q=query.trim().toLocaleLowerCase('ru');
+ return items.filter(m=>(!star||m.star)&&(!skill||skill===m.skill)&&(!grade||grade===m.grade)&&(!player||player===m.player)&&(!team||team===m.team)&&(!set||m.set===Number(set))&&(!q||[m.team,m.player,m.note,m.code,m.skill].join(' ').toLocaleLowerCase('ru').includes(q)));
+}
+function breakdown(items){
+ const groups=new Map();
+ for(const m of items){
+  if(!groups.has(m.skill))groups.set(m.skill,{skill:m.skill,total:0,graded:0,grades:GRADES.slice(1).map(()=>0),starred:0});
+  const row=groups.get(m.skill);row.total++;if(m.star)row.starred++;
+  if(m.grade){row.graded++;row.grades[GRADES.indexOf(m.grade)-1]++}
+ }
+ return SKILLS.filter(s=>groups.has(s)).map(s=>groups.get(s));
+}
+function plan(items,join=true){
+ const clips=[];
+ for(const m of items.slice().sort((a,b)=>a.start-b.start)){
+  const prev=clips.at(-1),start=m.start/1000,end=m.end/1000;
+  if(join&&prev&&prev.end>start)prev.end=Math.max(prev.end,end);
+  else clips.push({start,end});
+ }
+ const total=clips.reduce((n,c)=>n+c.end-c.start,0);
+ const reason=!clips.length?'Нет эпизодов в выборке.':clips.some(c=>c.end-c.start<.25)?'Эпизод короче 0,25 с. Измените границы.':clips.length>30||total>180+1e-8?'Для монтажа выберите до 30 фрагментов общей длительностью до 180 с. CSV доступен без этого ограничения.':'';
+ return {clips,total,reason,ready:!reason};
+}
+function csv(rows){
+ const esc=v=>{let s=String(v??'');if(/^\s*[=+\-@\t\r\n]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};
+ return '\uFEFF'+[['Метка','Метка, с','Начало, с','Конец, с','Команда','Игрок','Элемент','Оценка','Код','Партия','Розыгрыш','Заметка','Избранное','Источник'],...rows.map(m=>[clock(m.at),m.at/1000,m.start/1000,m.end/1000,m.team,m.player,m.skill,m.grade,m.code,m.set||'',m.rally||'',m.note,m.star?'Да':'',m.source])].map(r=>r.map(esc).join(';')).join('\r\n');
+}
+function nextRecord(old,p,revision){
+ check((old?.revision??0)===revision&&finite(revision,0,Number.MAX_SAFE_INTEGER-1),'Разметку изменила другая вкладка. Скачайте JSON и откройте запись заново.');
+ if(old)matchMedia(old.project.media,p.media);
+ return {revision:revision+1,project:validate(p,p.media)};
+}
+// Keep the match DB and editor lock independent. The read and revision-checked put
+// are atomic, including when two tabs are editing the same recording.
+function storage(indexedDB,media,p=null,revision=0){
+ return new Promise((resolve,reject)=>{
+  const req=indexedDB.open('volley-scout-film-notes',1);
+  req.onupgradeneeded=()=>req.result.createObjectStore('projects');
+  req.onerror=()=>reject(req.error);req.onblocked=()=>reject(Error('Хранилище занято другой вкладкой.'));
+  req.onsuccess=()=>{
+   const db=req.result;let result,problem;
+   try{
+    const tx=db.transaction('projects',p?'readwrite':'readonly'),store=tx.objectStore('projects'),get=store.get(media.fingerprint);
+    tx.oncomplete=()=>{db.close();resolve(result)};
+    tx.onabort=()=>{db.close();reject(problem||tx.error||Error('Не удалось сохранить разметку.'))};
+    get.onsuccess=()=>{try{
+     if(p){matchMedia(media,p.media);result=nextRecord(get.result,p,revision);store.put(result,media.fingerprint)}
+     else{const r=get.result;if(r)check(finite(r.revision,1,Number.MAX_SAFE_INTEGER));result=r?{revision:r.revision,project:validate(r.project,media)}:{revision:0,project:project(media,[])}}
+    }catch(e){problem=e;tx.abort()}};
+   }catch(e){db.close();reject(e)}
+  };
+ });
+}
+return Object.freeze({SKILLS,GRADES,FORMAT,MAX_BYTES,MAX_MARKS,project,mark,parse,merge,transfer,liveRows,dvwRows,filter,clock,breakdown,plan,csv,nextRecord,storage});
+});
+
+</script><script data-module="video-workspace">
+/* A recording is never stored, sent to a server, or added to match history.
+ * All edits and times belong to the currently opened physical recording. */
+window.ScoutVideoWorkspace=function(options){
+ 'use strict';
+ const R=window.ScoutReview,V=window.ScoutVideoRender,$=id=>document.getElementById('rv'+id),v=$('Player');
+ const say=(id,s)=>{$(id).textContent=s},notice=(s,bad=false)=>{say('Notice',s);$('Notice').classList.toggle('rv-error',bad)};
+ const click=(id,fn)=>{$(id).onclick=fn};
+ const button=(label,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;return b};
+ const choices=(id,items,first=null)=>{
+  const el=$(id),old=el.value;
+  el.replaceChildren(...(first===null?[]:[new Option(first,'')]),...items.map(x=>new Option(x,x)));
+  if(old&&items.includes(old))el.value=old;
+ };
+ for(const id of ['Grade','EditGrade','FilterGrade'])choices(id,R.GRADES.slice(1),id==='FilterGrade'?'Все оценки':'Без оценки');
+ choices('FilterSkill',R.SKILLS,'Все элементы');choices('EditSkill',R.SKILLS);
+ let file=null,url=null,p=null,revision=0,dirty=false,tail=Promise.resolve(),active=false,loading=false,job=null;
+ let history=[],filtered=[],page=0,selected='',plan=null,queue=null,watchFrame=0;
+ const ms=()=>Math.min(p.media.duration-1,Math.max(0,Math.round((v.currentTime||0)*1000)));
+ const filename=()=>file.name.replace(/\.[^.]+$/,'').replace(/[^\p{L}0-9._ -]/gu,'_').slice(0,64)||'video';
+ const safe=s=>{say('Save',s);$('Save').classList.toggle('rv-error',dirty)};
+ function persist(){
+  const snapshot=p;
+  dirty=true;say('Save','Сохраняю разметку…');
+  tail=tail.then(async()=>{
+   if(snapshot!==p)return;
+   try{
+    const saved=await R.storage(indexedDB,snapshot.media,snapshot,revision);
+    revision=saved.revision;
+    if(snapshot===p){dirty=false;safe('Разметка сохранена на устройстве · '+p.marks.length)}
+   }catch(e){safe('Разметка только в этой вкладке. Скачайте JSON. '+e.message)}
+  });
+ }
+ window.addEventListener('beforeunload',e=>{if(dirty||job){e.preventDefault();e.returnValue=''}});
+ function update(next,undo=true){
+  if(loading)throw Error('Дождитесь загрузки записи.');
+  if(undo){history.push(p);if(history.length>16)history.shift()}
+  p=next;persist();render(true);
+ }
+ function roster(){
+  const teams=options.rosters(),all=p?.marks||[];
+  const hints=(id,values)=>$(id).replaceChildren(...Array.from(new Set(values.filter(Boolean)),s=>new Option(s,s)));
+  hints('Teams',[...new Set(teams.map(t=>t.team)),...all.map(m=>m.team)]);
+  const name=$('Team').value;
+  hints('Names',[...teams.filter(t=>!name||t.team===name).flatMap(t=>t.players.map(x=>x.trim())),...all.filter(m=>!name||m.team===name).map(m=>m.player)]);
+ }
+ $('Team').oninput=roster;
+ const demoMarks=()=>[1000,3600,5300,7500].map((at,i)=>({id:'demo:'+i,at,source:'Учебная',skill:R.SKILLS[i],team:i?'Синие':'Белые',player:'№'+(i||1),set:1,rally:1,grade:['+','+','#','#'][i],note:['Подача в глубину','Выход под мяч','Передача к сетке','Атака по диагонали'][i]}));
+ function probe(src){
+  return new Promise((resolve,reject)=>{
+   const el=document.createElement('video');el.preload='metadata';el.playsInline=true;el.muted=true;
+   let seeking=false;
+   const done=(duration=0)=>{
+    clearTimeout(timer);el.onerror=el.onloadedmetadata=el.ondurationchange=el.onseeked=null;
+    el.removeAttribute('src');el.load();
+    if(duration>0)resolve(Math.round(duration*1000));
+    else reject(Error('Не удалось прочитать видео. Попробуйте MP4 с кодеком H.264 или WebM.'));
+   };
+   const timer=setTimeout(()=>done(),18000);
+   el.onerror=()=>done();
+   el.onloadedmetadata=el.onseeked=el.ondurationchange=()=>{
+    if(!el.videoWidth||!el.videoHeight||el.readyState<1)return;
+    if(Number.isFinite(el.duration))done(el.duration);
+    else if(!seeking&&el.duration===Infinity){seeking=true;el.currentTime=1e8}
+   };
+   el.src=src;
+  });
+ }
+ async function example(){
+  const exts=v.canPlayType('video/mp4; codecs="avc1.42E01E"')?['mp4','webm']:['webm','mp4'];
+  for(const ext of exts){
+   try{
+    const name='review-demo.'+ext,res=await fetch('./'+name);
+    if(!res.ok||/text\/html/i.test(res.headers.get('content-type')))continue;
+    const demo=new File([await res.blob()],name,{type:'video/'+ext});
+    const src=URL.createObjectURL(demo);
+    try{await probe(src);return demo}finally{URL.revokeObjectURL(src)}
+   }catch{}
+  }
+  throw Error('Учебный ролик недоступен. Проверьте подключение или выберите запись с устройства.');
+ }
+ function buttons(){
+  for(const id of ['Choose','FromLive','Pick','Example'])$(id).disabled=loading||!!job;
+  $('FromLive').hidden=!options.liveFile()||options.liveFile()===file;
+  $('ToLive').hidden=options.liveFile()===file;
+  $('Editor').inert=loading;
+ }
+ async function open(input,demo=false){
+  if(loading||job||(!input&&!demo))return;
+  loading=true;buttons();stop();notice('Проверяю запись…');
+  let fresh;
+  try{
+   await tail;
+   if(dirty&&!confirm('Разметка не сохранена. Перед сменой записи скачайте JSON. Всё равно продолжить?')){notice('Смена записи отменена.');return}
+   const chosen=demo?await example():input;
+   if(!chosen.size)throw Error('Пустой видеофайл.');
+   fresh=URL.createObjectURL(chosen);
+   const [duration,fingerprint]=await Promise.all([probe(fresh),options.fingerprint(chosen)]);
+   const media={duration,fingerprint,size:chosen.size};
+   let loaded={project:R.project(media,[]),revision:0},storageError='';
+   try{loaded=await R.storage(indexedDB,media)}catch(e){storageError=e.message}
+   const seed=demo&&!loaded.revision&&!storageError;
+   const project=seed?R.project(media,demoMarks()):loaded.project;
+   const old=url;file=chosen;url=fresh;fresh=null;p=project;revision=loaded.revision;history=[];dirty=false;selected='';
+   v.src=url;v.preload='auto';v.load();if(old)URL.revokeObjectURL(old);
+   $('Welcome').hidden=true;$('Editor').hidden=false;
+   say('FileName',(demo?'Учебный розыгрыш':file.name)+' · '+R.clock(duration));
+   $('Choose').hidden=false;say('Clock',R.clock(0));say('RenderStatus','');
+   for(const id of ['Team','PlayerName','Grade','Note'])$(id).value='';
+   $('Set').value='0';$('Star').checked=false;$('Sound').checked=false;
+   resetFilters();render(true);
+   if(seed)persist();else safe(storageError?'Автосохранение недоступно. Скачайте JSON.':revision?'Восстановлено меток · '+p.marks.length:'Метки будут сохраняться на этом устройстве.');
+   notice(storageError?'Локальная разметка недоступна. '+storageError:'',!!storageError);
+  }catch(e){notice(e.message,true)}
+  finally{if(fresh)URL.revokeObjectURL(fresh);loading=false;buttons()}
+ }
+ click('Pick',()=>$('File').click());click('Choose',()=>$('File').click());
+ click('Example',()=>open(null,true));click('FromLive',()=>open(options.liveFile()));
+ click('ToLive',()=>{if(!job)options.toLive(file);else notice('Дождитесь конца экспорта.',true)});
+ $('File').onchange=e=>{const f=e.target.files[0];e.target.value='';open(f)};
+ const pane=document.getElementById('reviewPane');
+ for(const ev of ['dragenter','dragover','dragleave','drop'])pane.addEventListener(ev,e=>{
+  e.preventDefault();$('Drop').classList.toggle('over',ev==='dragenter'||ev==='dragover');
+  if(ev==='drop'&&!pane.querySelector('dialog[open]'))open(e.dataTransfer.files[0]);
+ });
+ function stop(){
+  queue=null;cancelAnimationFrame(watchFrame);$('Stop').hidden=$('EndQueue').hidden=true;v.pause();
+ }
+ const play=()=>v.play().catch(e=>{if(e.name!=='AbortError'){stop();notice('Не удалось начать просмотр. '+e.message,true)}});
+ function seek(at){stop();v.currentTime=Math.max(0,Math.min(at,p.media.duration/1000))}
+ function toggle(){if(v.paused){if(v.ended)v.currentTime=0;play()}else v.pause()}
+ function tick(){
+  if(!queue)return;
+  if(!v.seeking&&(v.ended||v.currentTime>=queue[0].end)){
+   queue.shift();if(!queue.length){stop();return}
+   v.currentTime=queue[0].start;play();
+  }
+  if(queue&&!v.paused)watchFrame=requestAnimationFrame(tick);
+ }
+ function watch(clips){
+  if(!clips.length)return;
+  stop();queue=clips.slice();$('Stop').hidden=$('EndQueue').hidden=false;
+  v.currentTime=queue[0].start;play();$('PlayerBox').scrollIntoView({block:'nearest'});
+ }
+ v.addEventListener('loadedmetadata',()=>{v.playbackRate=Number($('Speed').value);if(v.duration===Infinity){
+   const currentSrc=v.src;
+   v.addEventListener('seeked',()=>{if(currentSrc===v.src)v.currentTime=0},{once:true});v.currentTime=p.media.duration/1000
+  }});
+ v.addEventListener('error',()=>{stop();notice('Браузер не смог воспроизвести эту запись. Откройте MP4 H.264 или WebM.',true)});
+ v.onplay=()=>{say('Play','Пауза');cancelAnimationFrame(watchFrame);watchFrame=requestAnimationFrame(tick)};
+ v.onpause=()=>{say('Play','Пуск');cancelAnimationFrame(watchFrame)};
+ v.onended=tick;
+ v.ontimeupdate=()=>{if(p){say('Clock',R.clock(v.currentTime*1000));$('Timeline').style.setProperty('--pos',(v.currentTime*100000/p.media.duration)+'%')}};
+ $('Speed').onchange=()=>{v.playbackRate=Number($('Speed').value)};
+ for(const [id,diff] of [['Back',-5],['Next',5],['StepBack',-.04],['StepNext',.04]])click(id,()=>seek(v.currentTime+diff));
+ click('Play',toggle);click('Watch',()=>watch(plan.clips));click('Stop',stop);click('EndQueue',stop);
+ function cue(direction){
+  if(!filtered.length)return;
+  const at=ms(),i=filtered.findIndex(m=>m.id===selected&&Math.abs(m.at-at)<60);
+  const target=i>=0?filtered[i+direction]:direction===1?filtered.find(m=>m.at>at):filtered.findLast(m=>m.at<at);
+  locate(target||(direction===1?filtered[0]:filtered.at(-1)),false);
+ }
+ click('PrevCue',()=>cue(-1));click('NextCue',()=>cue(1));
+ function add(skill){
+  try{
+   if(loading||v.readyState<1)throw Error('Дождитесь открытия видео.');
+   const m=R.mark({id:'m'+crypto.randomUUID(),skill,at:ms(),team:$('Team').value,player:$('PlayerName').value,grade:$('Grade').value,set:+$('Set').value,star:$('Star').checked,note:$('Note').value},p.media.duration);
+   selected=m.id;update(R.project(p.media,[...p.marks,m]));
+   $('Note').value='';$('Grade').value='';$('Star').checked=false;
+   notice(skill+' · '+R.clock(m.at)+(filtered.some(x=>x.id===m.id)?'':' · метка скрыта фильтром'));
+  }catch(e){notice(e.message,true)}
+ }
+ R.SKILLS.slice(0,7).forEach((s,i)=>$('Skills').append(button((i<6?i+1+'  ':'')+s,()=>add(s))));
+ click('NoteMark',()=>add('Заметка'));
+ click('Undo',()=>{if(history.length){selected='';update(history.pop(),false);notice('Последнее изменение отменено.')}});
+ document.addEventListener('keydown',e=>{
+  if(!active||!p||loading||e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey||document.querySelector('dialog[open]')||e.target.closest?.('input,textarea,select,video,[contenteditable]'))return;
+  if(e.code==='Space'&&e.target.closest?.('button,summary,a'))return;
+  const keys=['ArrowRight','ArrowLeft','Space','KeyM','KeyJ','KeyL','Digit1','Digit2','Digit3','Digit4','Digit5','Digit6'];
+  if(!keys.includes(e.code))return;
+  e.preventDefault();if(e.repeat&&!e.code.startsWith('Arrow'))return;
+  if(e.code==='KeyJ'||e.code==='KeyL')cue(e.code==='KeyJ'?-1:1);else if(e.code==='Space')toggle();else if(e.code.startsWith('Arrow'))seek(v.currentTime+(e.shiftKey ? .04 : 5)*(e.code==='ArrowRight'?1:-1));
+  else add(e.code==='KeyM'?'Заметка':R.SKILLS[Number(e.code.slice(-1))-1]);
+ });
+ // Filtering never removes a mark from the project or JSON backup.
+ const filters=['FilterGrade','FilterSkill','FilterSet','FilterTeam','FilterPlayer','Search'];
+ function resetFilters(){
+  for(const name of filters)$(name).value='';
+  $('FilterStar').checked=false;page=0;
+ }
+ for(const id of [...filters,'FilterStar'])$(id).addEventListener('input',()=>{page=0;render()});
+ click('ResetFilters',()=>{resetFilters();render()});
+ click('PageNext',()=>{page++;render()});click('PageBack',()=>{page--;render()});
+ $('Join').onchange=$('Sound').onchange=()=>render();
+ function draw(){
+  const c=$('Timeline'),ctx=c.getContext('2d'),x=t=>c.width*t/p.media.duration;
+  ctx.clearRect(0,0,c.width,c.height);
+  ctx.fillStyle='#86b6e0';ctx.fillRect(0,22,c.width,1);
+  for(const m of filtered){
+   ctx.fillStyle=m.id===selected?'#fff':m.star?'#ffcd37':'#80ddfa';
+   ctx.fillRect(Math.min(c.width-3,x(m.at)),m.id===selected?1:7,3,m.id===selected?43:31);
+  }
+  ctx.fillStyle='#3398ff66';
+  for(const c1 of plan.clips)ctx.fillRect(x(c1.start*1000),39,x((c1.end-c1.start)*1000),5);
+ }
+ $('Timeline').onclick=e=>{
+  const box=e.currentTarget.getBoundingClientRect(),at=(e.clientX-box.left)*p.media.duration/box.width;
+  const near=filtered.reduce((a,m)=>Math.abs(at-m.at)<(a?Math.abs(at-a.at):12*p.media.duration/box.width)?m:a,null);
+  if(near)locate(near,false);else seek(at/1000);
+ };
+ function locate(m,scroll=true){
+  selected=m.id;seek(m.at/1000);page=Math.max(0,Math.floor(filtered.indexOf(m)/25));render();
+  if(scroll)$('PlayerBox').scrollIntoView({block:'nearest'});
+ }
+ function item(m){
+  const row=document.createElement('div');row.className='rv-item'+(selected===m.id?' rv-selected':'');row.dataset.id=m.id;
+  const clock=button(R.clock(m.at),()=>locate(m));clock.className='rv-stamp';
+  const info=document.createElement('div'),title=document.createElement('strong'),meta=document.createElement('small');
+  title.textContent=[m.skill,m.grade,m.code,m.team,m.player].filter(Boolean).join(' · ');
+  meta.textContent=[m.source,m.set?'Партия '+m.set:'',m.rally?'Розыгрыш '+m.rally:'',R.clock(m.start)+' – '+R.clock(m.end)].filter(Boolean).join(' · ');
+  info.append(title,meta);
+  if(m.note){const n=document.createElement('div');n.textContent=m.note;info.append(n)}
+  const star=button(m.star?'★':'☆',()=>{update(R.project(p.media,p.marks.map(x=>m.id===x.id?{...x,star:!x.star}:x)))});
+  star.className='rv-fav';star.setAttribute('aria-pressed',String(m.star));star.setAttribute('aria-label',(m.star?'Убрать из избранного ':'В избранное ')+R.clock(m.at));
+  const controls=document.createElement('div');controls.className='rv-buttons';
+  controls.append(star,button('Смотреть',()=>{selected=m.id;render();watch(R.plan([m]).clips)}),button('Изменить',()=>edit(m)));
+  row.append(clock,info,controls);return row;
+ }
+ function render(changed=false){
+  if(changed){
+   roster();
+   const values=key=>[...new Set(p.marks.map(m=>m[key]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ru',{numeric:true}));
+   choices('FilterTeam',values('team'),'Все команды');choices('FilterPlayer',values('player'),'Все игроки');
+   $('Undo').disabled=!history.length;
+  }
+  filtered=R.filter(p.marks,{query:$('Search').value,star:$('FilterStar').checked,set:$('FilterSet').value,skill:$('FilterSkill').value,grade:$('FilterGrade').value,team:$('FilterTeam').value,player:$('FilterPlayer').value});
+  plan=R.plan(filtered,$('Join').checked);
+  const pages=Math.ceil(filtered.length/25);
+  if(changed&&selected){const idx=filtered.findIndex(x=>x.id===selected);if(idx>=0)page=Math.floor(idx/25)}
+  page=Math.max(0,Math.min(pages-1,page));
+  say('Count',filtered.length+' из '+p.marks.length);
+  $('List').replaceChildren(...filtered.slice(page*25,(page+1)*25).map(item));
+  if(!filtered.length)say('List',p.marks.length?'Нет подходящих эпизодов. Измените фильтры.':'Во время просмотра нажмите на элемент или «Отметить без элемента».');
+  $('Pages').hidden=pages<2;say('PageLabel',(page+1)+' / '+pages);$('PageBack').disabled=!page;$('PageNext').disabled=page>=pages-1;
+  const idx=filtered.findIndex(x=>x.id===selected),cue=filtered[idx];
+  $('PrevCue').disabled=$('NextCue').disabled=!filtered.length;
+  say('CueLabel',cue?[(idx+1)+'/'+filtered.length,R.clock(cue.at),cue.skill,cue.player,cue.grade].filter(Boolean).join(' · '):'Метки · '+filtered.length);
+  const groups=R.breakdown(filtered);
+  $('ScoreRows').replaceChildren(...groups.map(group=>{
+   const tr=document.createElement('tr');
+   for(const value of [group.skill,group.total,group.total-group.graded,...group.grades,group.starred]){
+    const cell=document.createElement('td');cell.textContent=value;tr.append(cell);
+   }
+   return tr;
+  }));
+  $('Summary').hidden=!filtered.length;
+  say('Stats',groups.map(row=>row.skill+' '+row.total).join('  ·  '));
+  draw();
+  const formats=V.formats({includeAudio:$('Sound').checked});
+  choices('Format',formats,formats.length?null:'Нет формата');
+  for(const opt of $('Format').options)if(opt.value)opt.textContent=opt.value.toUpperCase();
+  $('Format').disabled=!!job||!formats.length;$('Sound').disabled=!!job;
+  const warning=formats.length?'':$('Sound').checked?' Браузер не поддерживает монтаж со звуком. Снимите флажок.':' В этом браузере доступен только монтажный CSV.';
+  say('Plan','Фрагментов · '+plan.clips.length+'   /   '+R.clock(plan.total*1000)+(plan.reason?'   '+plan.reason:'')+warning);
+  $('Csv').disabled=$('Watch').disabled=!filtered.length;$('Export').disabled=!!job||!plan.ready||!formats.length;
+ }
+ let editing=null;
+ function edit(m){
+  stop();editing=m;
+  for(const key of ['Skill','Team','Player','Grade','Set','Code','Note'])$('Edit'+key).value=m[key.toLowerCase()];
+  for(const key of ['Start','At','End']){$('Edit'+key).value=m[key.toLowerCase()]/1000;$('Edit'+key).max=p.media.duration/1000}
+  $('EditStar').checked=m.star;say('EditStatus','');$('EditDialog').showModal();
+ }
+ click('EditCancel',()=>$('EditDialog').close());
+ click('Remove',()=>{
+  selected='';update(R.project(p.media,p.marks.filter(m=>m.id!==editing.id)));
+  $('EditDialog').close();notice('Метка удалена. Её можно вернуть кнопкой «Отменить».');
+ });
+ $('EditForm').onsubmit=e=>{
+  e.preventDefault();
+  try{
+   const next={...editing,set:+$('EditSet').value,star:$('EditStar').checked};
+   for(const key of ['Skill','Team','Player','Grade','Code','Note'])next[key.toLowerCase()]=$('Edit'+key).value;
+   for(const key of ['Start','At','End'])next[key.toLowerCase()]=Math.round($('Edit'+key).valueAsNumber*1000);
+   selected=next.id;update(R.project(p.media,p.marks.map(m=>m.id===next.id?next:m)));
+   $('EditDialog').close();notice('Эпизод изменён · '+R.clock(next.at));
+  }catch(e){say('EditStatus',e.message)}
+ };
+ click('SaveJson',()=>options.downloadText(filename()+'-разметка.json',JSON.stringify(p),'application/json'));
+ click('LoadJson',()=>$('JsonFile').click());
+ $('JsonFile').onchange=async e=>{
+  const f=e.target.files[0],source=file;e.target.value='';if(!f)return;
+  try{
+   if(f.size>R.MAX_BYTES)throw Error('Размер разметки превышает 16 МиБ.');
+   const raw=await f.text();
+   if(source!==file||loading)throw Error('Запись сменилась. Выберите JSON повторно.');
+   const result=R.merge(p,R.parse(raw,p.media));
+   if(result.added){resetFilters();update(result.project)}
+   notice('Добавлено · '+result.added+'   Уже есть · '+result.duplicates);
+  }catch(err){notice(err.message,true)}
+ };
+ click('Csv',()=>options.downloadText(filename()+'-эпизоды.csv',R.csv(filtered),'text/csv;charset=utf-8'));
+ click('Abort',()=>job?.abort());
+ click('Export',async()=>{
+  if(job||loading||!plan.ready)return;
+  const format=$('Format').value,includeAudio=$('Sound').checked,clips=plan.clips;
+  stop();job=new AbortController();buttons();render();
+  $('Progress').hidden=$('Abort').hidden=false;$('Progress').value=0;
+  say('RenderStatus','Монтирую подборку. Оставьте вкладку открытой.');
+  try{
+   const out=await V.render(file,clips,{signal:job.signal,includeAudio,format,onProgress:f=>{$('Progress').value=f}});
+   if(!job.signal.aborted){
+    options.downloadBlob(filename()+'-монтаж.'+out.extension,out.blob);
+    say('RenderStatus','Монтаж готов · '+out.extension.toUpperCase()+(out.audio?' со звуком':' без звука')+' · '+(out.blob.size/1048576).toFixed(1)+' МБ');
+   }
+  }catch(e){say('RenderStatus',job.signal.aborted?'Экспорт отменён.':'Не удалось собрать клип. '+e.message+' Можно скачать CSV.')}
+  finally{job=null;$('Progress').hidden=$('Abort').hidden=true;buttons();render()}
+ });
+ // Only explicit timestamps are imported. Keep a preview and bind it to the
+ // selected file, calibration and filters before committing the change.
+ let imported=[],prepared=null,request=0;
+ const sliced=()=>imported.filter(m=>!$('ImportSet').value||m.set===+$('ImportSet').value);
+ const first=()=>sliced().find(m=>Number.isFinite(m.time));
+ function preview(){
+  const rows=sliced();prepared=null;$('ImportApply').disabled=true;$('Sync').disabled=!first();
+  if(!imported.length){say('ImportStatus',$('ImportSource').value==='dvw'?'Выберите DVW с отметками времени.':'В текущем матче пока нет завершённых розыгрышей.');return}
+  try{
+   if(!$('Shift').validity.valid||!Number.isFinite($('Shift').valueAsNumber))throw Error('Проверьте сдвиг времени.');
+   const candidate=R.transfer(p,rows,Math.round($('Shift').valueAsNumber*1000));
+   prepared=candidate;$('ImportApply').disabled=!candidate.added;
+   say('ImportStatus','Касаний '+rows.length+' · добавится '+candidate.added+' · без времени '+candidate.missing+' · вне записи '+candidate.outside+' · уже есть '+candidate.duplicates);
+  }catch(e){say('ImportStatus',e.message)}
+ }
+ async function sourceRows(){
+  const id=++request,isDvw=$('ImportSource').value==='dvw';
+  $('DvwBox').hidden=!isDvw;imported=[];say('DvwInfo','');say('Calibration','');preview();
+  try{
+   if(!isDvw){
+    const live=options.live(file);
+    imported=live.rows;say('Calibration',live.calibrated?'Используется синхронизация камеры из LIVE.':'Используется время протокола. Проверьте сдвиг относительно записи.');
+   }else{
+    const f=$('DvwFile').files[0];if(!f)return;
+    if(f.size>window.ScoutDvwPreview.LIMITS.maxBytes)throw Error('Файл DVW больше 4 МиБ.');
+    say('DvwInfo','Чтение протокола…');
+    const data=await f.arrayBuffer();if(id!==request)return;
+    const D=window.ScoutDvwAnalysis,report=D.build(data,{encoding:$('DvwEncoding').value});
+    const digest=await crypto.subtle.digest('SHA-256',data);if(id!==request)return;
+    const key=Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('');
+    imported=R.dvwRows(report,D.skills).map(m=>({...m,id:m.id+':'+key}));
+    say('DvwInfo',report.teams.join(' — '));say('Calibration','Время из файла DVW. Если запись начинается позже, задайте отрицательный сдвиг.');
+   }
+   preview();
+  }catch(e){
+   if(request!==id)return;
+   say('DvwInfo','');say('ImportStatus',(isDvw?'Не удалось прочитать DVW. Проверьте кодировку и итоговый счёт. ':'')+e.message+(e.line?' · строка '+e.line:''));
+  }
+ }
+ click('Protocol',()=>{
+  stop();$('ImportSet').value='';$('Shift').value=0;$('DvwFile').value='';$('ImportSource').value='live';$('ImportDialog').showModal();sourceRows();
+ });
+ $('ImportSource').onchange=()=>{$('Shift').value=0;sourceRows()};
+ $('DvwFile').onchange=$('DvwEncoding').onchange=sourceRows;
+ $('Shift').oninput=$('ImportSet').onchange=preview;
+ click('Sync',()=>{if(first()){$('Shift').value=(ms()-Math.round(first().time*1000))/1000;preview()}});
+ $('ImportDialog').onclose=()=>{request++;prepared=null;imported=[];$('DvwFile').value=''};
+ click('ImportCancel',()=>$('ImportDialog').close());
+ click('ImportApply',()=>{
+  if(!prepared?.added)return;
+  resetFilters();selected='';update(prepared.project);notice('Из протокола добавлено эпизодов · '+prepared.added);
+  $('ImportDialog').close();
+ });
+ const canvas=$('Canvas'),ctx=canvas.getContext('2d'),base=document.createElement('canvas');
+ let arrows=[],start=null,stamp='';
+ const pos=e=>{const box=canvas.getBoundingClientRect();return [(e.clientX-box.left)*canvas.width/box.width,(e.clientY-box.top)*canvas.height/box.height]};
+ function paint(extra){
+  ctx.drawImage(base,0,0);
+  for(const [a,b,color] of extra?[...arrows,extra]:arrows){
+   const angle=Math.atan2(b[1]-a[1],b[0]-a[0]),length=Math.max(10,canvas.width*.025);
+   ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);
+   for(const side of [-.54,.54]){ctx.moveTo(...b);ctx.lineTo(b[0]-length*Math.cos(angle+side),b[1]-length*Math.sin(angle+side))}
+   ctx.lineCap=ctx.lineJoin='round';ctx.lineWidth=Math.max(2,canvas.width*.005)+3;ctx.strokeStyle='#071a35bb';ctx.stroke();
+   ctx.lineWidth-=3;ctx.strokeStyle=color;ctx.stroke();
+  }
+  $('ArrowUndo').disabled=!arrows.length;
+ }
+ click('Frame',()=>{
+  stop();if(v.readyState<2||v.seeking){notice('Дождитесь загрузки кадра.',true);return}
+  const scale=Math.min(1,1920/Math.max(v.videoWidth,v.videoHeight));
+  base.width=canvas.width=Math.round(v.videoWidth*scale);base.height=canvas.height=Math.round(v.videoHeight*scale);
+  stamp=R.clock(ms());base.getContext('2d').drawImage(v,0,0,canvas.width,canvas.height);
+  start=null;arrows=[];paint();say('FrameStatus','');say('FrameTitle','Кадр · '+stamp);$('FrameDialog').showModal();
+ });
+ canvas.onpointerdown=e=>{if(!e.isPrimary||e.button!==0)return;canvas.setPointerCapture(e.pointerId);start=pos(e)};
+ canvas.onpointermove=e=>{if(start&&e.isPrimary)paint([start,pos(e),$('Ink').value])};
+ canvas.onpointerup=e=>{
+  if(start&&e.isPrimary){
+   const end=pos(e);if(Math.hypot(end[0]-start[0],end[1]-start[1])>3)arrows.push([start,end,$('Ink').value]);
+   start=null;paint();
+  }
+ };
+ canvas.onpointercancel=()=>{start=null;paint()};
+ click('ArrowUndo',()=>{arrows.pop();paint()});
+ click('Png',()=>{
+  const name=filename()+'-'+stamp.replaceAll(':','-')+'.png';
+  canvas.toBlob(b=>{if(b)options.downloadBlob(name,b);else say('FrameStatus','Не удалось сохранить кадр.')},'image/png');
+ });
+ click('FrameClose',()=>$('FrameDialog').close());
+ $('FrameDialog').onclose=()=>{base.width=canvas.width=1;arrows=[];start=null};
+ return {open,active(on){active=on;if(on){buttons();roster()}else stop()}};
+};
+
 </script><script>
 (async()=>{'use strict';const D=window.ScoutDurable,E=window.ScoutEngine, $=id=>document.getElementById(id), key='scout-rebuild-live-v1',skills=['Подача','Приём','Передача','Атака','Блок','Защита'],qualities=['++','+','!','/','-','='],zones=['1','6','5','4','3','2'],targetZones=['1','2','3','4','5','6','7','8','9','стык 1/6','стык 5/6','стык 2/3','стык 3/4','стык 4/7','стык 3/8','стык 2/9','стык 7/8','стык 8/9'],L={a:{'1':'A1','6':'A6','5':'A5','4':'A4','3':'A3','2':'A2'},b:{'1':'B1','6':'B6','5':'B5','4':'B4','3':'B3','2':'B2'}},rosters={a:[...Object.values(L.a).map(id=>({id,role:'field'})),{id:'LA',role:'libero'},{id:'A7',role:'field'}],b:[...Object.values(L.b).map(id=>({id,role:'field'})),{id:'LB',role:'libero'},{id:'B7',role:'field'}]};
 const eventHistory=window.ScoutEventHistory(32);const historyState=()=>({match,draft});
@@ -2364,7 +3202,7 @@ function renderMap(){
  $('mapPoints').replaceChildren();let drawn=0;
  const mark=(point,color)=>{if(!point||!Number.isFinite(point.x)||!Number.isFinite(point.y))return;const el=document.createElementNS('http://www.w3.org/2000/svg','circle');el.setAttribute('cx',String(point.x*300));el.setAttribute('cy',String(point.y*450));el.setAttribute('r','7');el.setAttribute('fill',color);$('mapPoints').append(el);drawn++};
  if(plot==='heat'){const bins=Array(24).fill(0);for(const c of contacts){const pt=c.target;if(!pt||!Number.isFinite(pt.x)||!Number.isFinite(pt.y)||pt.x<0||pt.x>1||pt.y<0||pt.y>1)continue;const col=Math.min(3,Math.floor(pt.x*4)),row=Math.min(5,Math.floor(pt.y*6));bins[row*4+col]++;drawn++}const max=Math.max(1,...bins);for(let i=0;i<bins.length;i++){if(!bins[i])continue;const col=i%4,row=Math.floor(i/4),rect=document.createElementNS('http://www.w3.org/2000/svg','rect'),label=document.createElementNS('http://www.w3.org/2000/svg','text');for(const [k,v] of Object.entries({x:col*75,y:row*75,width:75,height:75,fill:'#b91c1c',opacity:0.15+0.65*bins[i]/max}))rect.setAttribute(k,String(v));for(const [k,v] of Object.entries({x:col*75+37.5,y:row*75+42,'text-anchor':'middle','font-size':18,'font-weight':700,fill:'#10263e'}))label.setAttribute(k,String(v));label.textContent=String(bins[i]);$('mapPoints').append(rect,label)}}else for(const c of contacts){const color=c.result==='point'?'#108548':c.result==='error'?'#cc3040':'#1d6dd1';if(plot==='routes'&&c.origin&&c.target){const line=document.createElementNS('http://www.w3.org/2000/svg','line');for(const [key,value] of Object.entries({x1:c.origin.x*300,y1:c.origin.y*450,x2:c.target.x*300,y2:c.target.y*450}))line.setAttribute(key,String(value));line.setAttribute('stroke',color);line.setAttribute('stroke-width','2');line.setAttribute('opacity','.45');$('mapPoints').append(line)}if(plot==='origin')mark(c.origin,color);else if(plot==='routes'){mark(c.origin,color);mark(c.target,color)}else mark(c.target,color)}
- $('mapInfo').textContent=team(side)+' · '+skill+' · событий '+contacts.length+' · точек '+drawn+(drawn?'':' — точные координаты не указаны');renderProFullMap();
+ $('mapInfo').textContent=team(side)+' · '+skill+' · событий '+contacts.length+' · точек на половине поля '+drawn+(drawn||!contacts.length?'':contacts.some(c=>c.courtOrigin||c.courtTarget)?' · координаты есть в разделе «Полная площадка»':' · для этого режима нет координат');renderProFullMap();
 }
 function readPointInputs(prefix){const read=(x,y)=>{const a=$(prefix+x).value,b=$(prefix+y).value;if(!a&&!b)return null;if(!a||!b||![Number(a),Number(b)].every(n=>Number.isFinite(n)&&n>=0&&n<=1))throw Error('Укажите обе координаты в диапазоне от 0 до 1.');return {x:Number(a),y:Number(b)}};return {origin:read('OriginX','OriginY'),target:read('TargetX','TargetY')}}
 function putPointInputs(prefix,points){for(const [role,part] of [['origin','Origin'],['target','Target']])for(const axis of ['X','Y'])$(prefix+part+axis).value=points[role]?.[axis.toLowerCase()]??''}
@@ -2387,7 +3225,7 @@ function renderPointDraft(){
 }
 function updateConnectionStatus(){updateSaveState()};
 window.addEventListener('online',()=>{updateConnectionStatus();cloudRetryAt=0;cloudProbeTried=false;updateCloudControls();scheduleCloudAuto()});window.addEventListener('offline',()=>{updateConnectionStatus();updateCloudControls()});updateConnectionStatus();
-if('serviceWorker' in navigator&&(location.protocol==='https:'||['localhost','127.0.0.1'].includes(location.hostname)))navigator.serviceWorker.register('./sw-p6-0.js',{updateViaCache:'none'}).catch(()=>{});
+if('serviceWorker' in navigator&&(location.protocol==='https:'||['localhost','127.0.0.1'].includes(location.hostname)))navigator.serviceWorker.register('./sw-p6-1.js',{updateViaCache:'none'}).catch(()=>{});
 const archiveKey=key+'-match-archive-v1';let archive=[],archiveRaw=null,archiveError='';
 try{archiveRaw=localStorage.getItem(archiveKey);const stored=JSON.parse(archiveRaw);if(archiveRaw!==null&&(!Array.isArray(stored)||stored.some(e=>!e||!e.match||!e.id||!e.teamNames)))throw Error('Повреждён архив');if(Array.isArray(stored))archive=stored}catch(e){archiveError=e.message}
 function writeArchive(next){assertWriter();if(archiveError||localStorage.getItem(archiveKey)!==archiveRaw)throw Error('Архив не изменён: '+(archiveError||'обнаружена более новая копия; обновите страницу'));const raw=JSON.stringify(next);try{localStorage.setItem(archiveKey,raw)}catch(e){if(isQuotaError(e))throw Error('Архив этого браузера заполнен ('+archive.length+' матчей, ≈'+formatBytes(archiveBytes())+'). Скачайте архив JSON и удалите старые матчи в разделе «Мои матчи», затем повторите. Текущий матч не изменён.');throw e}archiveRaw=raw;archive=next}
@@ -2409,13 +3247,13 @@ refreshArchive();
 function updateWriterNotice(){const el=$('writerNotice');el.hidden=writerState==='writer'&&!loadError&&!legacyConflict&&!writeFailure;el.textContent=loadError?'Сохранённые данные не изменены. Ошибка: '+loadError+' — выгрузите исходные версии.':legacyConflict?'Обнаружены разные версии сохранения. Запись заблокирована до выбора копии.':writeFailure?'Запись не подтверждена: '+writeFailure.message+'. Выгрузите текущую и подтверждённую копии.':writerState==='pending'?'Проверка права записи…':'Режим просмотра: другая вкладка ведёт матч или безопасная запись недоступна.';$('recoveryPanel').hidden=!(legacyConflict||loadError||writeFailure);$('keepCurrentMatch').disabled=!lockOwned||!legacyConflict||!!loadError||!!writeFailure||pendingCount>0;updateSaveState()}
 function updateBackupState(){const snapshot=lastConfirmed,set=snapshot?.match.sets.at(-1);if(set&&backupSet!==set){backupSet=set;backupFinished=E.derive(set).finished}const finished=!!set&&backupFinished;const current=!!snapshot&&!pendingCount&&!writeFailure&&!loadError;$('backupConfirmed').disabled=!snapshot||restoringWorkspace;$('backupAll').disabled=!snapshot||restoringWorkspace;$('restoreAll').disabled=writerState!=='writer'||pendingCount>0||restoringWorkspace||!!writeFailure||!!loadError||!!legacyConflict;$('backupNotice').textContent=restoringWorkspace?'Восстановление пакета ещё не завершено. Не закрывайте страницу.':!snapshot?'Нет подтверждённой копии.':pendingCount||writeFailure||loadError?'Доступна последняя подтверждённая ревизия '+snapshot.revision+'. Новые действия могут отсутствовать.':finished&&exportedRevision!==snapshot.revision?'Партия завершена. Скачайте подтверждённую копию и сохраните её вне браузера.':exportedRevision===snapshot.revision?'Выгрузка ревизии '+snapshot.revision+' запрошена. Проверьте файл в загрузках.':'Последняя подтверждённая ревизия '+snapshot.revision+'. Рекомендуется копия после каждой партии.';const due=current&&finished&&exportedRevision!==snapshot.revision;$('backupPanel').classList.toggle('backup-due',due);$('backupPanel').querySelector('summary').textContent=due?'Партия завершена — скачайте резервную копию':'Резервная копия вне браузера';}
 function updateEventHistoryControls(){const blocked=writerState!=='writer'||pendingCount>0||!!writeFailure||!!loadError||!!legacyConflict||restoringWorkspace;const current=historyState();$('undoEvent').disabled=$('quickUndoEvent').disabled=blocked||!eventHistory.canUndo(current);$('redoEvent').disabled=$('quickRedoEvent').disabled=blocked||!eventHistory.canRedo(current);const touch=!!draft.length;$('mobileUndo').textContent=touch?'− Касание':'↶ Действие';$('mobileUndo').setAttribute('aria-label',touch?'Удалить последнее касание черновика':'Отменить последнее игровое действие');$('mobileUndo').disabled=touch?(writerState!=='writer'||!!writeFailure||!!loadError||!!legacyConflict||restoringWorkspace||pendingCount>=32):$('undoEvent').disabled;}
-function updateSaveState(){updateEventHistoryControls();updateProControls();updateCloudControls();scheduleCloudAuto();const el=$('saveState');el.textContent=restoringWorkspace&&!writeFailure?'ВОССТАНОВЛЕНИЕ ПАКЕТА':writeFailure?'ОШИБКА записи · неподтверждённые действия не гарантированы':pendingCount?'СОХРАНЯЕТСЯ · '+pendingCount+' операций':lastConfirmed?'Сохранено · ревизия '+lastConfirmed.revision:'Нет подтверждённой транзакции';el.style.color=writeFailure?'#a21b1b':pendingCount?'#925200':'#146d50';$('connectionStatus').textContent=(navigator.onLine?'Онлайн':'Офлайн')+' · '+el.textContent;updateBackupState()}
+function updateSaveState(){updateEventHistoryControls();updateProControls();updateCloudControls();scheduleCloudAuto();const el=$('saveState');el.dataset.confirmed=String(!!lastConfirmed&&!writeFailure&&!pendingCount&&!restoringWorkspace);el.textContent=restoringWorkspace&&!writeFailure?'ВОССТАНОВЛЕНИЕ ПАКЕТА':writeFailure?'ОШИБКА записи · неподтверждённые действия не гарантированы':pendingCount?'СОХРАНЯЕТСЯ · '+pendingCount+' операций':lastConfirmed?'Сохранено · ревизия '+lastConfirmed.revision:'Нет подтверждённой транзакции';el.style.color=writeFailure?'#a21b1b':pendingCount?'#925200':'#146d50';$('connectionStatus').textContent=(navigator.onLine?'Онлайн':'Офлайн')+' · '+el.textContent;updateBackupState()}
 function detectLegacyConflict(){if(!D.sameLegacy(legacyBaseline,D.readLegacy(localStorage))){legacyConflict=true;writerState='conflict';updateWriterNotice();return true}return legacyConflict}
 function assertWriter(){if(restoringWorkspace||durableRecord?.restore)throw Error('Восстановление пакета не завершено');if(writerState!=='writer'||loadError||writeFailure||legacyConflict)throw Error('Запись заблокирована: '+(loadError||writeFailure?.message||'проверьте версии и вкладки'));if(detectLegacyConflict())throw Error('Обнаружена запись старой версии. Обе копии сохранены.');if(pendingCount>=32)throw Error('Сохранение ещё выполняется. Дождитесь подтверждения.')}
 function makeSnapshot(nextMatch,nextDraft,revision){return {schema:1,revision,match:nextMatch,draft:nextDraft,eventHistory:eventHistory.pack({match:nextMatch,draft:nextDraft}),cloud:cloudLink,teamNames:JSON.parse(JSON.stringify(teamNames)),colorSchemes:JSON.parse(JSON.stringify(colorSchemes))}}
 function writeSnapshot(nextMatch,nextDraft){assertWriter();const summary=nextMatch!==match||!lastConfirmed&&!pendingCount?M.validateSnapshot(nextMatch):null;if(nextDraft.length){const target=nextMatch.sets.at(-1);if(nextMatch===match&&renderedMatch===match&&renderedState)E.validateDraftAtState(target,nextDraft,renderedState);else E.validateDraft(target,nextDraft)}const previous=proposedRevision||null,next=makeSnapshot(nextMatch,nextDraft,proposedRevision+1);proposedRevision=next.revision;latestProposed=next;loadedSnapshot=next;pendingCount++;updateSaveState();writeTail=writeTail.then(async()=>{if(writeFailure)throw writeFailure;if(detectLegacyConflict())throw Error('Конфликт старой версии до подтверждения');const stored=await D.commit(db,previous,next,legacyBaseline);durableRecord=stored;lastConfirmed=next;if(activeScreen==='analysis'){if($('transitionDetails').open)queueMicrotask(()=>{try{renderTransitions()}catch{$('transitionCsv').disabled=true;$('transitionStatus').textContent='Не удалось построить сводку из подтверждённых данных.'}});if($('phaseDetails').open)queueMicrotask(()=>{try{renderPhases()}catch{$('phaseCsv').disabled=$('phaseDefenseCsv').disabled=true;$('phaseStatus').textContent='Не удалось построить сводку из подтверждённых данных.'}})}if(summary){backupSet=next.match.sets.at(-1);backupFinished=summary.sets.at(-1).finished}}).catch(e=>{if(!writeFailure)writeFailure=e;writerState='conflict';updateWriterNotice()}).finally(()=>{pendingCount--;updateSaveState();if(!pendingCount&&!writeFailure&&$('message').textContent.startsWith('Ожидает подтверждения записи · '))$('message').textContent=$('message').textContent.slice('Ожидает подтверждения записи · '.length)});}
 function saveDraft(nextDraft=draft){const before=historyState(),checkpoint=eventHistory.checkpoint();eventHistory.record(before,{match,draft:nextDraft});try{writeSnapshot(match,nextDraft)}catch(e){eventHistory.rollback(checkpoint);throw e}draft=nextDraft;updateEventHistoryControls()}
-function recoveryPayload(){return {recovery:true,build:'2026-12-19-p6.0-r1',legacy:D.readLegacy(localStorage),migrationBaseline:durableRecord?.legacy||legacyBaseline,confirmed:lastConfirmed,proposed:latestProposed,archiveRaw:localStorage.getItem(archiveKey),pendingWorkspaceRestore:durableRecord?.restore||null,workspace:D.readWorkspace(localStorage)}}
+function recoveryPayload(){return {recovery:true,build:'2026-12-25-p6.1-r1',legacy:D.readLegacy(localStorage),migrationBaseline:durableRecord?.legacy||legacyBaseline,confirmed:lastConfirmed,proposed:latestProposed,archiveRaw:localStorage.getItem(archiveKey),pendingWorkspaceRestore:durableRecord?.restore||null,workspace:D.readWorkspace(localStorage)}}
 function downloadRecoveryCopy(snapshot,name){try{const payload=D.exportCopy(snapshot);M.validateSnapshot(payload);downloadText(name,JSON.stringify(payload,null,2),'application/json')}catch(e){notify('Копия недоступна: '+e.message,true)}}
 $('exportRecovery').onclick=async()=>{try{const copies=db?await D.conflicts(db):[];downloadText('scout-recovery-versions.json',JSON.stringify({...recoveryPayload(),previousConflicts:copies},null,2),'application/json')}catch(e){notify(e.message,true)}};
 $('exportConflictHistory').onclick=async()=>{try{if(!db)throw Error('Хранилище недоступно');const copies=await D.conflicts(db);downloadText('scout-conflict-history.json',JSON.stringify(copies,null,2),'application/json');notify('Сохранённых конфликтов: '+copies.length)}catch(e){notify(e.message,true)}};
@@ -2617,10 +3455,15 @@ $('import').onclick=()=>$('file').click();$('file').onchange=async()=>{const fil
 $('reset').onclick=()=>{if(confirm('Начать новый матч? Предыдущий сохранится в архиве этого браузера.')){try{archiveCurrentMatch()}catch(e){return notify('Не удалось сохранить матч перед сбросом: '+e.message,true)}pick=null;teamNames={a:'Рубеж',b:'Соперник'};prepared=null;$('lineupEditor').replaceChildren();colorSchemes={a:{field:'#ffffff',libero:'#ffc78b'},b:{field:'#ffffff',libero:'#ffc78b'}};saveColors();syncColors();persist(freshMatch(),[],'reset');clearVideo();clearSetupDraft();$('teamA').value=teamNames.a;$('teamB').value=teamNames.b;$('bestOf').value='5';$('firstServer').value='a';for(const side of ['a','b']){const rs=match.rosters?.[side]||[];$(side==='a'?'rosterA':'rosterB').value=rs.map((p,i)=>(p.number||String(i+1))+', '+(p.name||p.id)+', '+rosterRole(p)).join('\n')}setSetupCollapsed(false);updateRosterCounts();showScreen('setup');notify('Новый матч создан')}};
 document.addEventListener('keydown',e=>{if(activeScreen!=='live'||document.querySelector('dialog[open]')||e.target instanceof Element&&e.target.closest('input,select,textarea,dialog,[contenteditable]')||e.altKey)return;if(e.ctrlKey||e.metaKey){if(!e.repeat&&['z','y'].includes(e.key.toLowerCase())){const redo=e.key.toLowerCase()==='y'||e.shiftKey;$(redo?'redoEvent':'undoEvent').click();e.preventDefault()}return}if(/^[1-6]$/.test(e.key)){if(proMode&&proFocus||E.derive(m).finished||e.repeat)return;const nextSkill=skills[+e.key-1];if($('actions').children[+e.key-1]?.disabled)return;if(skill!==nextSkill){$('touchResult').value='';pointDraft={origin:null,target:null}}skill=nextSkill;if(pick){if(fastEntry)render();else addDraftContact()}else render();e.preventDefault()}else if(e.key==='Escape'&&!e.repeat&&!(proMode&&proFocus)){$('undoTouch').click()}});
 if(!loadedSnapshot&&!legacyConflict&&!loadError)try{teamNames=JSON.parse(localStorage.getItem(matchKey+'-teams'))||teamNames}catch{}$('teamA').value=teamNames.a;$('teamB').value=teamNames.b;$('bestOf').value=String(match.bestOf||5);$('firstServer').value=match.sets[0].initial.firstServer;for(const side of ['a','b']){const rs=match.rosters?.[side]||[];$(side==='a'?'rosterA':'rosterB').value=rs.map((p,i)=>(p.number||String(i+1))+', '+(p.name||p.id)+', '+rosterRole(p)).join('\n')}$('copyTesterFeedback').onclick=async()=>{const note=$('testerFeedback').value.trim();if(!note){$('testerFeedbackStatus').textContent='Сначала опишите проблему';return}const report=['Питерский Скаут — проверка Андрея','Страница: '+location.href,'Устройство: '+navigator.userAgent,'Дата: '+new Date().toISOString(),'Проблема: '+note].join('\n');try{await navigator.clipboard.writeText(report);$('testerFeedbackStatus').textContent='Отчёт скопирован. Отправьте его разработчику.'}catch(e){$('testerFeedback').value=report;$('testerFeedback').focus();$('testerFeedback').select();$('testerFeedbackStatus').textContent='Выделен текст отчёта. Скопируйте его вручную.'}};
-const screens={setup:['demoNotice','coachHelp','setup','sets'],live:['liveWorkspace'],analysis:['statsSection','mapSection','historySection','eventSearchSection','reportSection','transitionSection','phaseSection','compareSection','seasonSection'],library:['archiveSection','dvwSection','acceptanceSection']};let activeScreen='setup';
-const links={setup:[['setup','Заявки'],['sets','Партии'],['coachHelp','Инструкция']],live:[['courtSection','Игроки'],['touchSection','Касания'],['finishSection','Очки'],['subsSection','Замены'],['journalSection','События'],['videoSection','Видео']],analysis:[['statsSection','Статистика'],['eventSearchSection','Поиск действий'],['reportSection','Отчёты'],['transitionSection','Приём–атака'],['phaseSection','Подача и защита'],['compareSection','Сравнение'],['seasonSection','Сезон'],['mapSection','Карты'],['historySection','Журнал и экспорт']],library:[['archiveSection','Матчи'],['acceptanceSection','Проверка'],['setup','База команд']]};
-function showScreen(name,scroll=true){if(!screens[name])return;if(name!=='live'&&cameraComparison)closeComparison();activeScreen=name;for(const [screen,ids] of Object.entries(screens))for(const id of ids)$(id).classList.toggle('screen-hidden',screen!==name);for(const [screen,id] of Object.entries({setup:'tabSetup',live:'tabLive',analysis:'tabAnalysis',library:'tabLibrary'})){$(id).classList.toggle('active',screen===name);$(id).setAttribute('aria-current',screen===name?'page':'false')}const nav=$('screenLinks');nav.replaceChildren();for(const [id,title] of links[name]){const b=document.createElement('button');b.type='button';b.textContent=title;b.onclick=()=>{if(id==='setup'&&name==='library'){showScreen('setup',false);setSetupCollapsed(false);$('openTeamLibrary').click();return}if(id==='setup')setSetupCollapsed(false);jumpToTool(id)};nav.append(b)}try{localStorage.setItem(key+'-screen',name)}catch{}if(name==='analysis')render();if(scroll)$('screenLinks').scrollIntoView({behavior:'smooth',block:'nearest'})}
-for(const [name,id] of Object.entries({setup:'tabSetup',live:'tabLive',analysis:'tabAnalysis',library:'tabLibrary'}))$(id).onclick=()=>showScreen(name);
+const screens={setup:['demoNotice','coachHelp','setup','sets'],live:['liveWorkspace'],video:['reviewPane'],analysis:['statsSection','mapSection','historySection','eventSearchSection','reportSection','transitionSection','phaseSection','compareSection','seasonSection'],library:['archiveSection','dvwSection','acceptanceSection']};let activeScreen='setup',reviewWorkspace=null;
+const links={video:[],setup:[['setup','Заявки'],['sets','Партии'],['coachHelp','Инструкция']],live:[['courtSection','Игроки'],['touchSection','Касания'],['finishSection','Очки'],['subsSection','Замены'],['journalSection','События'],['videoSection','Видео']],analysis:[['statsSection','Статистика'],['eventSearchSection','Поиск действий'],['reportSection','Отчёты'],['transitionSection','Приём–атака'],['phaseSection','Подача и защита'],['compareSection','Сравнение'],['seasonSection','Сезон'],['mapSection','Карты'],['historySection','Журнал и экспорт']],library:[['archiveSection','Матчи'],['acceptanceSection','Проверка'],['setup','База команд']]};
+function showScreen(name,scroll=true){if(!screens[name])return;if(name!=='live'&&cameraComparison)closeComparison();activeScreen=name;
+ document.body.classList.toggle('review-open',name==='video');
+ if(name==='video')$('videoPlayer').pause();
+ if(name!=='video'&&location.hash==='#video')try{history.replaceState(null,'',location.pathname+location.search)}catch{}
+ reviewWorkspace?.active(name==='video');
+ for(const [screen,ids] of Object.entries(screens))for(const id of ids)$(id).classList.toggle('screen-hidden',screen!==name);for(const [screen,id] of Object.entries({setup:'tabSetup',live:'tabLive',video:'tabVideo',analysis:'tabAnalysis',library:'tabLibrary'})){$(id).classList.toggle('active',screen===name);$(id).setAttribute('aria-current',screen===name?'page':'false')}const nav=$('screenLinks');nav.replaceChildren();for(const [id,title] of links[name]){const b=document.createElement('button');b.type='button';b.textContent=title;b.onclick=()=>{if(id==='setup'&&name==='library'){showScreen('setup',false);setSetupCollapsed(false);$('openTeamLibrary').click();return}if(id==='setup')setSetupCollapsed(false);jumpToTool(id)};nav.append(b)}try{localStorage.setItem(key+'-screen',name)}catch{}if(name==='analysis')render();if(scroll)$('screenLinks').scrollIntoView({behavior:'smooth',block:'nearest'})}
+for(const [name,id] of Object.entries({setup:'tabSetup',live:'tabLive',video:'tabVideo',analysis:'tabAnalysis',library:'tabLibrary'}))$(id).onclick=()=>showScreen(name);
 function jumpToTool(id){
  const target=$(id),details=target.matches('details')?target:target.querySelector(':scope > details');
  if(details)details.open=true;
@@ -2790,6 +3633,10 @@ function updateProControls(){
  $('proContext').textContent='Партия '+match.sets.length+' · черновик '+draft.length;
  if(proPreviewState&&(proPreviewState.match!==match||proPreviewState.draft!==draft||proPreviewState.text!==$('proCodes').value))invalidatePro('Матч или ввод изменился. Проверьте коды заново.');
  const writable=writerState==='writer'&&!pendingCount&&!writeFailure&&!loadError&&!legacyConflict&&!restoringWorkspace;
+ if(!pendingCount&&$('proStatus').textContent.endsWith('Ожидается подтверждение сохранения.')){
+  if(writeFailure)proStatus('Запись не подтверждена. Скачайте аварийный пакет.',true);
+  else if(writable&&lastConfirmed?.match===match)proStatus($('proStatus').textContent.replace('Ожидается подтверждение сохранения.','Сохранено на устройстве.'));
+ }
  $('proPreview').disabled=!writable;$('proApply').disabled=!writable||(!proPreviewState&&!(proSmart&&$('proCodes').value.trim()))||!!proPreviewState?.suspect&&!$('proSequenceAccept').checked;$('proSmartMode').checked=proSmart;$('proSmartHint').hidden=!proSmart;
  if(proJournalDraft!==draft||proJournalMatch!==match){proJournalDraft=draft;proJournalMatch=match;const list=$('proJournal');list.replaceChildren();if(!draft.length){const li=document.createElement('li');li.textContent='Касаний пока нет';list.append(li)}else draft.forEach((c,i)=>proRow(list,c,i))}
 }
@@ -3795,7 +4642,29 @@ setVideoRenderControls();
 $('playlistPlay').onclick=async()=>{closeComparison();try{if(playlistMatch!==match||!playlist.length)throw Error('Список устарел');const v=$('videoPlayer'),cue=playlist[playlistIndex];if(!localVideoUrl||!Number.isFinite(v.duration)||v.duration<=0)throw Error('Сначала выберите видео и дождитесь загрузки');if(!videoAlignmentReady)throw Error('Сначала синхронизируйте камеру.');const {start,end}=VA.clip(activeVideoAlignment(),cue,v.duration);v.pause();v.currentTime=start;playlistStop=end;await v.play()}catch(e){playlistStop=null;$('playlistStatus').textContent=e.message}};
 $('videoPlayer').addEventListener('timeupdate',()=>{const v=$('videoPlayer');if(playlistStop!==null&&v.currentTime>=playlistStop){v.pause();playlistStop=null;$('playlistStatus').textContent='Эпизод завершён. Выберите следующий.'}});
 
-options($('livePosition'),fieldRoleOptions());options($('subPosition'),fieldRoleOptions());restoreSetupDraft();updateRosterCounts();render();let initialScreen='setup';try{initialScreen=localStorage.getItem(key+'-screen')||(match.rosters?.a?.[0]?.id==='A1'?'setup':'live')}catch{}showScreen(screens[initialScreen]?initialScreen:'setup',false);
+reviewWorkspace=window.ScoutVideoWorkspace({
+ fingerprint:mediaFingerprint,downloadBlob,downloadText,
+ liveFile:()=>localVideoFile,
+ rosters:()=>['a','b'].map(s=>({team:team(s),players:match.rosters[s].map(p=>playerLabel(s,p.id))})),
+ live:file=>{
+  const calibrated=localVideoFile===file;
+  if(calibrated&&!videoAlignmentReady)throw Error('Сначала подтвердите синхронизацию камеры в LIVE.');
+  if(pendingCount||writeFailure)throw Error('Дождитесь сохранения протокола LIVE.');
+  return {calibrated,rows:window.ScoutReview.liveRows(window.ScoutProVideo.rows(match,E),team,playerLabel,calibrated?toVideoTime:t=>t)};
+ },
+ toLive:file=>{
+  if(file!==localVideoFile){
+   const timed=videoHasTimeline();
+   if((localVideoFile||timed)&&!confirm('Открыть эту запись в LIVE? Текущая камера сменится. Для существующих меток потребуется подтверждение синхронизации.'))return;
+   const stored=cameraFiles.find(c=>c.file===file)?.alignment;
+   activateVideoFile(file,!timed&&!stored,stored);
+  }
+  showScreen('live',false);jumpToTool('videoSection');
+ }
+});
+$('videoToReview').onclick=()=>{showScreen('video');if(localVideoFile)reviewWorkspace.open(localVideoFile)};
+window.addEventListener('hashchange',()=>{if(location.hash==='#video')showScreen('video')});
+options($('livePosition'),fieldRoleOptions());options($('subPosition'),fieldRoleOptions());restoreSetupDraft();updateRosterCounts();render();let initialScreen='setup';try{initialScreen=localStorage.getItem(key+'-screen')||(match.rosters?.a?.[0]?.id==='A1'?'setup':'live')}catch{}if(location.hash==='#video')initialScreen='video';showScreen(screens[initialScreen]?initialScreen:'setup',false);
 for(const id of ['add','undoTouch','winA','winB','quickAce','quickFault','apply','journalAdd','saveLivePosition','undoLastRecordedTouch','undoRally','saveRallyEdit','saveBatchOutcomes','editDeleteContact','createMatch','confirmNextSet','archiveSave','archiveLoad','archiveDelete','reset','librarySave','libraryDelete']){const el=$(id),fn=el.onclick;if(typeof fn==='function')el.onclick=(...args)=>{try{assertWriter();return fn(...args)}catch(e){notify(e.message,true)}}}
 updateWriterNotice();if(!loadError&&db&&navigator.locks?.request){navigator.locks.request(snapshotKey,{mode:'exclusive',ifAvailable:true},async lock=>{if(!lock){writerState='readonly';updateWriterNotice();return}lockOwned=true;try{const now=await D.read(db);if((now?.snapshot.revision??null)!==(durableRecord?.snapshot.revision??null)){writerState='conflict';loadError='Другая вкладка сохранила новую ревизию; обновите страницу';updateWriterNotice();return}if(now?.restore){if(!D.sameLegacy(now.legacy,D.readLegacy(localStorage)))throw Error('Старая версия изменила данные во время восстановления');restoringWorkspace=true;durableRecord=now;durableRecord=await finishWorkspaceRestore(now);restoringWorkspace=false;location.reload();return}if(!D.sameLegacy(legacyBaseline,D.readLegacy(localStorage))||legacyConflict||!D.sameLegacy(now?.legacy||legacyBaseline,legacyBaseline)){legacyConflict=true;writerState='conflict'}else{writerState='writer';if(!now)writeSnapshot(match,draft)}}catch(e){writerState='conflict';writeFailure=e;restoringWorkspace=false}updateWriterNotice();await new Promise(()=>{})}).catch(e=>{writerState='readonly';writeFailure=e;updateWriterNotice()})}else{writerState='readonly';updateWriterNotice()}
 window.addEventListener('storage',e=>{if(Object.values(D.keys).includes(e.key)||e.key===null)detectLegacyConflict()});

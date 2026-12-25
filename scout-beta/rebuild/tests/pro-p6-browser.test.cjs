@@ -11,7 +11,7 @@ async function exercise(engine,viewport){
   const context=await browser.newContext({viewport,serviceWorkers:'block'}),page=await context.newPage(),errors=[];
   page.on('pageerror',e=>errors.push(String(e)));
   await page.goto('http://127.0.0.1:'+server.address().port+'/index.html');await saved(page);await page.locator('#tabLive').click();
-  assert.equal(await page.locator('meta[name=volleyscout-build]').getAttribute('content'),'2026-12-19-p6.0-r1');
+  assert.equal(await page.locator('meta[name=volleyscout-build]').getAttribute('content'),'2026-12-25-p6.1-r1');
   await page.locator('#proMode').click();assert.equal(await page.locator('#proSmartMode').isChecked(),false);
   await page.locator('#proSmartMode').check();
   await page.locator('#proProfileOpen').click();await page.locator('#proSkillAliases').fill('h=s');await page.locator('#proAttackCatalog').fill('X5 Быстрая атака');await page.locator('#proSetterCatalog').fill('K1 Передача в зону 4');await page.locator('#proProfileSave').click();
@@ -20,6 +20,7 @@ async function exercise(engine,viewport){
   await page.locator('#proPreview').click();assert.equal(await page.locator('#proApply').isEnabled(),true);
   assert.match(await page.locator('#proPreviewList').innerText(),/X5/);
   await page.locator('#proApply').click();await saved(page);assert.match(await page.locator('#score').innerText(),/0\s*:\s*1/);
+  assert.match(await page.locator('#proStatus').innerText(),/Сохранено на устройстве/);
   const event=await lastRally(page);assert.equal(event.winner,'b');assert.equal(event.contacts.length,4);assert.equal(event.contacts[0].serveType,'H');assert.equal(event.contacts[0].endSubzone,'C');assert.equal(event.contacts[2].setterCall,'K1');assert.equal(event.contacts[3].attackCode,'X5');assert.equal(event.contacts[3].endSubzone,'D');
   await page.locator('#tabAnalysis').click();await page.locator('#proAdvancedReport summary').click();await page.waitForFunction(()=>document.querySelector('#proReportRows')?.textContent.includes('X5'));
   assert.equal(await page.locator('#proReportGroup').inputValue(),'attackCode');assert.match(await page.locator('#proReportRows').innerText(),/X5/);
@@ -36,6 +37,7 @@ async function exercise(engine,viewport){
   const served=(await lastRally(page)).contacts[0];assert.equal(served.serveType,'M');assert.deepEqual(served.courtOrigin,{x:.9,y:.7});assert.deepEqual(served.courtTarget,{x:.2,y:.3});
   await page.locator('#tabAnalysis').click();await page.locator('#proFullMap summary').click();await page.locator('#mapSide').selectOption('b');await page.locator('#mapSkill').selectOption('Подача');
   await page.waitForFunction(()=>document.querySelector('#proMapStatus')?.textContent.includes('полные траектории: 1'));
+  assert.match(await page.locator('#mapInfo').innerText(),/Полная площадка/);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
   assert.deepEqual(errors,[]);await context.close();
   console.log('PASS professional SMART score, metadata persistence, attack report and local profile '+engine.name()+' '+viewport.width);

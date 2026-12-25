@@ -1,6 +1,6 @@
 # VolleyScout — серверное развёртывание
 
-Выпускаемая сборка — **`scout-beta/rebuild`** (PWA, сборка `2026-12-19-p6.0-r1`) и **`scout-beta/server/server.cjs`** (API облачных копий). Остальные каталоги `scout-beta/*` — ранние прототипы, они не разворачиваются. Telegram-бот (корень репозитория) этим комплектом не затрагивается.
+Выпускаемая сборка — **`scout-beta/rebuild`** (PWA, сборка `2026-12-25-p6.1-r1`) и **`scout-beta/server/server.cjs`** (API облачных копий). Остальные каталоги `scout-beta/*` — ранние прототипы, они не разворачиваются. Telegram-бот (корень репозитория) этим комплектом не затрагивается.
 
 ## Варианты
 
@@ -10,7 +10,7 @@
 | Node + nginx (systemd) | Плюс облачные копии матчей и аккаунты | Клуб, несколько устройств и тренеров |
 | Docker Compose + nginx | То же, в контейнере | Если сервер уже на Docker |
 
-Для статики достаточно выложить файлы из `scout-beta/rebuild`: `index.html`, `manifest.webmanifest`, `icon.svg`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, все `sw*.js` (старые воркеры нужны, чтобы ранее установленные копии обновились). Заголовок `Cache-Control: no-cache` для `index.html` и `sw*.js` обязателен. **`raw.githack.com` и подобные прокси для боевой работы не использовать.**
+Для статики достаточно выложить файлы из `scout-beta/rebuild`: `index.html`, `manifest.webmanifest`, `icon.svg`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `review-demo.mp4`, `review-demo.webm`, все `sw*.js` (старые воркеры нужны, чтобы ранее установленные копии обновились). Заголовок `Cache-Control: no-cache` для `index.html` и `sw*.js` обязателен. **`raw.githack.com` и подобные прокси для боевой работы не использовать.**
 
 ## Node + nginx (рекомендуется)
 
