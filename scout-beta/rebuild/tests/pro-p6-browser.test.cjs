@@ -11,7 +11,7 @@ async function exercise(engine,viewport){
   const context=await browser.newContext({viewport,serviceWorkers:'block'}),page=await context.newPage(),errors=[];
   page.on('pageerror',e=>errors.push(String(e)));
   await page.goto('http://127.0.0.1:'+server.address().port+'/index.html');await saved(page);await page.locator('#tabLive').click();
-  assert.equal(await page.locator('meta[name=volleyscout-build]').getAttribute('content'),'2026-12-25-p6.1-r2');
+  assert.equal(await page.locator('meta[name=volleyscout-build]').getAttribute('content'),'2026-12-26-p7.0-r1');
   await page.locator('#proMode').click();assert.equal(await page.locator('#proSmartMode').isChecked(),false);
   await page.locator('#proSmartMode').check();
   await page.locator('#proProfileOpen').click();await page.locator('#proSkillAliases').fill('h=s');await page.locator('#proAttackCatalog').fill('X5 Быстрая атака');await page.locator('#proSetterCatalog').fill('K1 Передача в зону 4');await page.locator('#proProfileSave').click();

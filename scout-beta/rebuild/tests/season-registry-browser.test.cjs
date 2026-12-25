@@ -20,7 +20,7 @@ const server=http.createServer((req,res)=>{try{
   const chosen=side.toUpperCase(),other=side==='a'?'B':'A';
   await p.locator('#savedTeam'+chosen).selectOption({label:'QA reusable'});await click('loadTeam'+chosen);
   await input('team'+other,label);await input('roster'+other,roster);
-  await p.locator('#firstServer').selectOption(side);await click('createMatch');await wait();
+  await p.locator('#firstServer').selectOption(side);await click('createMatch');await wait();await p.locator('.ld-aux [data-go=live]').click();
   await click('quickAce');await wait();await click('tabLibrary');await click('archiveSave');
  }
  const saved=await readArchive(),two=saved.filter(e=>e.match.sets.some(s=>s.events.some(ev=>ev.type==='rally')));

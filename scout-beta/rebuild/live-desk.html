@@ -1,0 +1,73 @@
+<section id="deskPane" class="screen-hidden" aria-label="Быстрая запись матча">
+ <div class="ld-board">
+  <header class="ld-header">
+   <div class="ld-brand"><img src="./icon.svg" width="32" height="32" alt=""><b>VolleyScout</b><span>ИГРА</span></div>
+   <div id="ldSave" role="status"></div>
+   <button id="ldSimple" aria-pressed="false">Только счёт</button>
+   <button id="ldMenu" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg>Меню</button>
+  </header>
+  <div class="ld-scoreboard">
+   <div class="ld-team" data-team="a"><div><b id="ldNameA"></b><span id="ldServeA"></span></div><strong id="ldScoreA"></strong></div>
+   <div class="ld-sets"><b id="ldSet"></b><span id="ldSets"></span></div>
+   <div class="ld-team" data-team="b"><strong id="ldScoreB"></strong><div><b id="ldNameB"></b><span id="ldServeB"></span></div></div>
+  </div>
+ </div>
+ <div id="ldNotice" role="alert" hidden></div>
+ <div id="ldSimpleHelp" hidden>Кто выиграл мяч? Нажмите на команду. <span>Запишется только очко.</span></div>
+ <div class="ld-pitch">
+  <div class="ld-courts">
+   <div class="ld-half" data-team="a"><div class="ld-net"><b id="ldRotA"></b><span>Сетка</span></div><div class="ld-grid" id="ldCourtA"></div></div>
+   <div class="ld-half" data-team="b"><div class="ld-net"><b id="ldRotB"></b><span>Сетка</span></div><div class="ld-grid" id="ldCourtB"></div></div>
+  </div>
+  <div class="ld-trail"><b id="ldCount"></b><div id="ldTrace"></div></div>
+ </div>
+ <div class="ld-entry">
+  <div class="ld-prompt" aria-live="polite" aria-atomic="true"><div><b id="ldAction"></b><span id="ldHint"></span></div><button id="ldReset" hidden>Сбросить выбор</button><button id="ldGuide" aria-label="Как вести матч" aria-haspopup="dialog">?</button></div>
+  <div id="ldKeys">
+   <div id="ldSkills" role="group" aria-label="Действие"></div>
+   <div id="ldGrades" role="group" aria-label="Оценка касания"></div>
+  </div>
+  <div id="ldDecision" hidden><button id="ldCancel">Отмена</button><button id="ldProceed"></button></div>
+ </div>
+ <div class="ld-controls">
+  <button data-team="a" id="ldPointA"></button>
+  <button id="ldUndo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 3 11l6 6M3 11h11a6 6 0 0 1 6 6v2"/></svg>Отмена</button>
+  <button id="ldRedo" aria-label="Повторить действие"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5 6 6-6 6m6-6H10a6 6 0 0 0-6 6v2"/></svg><span>Вернуть</span></button>
+  <button data-team="b" id="ldPointB"></button>
+ </div>
+ <div class="ld-aux">
+  <button id="ldDemo" data-go="setup">Демо · Ввести составы</button>
+  <button data-go="subs">Замены</button><button data-go="timeout">Тайм-аут</button>
+  <button data-go="video">Видео</button><button data-go="analysis">Статистика</button>
+  <button data-go="live">Подробный ввод</button>
+ </div>
+ <div class="ld-foot"><span>Цифры 1–6 выбирают зону. Q W E R T Y ставят оценку.</span><button id="ldHelp">Все клавиши</button></div>
+ <dialog id="ldTool" aria-labelledby="ldToolTitle">
+  <header><h2 id="ldToolTitle"></h2><button id="ldToolClose" aria-label="Закрыть">×</button></header>
+  <div id="ldToolBody"></div><p id="ldToolNotice" role="status"></p>
+ </dialog>
+ <dialog id="ldSheet" aria-labelledby="ldSheetTitle">
+  <header><h2 id="ldSheetTitle">Матч</h2><button id="ldClose" aria-label="Закрыть">×</button></header>
+  <div id="ldMenuBody">
+   <div class="ld-menu-grid">
+    <button data-go="setup">Составы</button><button data-go="sets">Партии</button>
+    <button data-go="subs">Замены и либеро</button><button data-go="events">События</button>
+    <button data-go="live">Подробный ввод</button><button data-go="history">Журнал и правки</button>
+    <button data-go="analysis">Статистика</button><button data-go="library">Архив матчей</button>
+    <button data-go="camera">Привязать видео</button><button data-go="video">Видеоразбор</button>
+    <button id="ldBackup">Скачать матч</button><button id="ldTips">Как вести матч</button>
+   </div>
+   <p id="ldStorage"></p>
+  </div>
+  <div id="ldTipsBody" hidden>
+   <p><b>Нужен только счёт?</b> Нажмите «Только счёт» сверху и отмечайте команду, которая выиграла мяч. Кнопка «Касания» возвращает подробную запись.</p>
+   <p><b>Подающий уже выбран.</b> Нажмите оценку. Затем выбирайте номер игрока на площадке и оценку. Действие подсвечивается автоматически. Его можно поменять до оценки.</p>
+   <p><b>++</b> завершает атаку и блок очком. На подаче это эйс. Укажите, кто принимал, или нажмите «Без игрока». <b>=</b> означает ошибку и очко сопернику. Остальные оценки продолжают розыгрыш.</p>
+   <p><b>Передача.</b> Выбранного связующего можно заменить одним нажатием. Если он сам принял мяч, укажите другого игрока. С — связующий, Л — либеро. Маленькая цифра в углу показывает зону.</p>
+   <p><b>Пропустили касание?</b> Смените действие или запишите только очко кнопкой «+ команда». «Отмена» возвращает последний шаг вместе со счётом. Зоны, комбинации и коды доступны в подробном вводе.</p>
+   <p id="ldExample">В демо попробуйте шесть нажатий. Нажмите + на подаче, затем B6, ++, +, B4 и ++. В демо передачу предлагаем игроку №3. Для своего матча выберите «Составы».</p>
+   <h3>Клавиатура</h3>
+   <dl><dt>1–6</dt><dd>Зона игрока</dd><dt>← / →</dt><dd>Левая / правая команда</dd><dt>Q W E R T Y</dt><dd>Оценки ++ + ! / − =</dd><dt>A S D F G H</dt><dd>Подача, приём, передача, атака, блок, защита</dd><dt>Backspace</dt><dd>Отменить действие</dd><dt>Ctrl + Y</dt><dd>Повторить</dd><dt>Esc</dt><dd>Вернуть подсказку</dd></dl>
+  </div>
+ </dialog>
+</section>

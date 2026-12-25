@@ -31,6 +31,8 @@ test('coach enters rosters, starts match, records touch and journal',async({page
  page.once('dialog',d=>d.accept());
  await page.locator('#createMatch').click();
  await saved(page);
+ await expect(page.locator('#deskPane')).toBeVisible();
+ await page.locator('.ld-aux [data-go=live]').click();
  await page.locator('#courts .court').first().locator('.player').last().click();
  await page.locator('#add').click();
  await expect(page.locator('#draft')).toContainText('1');
@@ -71,6 +73,8 @@ async function newCoachMatch(page,{bestOf='5',firstServer='a'}={}){
  page.once('dialog',d=>d.accept());
  await page.locator('#createMatch').click();
  await saved(page);
+ await expect(page.locator('#deskPane')).toBeVisible();
+ await page.locator('.ld-aux [data-go=live]').click();
 }
 test('full three-set match ends with correct set winner and editable next-set lineup',async({page})=>{
  test.setTimeout(60000);
@@ -474,6 +478,7 @@ test('confirming a replacement archives the prior match automatically',async({pa
  await page.locator('#teamA').fill('Новый матч');
  page.once('dialog',d=>d.accept());
  await page.locator('#createMatch').click();
+ await page.locator('.ld-aux [data-go=live]').click();
  await expect(page.locator('#score')).toHaveText('0 : 0');
  await tab(page,'Library');
  await expect(page.locator('#archiveInfo')).toContainText('1 матч');
