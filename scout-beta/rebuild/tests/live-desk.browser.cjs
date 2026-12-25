@@ -76,6 +76,10 @@ async function exercise(browser,width,height){
   const overlap=()=>p.evaluate(()=>{
    const main=document.querySelector('main'),dock=document.querySelector('#mobileQuick').getBoundingClientRect(),fails=[];
    if(main.getBoundingClientRect().bottom>dock.top+1||dock.bottom>innerHeight+1)fails.push('dock overlaps main');
+   for(const id of ['proPanel','touchSection']){
+    const b=document.getElementById(id);
+    if(b.getBoundingClientRect().width>0&&(b.clientWidth<260||b.scrollWidth>b.clientWidth+1))fails.push([id,b.scrollWidth,b.clientWidth]);
+   }
    if(main.scrollWidth>main.clientWidth+1)fails.push(['overflow',main.scrollWidth,main.clientWidth]);
    for(const selector of ['.court-column','#message','.app-nav','.live-toolbar']){
     if(['fixed','sticky'].includes(getComputedStyle(document.querySelector(selector)).position))fails.push(selector);
@@ -94,6 +98,10 @@ async function exercise(browser,width,height){
   await tap('#mobileWinA');await saved(p);current=await snapshot(p);
   assert.equal(last(current).contacts.at(-1).result,'point');
   assert.equal(E.derive(current.match.sets.at(-1)).score.a,2);
+  await tap('#tabDesk');await p.goto('http://127.0.0.1:'+server.address().port+'/index.html#simple');
+  await p.waitForSelector('#ldSimpleHelp');await saved(p);
+  assert.equal(await p.locator('.ld-courts').isVisible(),false);assert.equal(await txt('ldScoreA'),'2');
+  await tap('#ldSimple');assert.equal(await p.locator('.ld-courts').isVisible(),true);
   assert.deepEqual(errors,[]);
   console.log('PASS '+width+'×'+height+' six taps, undo, redo, reload, ace, fault, simple score, timeout, keyboard, clear scrolling, manual scoring');
  }finally{await ctx.close()}

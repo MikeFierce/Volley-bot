@@ -52,7 +52,7 @@ root.ScoutLiveDesk=function(api){
   $('ldSimple').setAttribute('aria-pressed',String(show));
   text('ldSimple',show?'Касания':'Только счёт');
  }
- $('ldSimple').onclick=()=>{simple=!simple;reset()};
+ $('ldSimple').onclick=()=>{simple=!simple;api.setMode(simple);reset()};
  function refresh(){
   state=api.read();auto=F.suggest(state,state.draft);selection={...auto};pending=null;notify();
   for(const s of sides){
@@ -66,6 +66,7 @@ root.ScoutLiveDesk=function(api){
   }
   text('ldSet','Партия '+state.set);
   text('ldSets',state.sets.a+' : '+state.sets.b);
+  $('ldSets').title='Счёт по партиям';
   $('ldDemo').hidden=$('ldExample').hidden=!state.demo;
   for(const {side,z,role,num,name,btn} of players){
    const id=state.courts[side][z],p=label(side,id),isServer=state.serving===side&&z===1&&!state.finished;
@@ -263,7 +264,7 @@ root.ScoutLiveDesk=function(api){
   };
   if(fn){e.preventDefault();if(!e.repeat)fn()}
  });
- return {sync,refresh,close(){
+ return {sync,refresh,mode(value){simple=value},close(){
   if(tool.open){tool.close();restoreTool()}
   if(!hiddenMenu())$('ldSheet').close();
  }};
