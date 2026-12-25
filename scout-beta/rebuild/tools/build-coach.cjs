@@ -4,7 +4,7 @@
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const root=path.resolve(__dirname,'..'),dist=process.argv[2];
 if(!dist||!path.isAbsolute(dist)||path.resolve(dist)===root)throw Error('Choose a separate absolute output directory.');
-const assets=['icon.svg','apple-touch-icon.png','icon-192.png','icon-512.png','manifest.webmanifest','review-demo.mp4','review-demo.webm','sw-p6-0.js','sw-p6-1.js'];
+const assets=['icon.svg','apple-touch-icon.png','icon-192.png','icon-512.png','manifest.webmanifest','review-demo.mp4','review-demo.webm','sw-p6-0.js','sw-p6-1.js','sw-p6-1-r2.js'];
 fs.mkdirSync(dist,{recursive:true});
 for(const f of fs.readdirSync(dist))if(!['index.html',...assets].includes(f))throw Error('Unexpected file in static directory: '+f);
 let html=fs.readFileSync(path.join(root,'index.html'),'utf8');

@@ -43,6 +43,9 @@ async function run(engine){
   await el('rvPlayerName').fill('№5');await el('rvNote').fill('Страховка у сетки');await el('rvStar').check();
   await el('rvSkills').getByText('Защита',{exact:false}).click();await waitSaved();
   assert.equal(await text('rvCount'),'5 из 5');await el('rvFilterStar').check();assert.equal(await text('rvCount'),'1 из 5');
+  await el('rvSummary').locator('summary').click();
+  assert.deepEqual(await page.locator('#rvScoreRows td').allTextContents(),['Защита','1','1','0','0','0','0','0','0','1']);
+  await click('rvNextCue');assert.match(await text('rvCueLabel'),/1\/1.*Защита/);await el('rvSummary').locator('summary').click();
   const row=page.locator('.rv-item');assert.match(await row.innerText(),/Страховка у сетки/);
   await row.getByText('Изменить').click();await el('rvEditStart').fill('6');
   await el('rvEditForm').getByRole('button',{name:'Сохранить'}).click();assert.match(await text('rvEditStatus'),/границы/);
